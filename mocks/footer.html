@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ALINA footer mocks</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=JetBrains+Mono:wght@500;600&display=swap">
+<style>
+  :root{--ink:#0f1115;--signal:#ff6a1f}
+  *{box-sizing:border-box}
+  body{margin:0;background:#050608;color:#fff;font:500 16px/1.4 "Archivo",sans-serif}
+  .mock{position:relative;height:min(760px,92vh);overflow:hidden;border-bottom:1px solid rgba(255,255,255,.1);display:flex;flex-direction:column;justify-content:flex-end}
+  .tag{position:absolute;left:28px;top:24px;display:flex;gap:14px;align-items:baseline;z-index:9}
+  .tag b{font:600 13px "JetBrains Mono";background:#fff;color:var(--ink);padding:7px 12px;border-radius:5px}
+  .tag span{font:800 22px "Archivo";font-stretch:110%}
+  .tag em{font-style:normal;color:rgba(255,255,255,.6);font-size:14px}
+  .mark{position:relative;display:flex;justify-content:space-between;padding:0 1.4vw;font:900 21vw/.8 "Archivo";font-stretch:125%;letter-spacing:-.02em;user-select:none}
+  .fl{position:relative}
+  .g{display:block;color:transparent;-webkit-background-clip:text;background-clip:text;background-color:#1a1c21;background-repeat:no-repeat}
+  .p{position:absolute;max-width:none;pointer-events:none;filter:drop-shadow(0 18px 24px rgba(0,0,0,.55))}
+  .stroke{position:absolute;inset:0;color:transparent;-webkit-text-stroke:3px rgba(255,255,255,.95);pointer-events:none;z-index:3}
+  /* E: white letters in front, the crew standing behind them */
+  .behind .g{color:#f2f0eb;background:none!important}
+  .behind .p{z-index:-1;filter:none}
+  .behind .fl{isolation:isolate}
+  .behind .mark{isolation:isolate}
+  /* B: wider letters so the people fit between them */
+  .between .mark{padding:0 3vw;font-size:15vw}
+  .floor{position:absolute;left:0;right:0;bottom:0;height:40%;background:radial-gradient(50% 60% at 50% 100%,rgba(255,255,255,.07),rgba(255,255,255,0) 70%);pointer-events:none}
+</style>
+</head>
+<body>
+<section class="mock" data-v="A"><div class="tag"><b>A</b><span>Pencere</span><em>Kişiler harfin içinde kalır; harf şekli hiç bozulmaz.</em></div><div class="floor"></div><div class="mark"></div></section>
+<section class="mock behind" data-v="E"><div class="tag"><b>B</b><span>Arkasında</span><em>Beyaz harfler önde, ekip harflerin arkasında: “İşinin arkasında”.</em></div><div class="floor"></div><div class="mark"></div></section>
+<section class="mock" data-v="C"><div class="tag"><b>C</b><span>Üstünde</span><em>Herkes kendi harfinin üstünde durur; harfler kendi sahasıyla dolu.</em></div><div class="floor"></div><div class="mark"></div></section>
+<section class="mock" data-v="D"><div class="tag"><b>D</b><span>Kontur</span><em>Şimdiki düzen, üstüne harfin ince bir konturu çizilir.</em></div><div class="floor"></div><div class="mark"></div></section>
+<script type="module">
+const RAW = await (await fetch('../assets/sets/sets.json?v=53')).json();
+const FIN = [0, 1, 3, 5, 2];            // Kış, Enerji, Gece Yol, Güvenlik, Arazi (build order)
+const ANCHOR = [.5, .2, .5, .5, .5];      // where the person stands on each glyph (L: on its stem)
+const TOP_ANCHOR = [.5, .17, .5, .17, .5];
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+function build(sec) {
+  const v = sec.dataset.v, mark = sec.querySelector('.mark');
+  mark.innerHTML = 'ALINA'.split('').map(ch => `<div class="fl"><span class="g">${ch}</span></div>`).join('');
+  const fls = [...mark.children];
+  fls.forEach((fl, k) => {
+    const s = RAW[FIN[k]], g = fl.firstElementChild, gw = g.offsetWidth, gh = g.offsetHeight, [iw, ih] = s.size, b = s.box;
+    const fit = (ph, cx, feetY) => { const ws = ph / (b.h * ih), pw = b.w * iw * ws; return { ws, pw, ph, left: cx - pw / 2, top: feetY - ph }; };
+    const world = f => { g.style.backgroundImage = `url(../${s.world})`; g.style.backgroundSize = `${iw * f.ws}px ${ih * f.ws}px`; g.style.backgroundPosition = `${f.left - b.x * iw * f.ws}px ${f.top - b.y * ih * f.ws}px`; };
+    /* scenery only: the world fills the letter but the person in it sits just outside, so nobody appears twice */
+    const scenery = () => { // fill the letter from whichever side of the person has more room, scaled so it always covers
+      const side = Math.max(b.x, 1 - b.x - b.w), ws = Math.max(gh * 1.25 / ih, gw * 1.06 / (side * iw)), right = (1 - b.x - b.w) >= b.x;
+      g.style.backgroundImage = `url(../${s.world})`; g.style.backgroundSize = `${iw * ws}px ${ih * ws}px`;
+      g.style.backgroundPosition = `${right ? -(b.x + b.w) * iw * ws - 4 : gw - b.x * iw * ws + 4}px ${gh - ih * ws * .92}px`; };
+    const person = f => { const im = document.createElement('img'); im.className = 'p'; im.src = `../${s.fig}`; Object.assign(im.style, { width: f.pw + 'px', height: f.ph + 'px', left: f.left + 'px', top: f.top + 'px' }); fl.append(im); };
+    if (v === 'A') world(fit(gh * .96, gw * ANCHOR[k], gh * .985));
+    if (v === 'D') { const f = fit(gh * 1.02, gw / 2, gh * .965); world(f); person(f); const st = document.createElement('span'); st.className = 'stroke'; st.textContent = g.textContent; fl.append(st); }
+    if (v === 'E') person(fit(gh * 1.55, gw / 2, gh * .99));
+    if (v === 'C') { scenery(); person(fit(gh * .55, gw * TOP_ANCHOR[k], gh * .05)); }
+    if (v === 'B') scenery();
+  });
+  if (v === 'B') { // four people in the four gaps
+    const mr = mark.getBoundingClientRect();
+    [0, 1, 2, 4].forEach((si, j) => {
+      const a = fls[j].getBoundingClientRect(), c = fls[j + 1].getBoundingClientRect(), s = RAW[FIN[si]], [iw, ih] = s.size, bx = s.box;
+      const gh = fls[0].firstElementChild.offsetHeight, ph = gh * 1.08, ws = ph / (bx.h * ih), pw = bx.w * iw * ws;
+      const im = document.createElement('img'); im.className = 'p'; im.src = `../${s.fig}`;
+      Object.assign(im.style, { width: pw + 'px', height: ph + 'px', left: ((a.right + c.left) / 2 - mr.left - pw / 2) + 'px', top: (gh * .99 - ph) + 'px' });
+      mark.append(im);
+    });
+  }
+}
+await document.fonts.ready;
+const all = () => $$('.mock').forEach(build);
+all(); addEventListener('resize', all);
+</script>
+</body>
+</html>

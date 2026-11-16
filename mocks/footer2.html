@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ALINA footer mocks II</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=JetBrains+Mono:wght@500;600&display=swap">
+<style>
+  :root{--ink:#0f1115}
+  *{box-sizing:border-box}
+  body{margin:0;background:#050608;color:#fff;font:500 16px/1.4 "Archivo",sans-serif}
+  .mock{position:relative;height:min(760px,92vh);overflow:hidden;border-bottom:1px solid rgba(255,255,255,.1);display:flex;flex-direction:column;justify-content:flex-end}
+  .tag{position:absolute;left:28px;top:24px;display:flex;gap:14px;align-items:baseline;z-index:9}
+  .tag b{font:600 13px "JetBrains Mono";background:#fff;color:var(--ink);padding:7px 12px;border-radius:5px}
+  .tag span{font:800 22px "Archivo";font-stretch:110%}
+  .tag em{font-style:normal;color:rgba(255,255,255,.6);font-size:14px}
+  .mark{position:relative;isolation:isolate;display:flex;justify-content:space-between;padding:0 1.4vw;font:900 21vw/.8 "Archivo";font-stretch:125%;letter-spacing:-.02em;user-select:none}
+  .fl{position:relative;isolation:isolate}
+  .g{position:relative;z-index:1;display:block;color:transparent;-webkit-background-clip:text;background-clip:text;background-color:#1a1c21;background-repeat:no-repeat}
+  .p{position:absolute;max-width:none;pointer-events:none}
+  .behind .p{z-index:0}
+  .front .p{z-index:2;filter:drop-shadow(0 18px 24px rgba(0,0,0,.55))}
+  .stroke{position:absolute;left:0;top:0;z-index:3;color:transparent;-webkit-text-stroke:1.25px rgba(255,255,255,.9);pointer-events:none}
+  .floor{position:absolute;left:0;right:0;bottom:0;height:40%;background:radial-gradient(50% 60% at 50% 100%,rgba(255,255,255,.07),rgba(255,255,255,0) 70%);pointer-events:none}
+</style>
+</head>
+<body>
+<section class="mock behind" data-v="AB"><div class="tag"><b>1</b><span>Arkasında + Pencere</span><em>Ekip harflerin arkasında; harfler her birinin sahasına açılan birer pencere.</em></div><div class="floor"></div><div class="mark"></div></section>
+<section class="mock front" data-v="DB"><div class="tag"><b>2</b><span>Kontur + Arkasında düzeni</span><em>Ekip B’deki boy ve yerleşimle önde; harflerin üstünde ince bir kontur.</em></div><div class="floor"></div><div class="mark"></div></section>
+<script type="module">
+const RAW = await (await fetch('../assets/sets/sets.json?v=53')).json();
+let L = null; try { L = await (await fetch('../assets/fin/l.json?v=1')).json(); } catch {}
+const FIN = [0, 1, 3, 5, 2];               // Kış, Enerji (→ the woman, if generated), Gece Yol, Güvenlik, Arazi
+const SRC = k => (k === 1 && L) ? L : RAW[FIN[k]];
+function build(sec) {
+  const v = sec.dataset.v, mark = sec.querySelector('.mark');
+  mark.innerHTML = 'ALINA'.split('').map(ch => `<div class="fl"><span class="g">${ch}</span></div>`).join('');
+  [...mark.children].forEach((fl, k) => {
+    const s = SRC(k), g = fl.firstElementChild, gw = g.offsetWidth, gh = g.offsetHeight, [iw, ih] = s.size, b = s.box;
+    /* B's placement: tall, centred on the letter, feet on the baseline */
+    const ph = gh * 1.55, ws = ph / (b.h * ih), pw = b.w * iw * ws, left = gw / 2 - pw / 2, top = gh * .99 - ph;
+    const im = document.createElement('img'); im.className = 'p'; im.src = `../${s.fig}`;
+    Object.assign(im.style, { width: pw + 'px', height: ph + 'px', left: left + 'px', top: top + 'px' }); fl.append(im);
+    g.style.backgroundImage = `url(../${s.world})`;
+    if (v === 'AB') { // A: the letter is a window onto the scene beside the person, so nobody appears twice
+      const side = Math.max(b.x, 1 - b.x - b.w), sw = Math.max(gh * 1.25 / ih, gw * 1.06 / (side * iw)), right = (1 - b.x - b.w) >= b.x;
+      g.style.backgroundSize = `${iw * sw}px ${ih * sw}px`;
+      g.style.backgroundPosition = `${right ? -(b.x + b.w) * iw * sw - 4 : gw - b.x * iw * sw + 4}px ${gh - ih * sw * .92}px`;
+    } else {            // D: the letter shows the person's own scene behind them, with a thin outline on top
+      g.style.backgroundSize = `${iw * ws}px ${ih * ws}px`;
+      g.style.backgroundPosition = `${left - b.x * iw * ws}px ${top - b.y * ih * ws}px`;
+      const st = document.createElement('span'); st.className = 'stroke'; st.textContent = g.textContent; fl.append(st);
+    }
+  });
+}
+await document.fonts.ready;
+const all = () => document.querySelectorAll('.mock').forEach(build);
+all(); addEventListener('resize', all);
+</script>
+</body>
+</html>

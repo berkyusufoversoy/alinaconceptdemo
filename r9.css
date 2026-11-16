@@ -1,0 +1,113 @@
+/* ===================== round nine: retire the neon, widen the palette ===================== */
+/* The accent is now signal orange, the colour of hi-vis class 3 and of most of Alina's warning details.
+   It is used for small marks only; large fields take the deep brand colours below. */
+:root{
+  --vis:#ff6a1f;
+  --signal:#ff6a1f; --signal-soft:#ff9a5c;
+  --navy:#14213d; --navy-2:#1d2d52;
+  --red:#c62a2f; --bordo:#6e1f2a; --teal:#138f8b; --saks:#2448c9; --sand:#e8e1d5; --stone:#d9d4ca;
+}
+::selection{background:#ffd2b8;color:var(--ink)}
+
+/* the hero */
+.rail button[aria-current]::before{background:#fff}
+.rail button[aria-current] small{color:#fff}
+.seams i{background:linear-gradient(180deg,rgba(255,255,255,0),rgba(255,255,255,.85) 30%,#fff 50%,rgba(255,255,255,.85) 70%,rgba(255,255,255,0))}
+
+/* the 24-hour clock is warm amber, like site lamps */
+.day-clock{color:#ffb35a}
+.dl-bar i{background:#ffb35a}
+.dcard .dc-go:hover{background:#ffb35a}
+
+/* the network */
+.ns b{color:var(--signal-soft)}
+.net-line::before{background:var(--signal)}
+.net-cta{border-bottom-color:var(--signal)}
+
+/* distributor stats on the photo band read white, with a thin orange rule */
+.dist-stats{border-top-color:rgba(255,255,255,.5)}
+.dist-stats dt{color:#fff}
+.dist-stats dd{color:rgba(255,255,255,.82)}
+.dist-stats>div{position:relative}
+.dist-stats>div::before{content:"";position:absolute;left:0;top:-1.5px;width:36px;height:3px;background:var(--signal)}
+.dist-stats>div+div::before{left:20px}
+
+/* the call: deep workwear navy instead of a neon field */
+.join{background:var(--navy);color:#fff}
+.join h3{color:#fff}
+.join h3 em{font-style:normal;color:var(--signal-soft)}
+.join-form label{color:rgba(255,255,255,.86)}
+.join-form input,.join-form select{box-shadow:inset 0 0 0 1px rgba(15,17,21,.2)}
+.join-form input:focus,.join-form select:focus{box-shadow:inset 0 0 0 2px var(--signal),0 0 0 4px rgba(255,106,31,.25)}
+.join-btn{background:var(--signal);color:var(--ink)}
+@media (hover:hover) and (pointer:fine){.join-btn:hover{background:var(--signal-soft)}}
+.join-form .q-consent{color:rgba(255,255,255,.66)}
+.join-form .q-note.err{color:#ffb4a8}.join-form .q-note.ok{color:#fff}
+
+/* the kit and the route */
+.kit-dot{background:var(--signal);color:var(--ink)}
+.kit-dot.hi,.kit-dot:focus-visible{background:var(--ink);color:#fff}
+.kit-list li.hi i{background:var(--signal);color:var(--ink)}
+.route-line li:last-child::before{background:var(--signal);box-shadow:inset 0 0 0 3px var(--ink),0 0 0 6px rgba(255,106,31,.22)}
+
+/* the factory */
+.ls-meta i{color:#fff}
+#thNeedle{fill:var(--signal)}
+
+/* certificates: each standard wears its own colour, as on a real garment label */
+.cert .ps{fill:#e9e7e1}
+.c-hv .ps{fill:#e8e337}
+.c-fl .ps{fill:var(--signal)}
+.c-ar .ps{fill:#4f7cff}
+.c-ar .pl{fill:#fff}.c-ar .pt2{stroke:#fff}
+.c-ce .ps{fill:#e9e7e1}
+.cert-sets button:hover{background:#fff;color:var(--ink)}
+
+/* small marks */
+.cat-world:hover .go,.std-sets button:hover{background:var(--signal)}
+@media (hover:hover) and (pointer:fine){.rc:hover{background:var(--sand)}.foot .foot-contact a:hover{color:var(--signal-soft)}}
+.count{background:var(--signal);color:var(--ink)}
+
+/* ---------- colourways: the same quality in many colours ---------- */
+.colors{background:var(--sand);color:var(--ink);padding:clamp(80px,10vw,150px) 0}
+.colors-head{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(24px,5vw,80px);align-items:end;margin-bottom:clamp(32px,4vw,56px)}
+.colors-head h2{margin:0;font:900 clamp(44px,6.2vw,104px)/.94 var(--f);font-stretch:122%;letter-spacing:-.035em}
+.colors-head p{margin:0 0 .4em;font-size:clamp(16px,1.3vw,19px);line-height:1.55;color:var(--ink-2);max-width:42ch}
+.swatches{display:flex;gap:8px;margin-top:20px}
+.swatches i{width:22px;height:22px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(0,0,0,.12)}
+.cw-grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(10px,1.2vw,18px)}
+.cw{position:relative;isolation:isolate;overflow:hidden;border-radius:10px;aspect-ratio:3/4;background:var(--bg);color:var(--fg);display:flex;flex-direction:column;justify-content:space-between;padding:16px 16px 18px}
+.cw img{position:absolute;z-index:-1;left:50%;top:50%;width:auto;height:76%;max-width:none;translate:-50% -46%;filter:drop-shadow(0 22px 26px rgba(0,0,0,.28));transition:transform .6s var(--ease-out)}
+@media (hover:hover) and (pointer:fine){.cw:hover img{transform:scale(1.05) translateY(-2%)}}
+.cw-top{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font:600 11.5px var(--mono);letter-spacing:.05em;text-transform:uppercase;opacity:.86}
+.cw-bot{display:flex;justify-content:space-between;align-items:end;gap:12px}
+.cw-bot b{display:block;font:800 clamp(17px,1.4vw,21px)/1.15 var(--f);font-stretch:108%;max-width:16ch}
+.cw-bot span{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.cw .add{flex:none;width:42px;height:42px;border:0;border-radius:50%;background:var(--fg);color:var(--bg);display:grid;place-items:center;transition:transform .2s var(--ease-out)}
+.cw .add:active{transform:scale(.92)}
+.cw .add .ico{width:18px;height:18px}
+
+@media (max-width:900px){
+  .colors-head{grid-template-columns:1fr}
+  .cw-grid{grid-template-columns:1fr 1fr}
+}
+/* names stay under the garment, never across it */
+.cw img{height:66%;translate:-50% -60%}
+.cw-bot b{font-size:clamp(15px,1.2vw,19px)}
+@media (max-width:900px){
+  .cw{aspect-ratio:3/4.4;padding:12px}
+  .cw img{height:54%;translate:-50% -68%}
+  .cw-bot{align-items:end}
+  .cw-bot b{font-size:13.5px;line-height:1.2}
+  .cw-bot span{font-size:13px}
+  .cw .add{width:34px;height:34px}
+  .cw-top{font-size:10px}
+}
+
+/* round ten: every colourway sits on the same studio sweep, so the colour comes only from the garment.
+   A cool white-to-grey with a faint cobalt cast: quieter than flat white, never louder than the product. */
+.cw{--bg:#e9ecf1;--fg:var(--ink);background:radial-gradient(120% 90% at 50% 18%,#fbfcfd 0%,#eef1f5 38%,#dde2ea 72%,#cbd2de 100%)}
+.cw::after{content:"";position:absolute;inset:auto 0 0 0;height:42%;z-index:-1;background:linear-gradient(0deg,rgba(203,210,222,.9),rgba(203,210,222,0))}
+.cw img{filter:drop-shadow(0 26px 22px rgba(20,33,61,.22)) drop-shadow(0 4px 6px rgba(20,33,61,.12))}
+.cw .add{background:var(--ink);color:#fff}
+.cw-top{color:#4a5160}

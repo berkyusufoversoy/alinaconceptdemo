@@ -1,0 +1,21 @@
+/* sealed scene layers: world, wordmark, person — wiped as one, never separated */
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.scenes{position:absolute;inset:0;overflow:hidden;background:#0c0d10;touch-action:pan-y;cursor:grab;outline:none}
+.scenes.drag{cursor:grabbing}
+.scenes:focus-visible{box-shadow:inset 0 0 0 3px var(--vis)}
+.scene{position:absolute;inset:0;overflow:hidden;visibility:hidden;will-change:clip-path}
+.scene.on{visibility:visible}
+.s-bg,.s-fg{position:absolute;inset:0;transform-origin:56% 60%;will-change:transform}
+.scene .world,.scene .person{position:absolute;left:0;top:0;max-width:none;transform-origin:0 0;user-select:none;-webkit-user-drag:none;pointer-events:none}
+.s-shade{position:absolute;inset:0;background:
+  linear-gradient(90deg,rgba(8,9,12,.72) 0%,rgba(8,9,12,.38) 26%,rgba(8,9,12,0) 46%),
+  linear-gradient(0deg,rgba(8,9,12,.7) 0%,rgba(8,9,12,0) 34%),
+  linear-gradient(180deg,rgba(8,9,12,.45) 0%,rgba(8,9,12,0) 18%);transition:opacity .6s ease}
+.scene .wordmark{position:absolute;z-index:auto}
+body.is-detail .scene .wordmark{opacity:0}
+body.is-detail .s-shade{opacity:.55}
+.scenes .person{cursor:zoom-in;pointer-events:none}
+@media (max-width:900px){
+  .s-shade{background:linear-gradient(180deg,rgba(8,9,12,.65) 0%,rgba(8,9,12,0) 32%),linear-gradient(0deg,rgba(8,9,12,.75) 0%,rgba(8,9,12,0) 30%)}
+}
+.scene .world{opacity:1;transition:none}

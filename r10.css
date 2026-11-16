@@ -1,0 +1,15 @@
+/* ===================== round ten ===================== */
+.kit-head h3{font-size:clamp(40px,5vw,84px)}
+/* colourways: one sweep, ink type everywhere; the floor shade sits behind the garment, not over it */
+.cw{color:var(--ink)!important}
+.cw::after{z-index:-2}
+.cw img{z-index:-1}
+.cw .add{background:var(--ink)!important;color:#fff!important}
+
+/* footer: Mock 2 shipped. People in front at full height, a hairline outline over each letter. */
+.fl-s{position:absolute;left:0;top:0;z-index:2;color:transparent;-webkit-text-stroke:1.25px rgba(255,255,255,.9);pointer-events:none;line-height:inherit}
+.fl-p{z-index:1}
+.js .fin-mark .fl-s{clip-path:inset(100% 0 0 0)}
+.js .fin-mark.in .fl-s{clip-path:inset(0);transition:clip-path 1.2s var(--ease-in-out) calc(var(--i)*.12s + .2s)}
+@media (max-width:900px){.fl-s{-webkit-text-stroke-width:1px}}
+@media (max-width:900px){.foot .fin-mark{padding-top:15vw}}

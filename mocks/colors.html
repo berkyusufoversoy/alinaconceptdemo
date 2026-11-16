@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ALINA light mocks</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=JetBrains+Mono:wght@500;600&display=swap">
+<style>
+  :root{--ink:#0f1115;--ink2:#3a3f48;--mono:"JetBrains Mono",monospace;--f:"Archivo",sans-serif;--ease:cubic-bezier(.22,1,.36,1)}
+  @property --ang{syntax:"<angle>";inherits:false;initial-value:0deg}
+  *{box-sizing:border-box}
+  body{margin:0;background:#050608;color:var(--ink);font:500 16px/1.4 var(--f)}
+  .mock{position:relative;isolation:isolate;overflow:hidden;padding:120px 0 110px}
+  .tag{position:absolute;left:28px;top:28px;display:flex;gap:14px;align-items:baseline;z-index:9;max-width:calc(100% - 56px);flex-wrap:wrap}
+  .tag b{font:600 13px var(--mono);background:var(--ink);color:#fff;padding:7px 12px;border-radius:5px}
+  .tag span{font:800 22px var(--f);font-stretch:110%}
+  .tag em{font-style:normal;font-size:14px;opacity:.7;max-width:70ch}
+  .dust{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+  .beam{position:absolute;inset:-20% -30%;z-index:0;pointer-events:none}
+  .in{position:relative;z-index:1;width:min(1320px,100% - 48px);margin:0 auto}
+  .head{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(24px,5vw,80px);align-items:end;margin-bottom:clamp(32px,4vw,56px)}
+  .head h2{margin:0;font:900 clamp(44px,6.2vw,104px)/.94 var(--f);font-stretch:122%;letter-spacing:-.035em}
+  .head h2 i{font-style:normal}
+  .head p{margin:0 0 .4em;font-size:clamp(16px,1.3vw,19px);line-height:1.55;max-width:42ch;color:var(--ink2)}
+  .grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(10px,1.2vw,18px)}
+  .cw{position:relative;isolation:isolate;overflow:hidden;border-radius:10px;aspect-ratio:3/4;display:flex;flex-direction:column;justify-content:space-between;padding:16px 16px 18px}
+  .cw img{position:absolute;z-index:1;left:50%;top:50%;width:auto;height:66%;max-width:none;translate:-50% -60%;transition:transform .7s var(--ease)}
+  .cw .refl{display:none}
+  .cw canvas{position:absolute;inset:0;width:100%;height:100%;z-index:3;pointer-events:none}
+  .cw-top,.cw-bot{position:relative;z-index:4}
+  .cw-top{display:flex;justify-content:space-between;font:600 11.5px var(--mono);letter-spacing:.05em;text-transform:uppercase}
+  .cw-bot{display:flex;justify-content:space-between;align-items:end;gap:12px}
+  .cw-bot b{display:block;font:800 clamp(15px,1.2vw,19px)/1.15 var(--f);font-stretch:108%;max-width:16ch}
+  .cw-bot span{font-weight:700;font-variant-numeric:tabular-nums}
+  .add{flex:none;width:42px;height:42px;border:0;border-radius:50%;display:grid;place-items:center;font:600 22px/1 var(--f);cursor:pointer}
+  @media (hover:hover){.cw:hover img{transform:scale(1.04) translateY(-1.5%)}}
+
+  /* 1 · Sedef: pearl and silver, a slow pass of light, glints on the reflective tape */
+  .v1{background:radial-gradient(70% 60% at 15% 0%,#fbfcfd 0%,rgba(251,252,253,0) 70%),linear-gradient(180deg,#eceef1,#e1e4e9)}
+  .v1 .cw{background:radial-gradient(110% 80% at 50% 28%,#fff 0%,#f2f4f7 40%,#e0e4ea 74%,#d0d6df 100%)}
+  .v1 .cw::after{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;z-index:5;pointer-events:none;
+    background:linear-gradient(140deg,#fff 0%,#b8c0cb 30%,#f5f7f9 52%,#a7b0bd 80%,#e9ecf0 100%);
+    -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+  .v1 .sheen{position:absolute;inset:0;z-index:2;pointer-events:none;mix-blend-mode:screen;
+    background:linear-gradient(105deg,transparent 38%,rgba(255,255,255,.38) 50%,transparent 62%) no-repeat;background-size:320% 100%;background-position:160% 0;
+    animation:sheen 10s ease-in-out infinite;animation-delay:calc(var(--i) * .7s)}
+  @keyframes sheen{0%{background-position:160% 0}26%,100%{background-position:-60% 0}}
+  .v1 .cw-top{color:#535c6b}
+  .v1 .cw-bot span{color:#4f5868}
+  .v1 .add{background:linear-gradient(160deg,#2a2f38,#0f1115);color:#e9edf2;box-shadow:inset 0 1px 0 rgba(255,255,255,.18)}
+  .v1 .head h2 i{background:linear-gradient(160deg,#c9d0d9,#7d8796);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+  /* 2 · Şampanya: warm ivory, sparse gold dust in the air, champagne for small marks only */
+  .v2{background:radial-gradient(55% 50% at 88% 6%,rgba(222,198,146,.22),rgba(222,198,146,0) 70%),linear-gradient(180deg,#f4f0e8,#ebe5da)}
+  .v2 .cw{background:radial-gradient(70% 55% at 50% 38%,rgba(238,224,190,.55) 0%,rgba(238,224,190,0) 70%),radial-gradient(110% 80% at 50% 25%,#fffdf9 0%,#f4efe6 45%,#e6dfd2 80%,#dad2c2 100%);box-shadow:0 0 0 1px rgba(150,120,60,.12)}
+  .v2 .cw::before{content:"";position:absolute;left:16px;right:16px;top:0;height:1px;z-index:5;background:linear-gradient(90deg,rgba(184,148,76,0),rgba(184,148,76,.9) 50%,rgba(184,148,76,0))}
+  .v2 .cw-top{color:#8a6d33}
+  .v2 .cw-bot span{color:#7a5f28}
+  .v2 .add{background:var(--ink);color:#f1e3bf}
+  .v2 .head h2 i{color:#b48f45}
+
+  /* 3 · Gece: dark field, a silver spot on each piece, silver and gold glints */
+  .v3{background:radial-gradient(60% 50% at 50% 0%,rgba(29,45,82,.55),rgba(29,45,82,0) 70%),#0c0f15;color:#eef1f5}
+  .v3 .tag b{background:#eef1f5;color:var(--ink)}
+  .v3 .head h2{color:#f2f4f7}
+  .v3 .head h2 i{color:#d9bf87}
+  .v3 .head p{color:#aab2bf}
+  .v3 .cw{background:radial-gradient(55% 48% at 50% 0%,rgba(226,233,243,.2),rgba(226,233,243,0) 75%),radial-gradient(45% 12% at 50% 80%,rgba(255,255,255,.08),rgba(255,255,255,0)),linear-gradient(180deg,#191d26,#10131a);color:#eef1f5}
+  .v3 .cw::after{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;z-index:5;pointer-events:none;
+    background:linear-gradient(150deg,rgba(217,191,135,.55),rgba(255,255,255,.08) 35%,rgba(255,255,255,.04) 65%,rgba(200,210,224,.35));
+    -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+  .v3 .cw img{filter:drop-shadow(0 24px 26px rgba(0,0,0,.55))}
+  .v3 .cw-top{color:#9aa3b2}
+  .v3 .cw-bot span{color:#d9bf87}
+  .v3 .add{background:#eef1f5;color:var(--ink)}
+
+  /* 4 · Folyo: a soft shaft of light across the section, foil edges, reflections; glints only on hover */
+  .v4{background:linear-gradient(180deg,#eceae5,#e3e0da)}
+  .v4 .beam{background:linear-gradient(112deg,transparent 0 30%,rgba(255,255,255,.8) 43%,rgba(242,229,198,.45) 50%,transparent 63%);animation:beam 22s ease-in-out infinite alternate}
+  @keyframes beam{from{transform:translateX(-8%)}to{transform:translateX(8%)}}
+  .v4 .cw{background:radial-gradient(110% 80% at 50% 22%,#fcfcfd 0%,#eff1f4 42%,#dfe2e8 76%,#d3d7de 100%)}
+  .v4 .cw::after{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.5px;z-index:5;pointer-events:none;
+    background:conic-gradient(from var(--ang),#c4cad3,#fff 12%,#d8bf8a 22%,#f7f1e3 32%,#aab2be 50%,#fff 62%,#d8bf8a 74%,#eef0f3 86%,#c4cad3);
+    -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;
+    animation:ang 40s linear infinite}
+  @media (hover:hover){.v4 .cw:hover::after{animation-duration:5s}}
+  @keyframes ang{to{--ang:360deg}}
+  .v4 .cw .refl{display:block;z-index:0;top:76%;translate:-50% 0;transform:scaleY(-1);opacity:.16;filter:blur(1px);
+    -webkit-mask:linear-gradient(0deg,rgba(0,0,0,0) 72%,#000 100%);mask:linear-gradient(0deg,rgba(0,0,0,0) 72%,#000 100%)}
+  .v4 .cw:hover .refl{transform:scaleY(-1)}
+  .v4 .cw-top{color:#5a6170}
+  .v4 .cw-bot span{color:#7a6232}
+  .v4 .add{background:var(--ink);color:#fff}
+  .v4 .head h2 i{background:linear-gradient(120deg,#b9c0ca,#f6efe0 40%,#c9a965 60%,#e9ecf0);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+  @media (max-width:900px){
+    .head{grid-template-columns:1fr}
+    .grid{grid-template-columns:1fr 1fr}
+    .cw{padding:12px;aspect-ratio:3/4.4}
+    .cw img{height:54%;translate:-50% -68%}
+    .cw-bot b{font-size:13.5px}.add{width:34px;height:34px}
+    .tag em{display:none}
+  }
+  @media (prefers-reduced-motion:reduce){.sheen,.beam,.cw::after{animation:none!important}}
+</style>
+</head>
+<body>
+<a href="colors2.html" style="position:fixed;right:16px;top:16px;z-index:30;font:600 12px 'JetBrains Mono',monospace;color:#fff;background:#0f1115;padding:9px 12px;border-radius:5px;text-decoration:none">Mock 5–11 →</a>
+<section class="mock v1" data-v="1"><div class="tag"><b>1</b><span>Sedef</span><em>Gümüş tonlu stüdyo fonu ve gümüş kenar. Arada bir ürünün üstünden ışık geçer; reflektör şeritlerde tek tük parıltı. Altın yok.</em></div><div class="in"></div></section>
+<section class="mock v2" data-v="2"><canvas class="dust"></canvas><div class="tag"><b>2</b><span>Şampanya</span><em>Sıcak fildişi zemin, havada çok seyrek altın tozu. Altın yalnızca ince çizgide, fiyatta ve noktada.</em></div><div class="in"></div></section>
+<section class="mock v3" data-v="3"><canvas class="dust"></canvas><div class="tag"><b>3</b><span>Gece</span><em>Koyu zemin, her ürüne yukarıdan gümüş bir spot; kenarlarda gümüş ve altın parıltılar. En iddialısı.</em></div><div class="in"></div></section>
+<section class="mock v4" data-v="4"><div class="beam"></div><div class="tag"><b>4</b><span>Folyo</span><em>Bölümü çapraz kesen yumuşak bir ışık, kartlarda gümüş-şampanya folyo kenar, zeminde yansıma. Parıltı yalnızca imleç üstündeyken.</em></div><div class="in"></div></section>
+<script>
+const P = [['t1','Alaska Hi-Vis 5’i 1 Arada Parka Turuncu',0,7100],['t2','Alaska 5’i 1 Arada Parka Lacivert',0,7000],['t3','Maxima FR Ceket',1,4600],['t4','Arrowstar Softshell Mont Siyah',2,3500],
+           ['t5','Maxima FR Yelek',3,3300],['t6','Master Ceket',4,2900],['t7','Tork Softshell Kaban',5,2500],['t8','Rubi Softshell Mont Gri',2,2300]];
+const KIND = ['5’i 1 arada parka','Alev almaz ceket','Softshell mont','Alev almaz yelek','İş ceketi','Softshell kaban'];
+const tl = n => n.toLocaleString('tr-TR') + ' ₺';
+const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+/* per variant: which glint colours, how many at once, dust, whether glints only show on hover */
+const CFG = { 1: { cols: ['silver'], n: 1.4, dark: false }, 2: { cols: ['gold'], n: 1.2, dark: false, dust: { col: 'gold', n: 55 } },
+              3: { cols: ['silver', 'silver', 'gold'], n: 2.2, dark: true, dust: { col: 'silver', n: 45 } }, 4: { cols: ['silver', 'gold'], n: 0, hover: 3, dark: false } };
+const PAL = {
+  light: { silver: { under: 'rgba(96,108,128,', arm: 'rgba(255,255,255,', glow: 'rgba(205,214,228,' }, gold: { under: 'rgba(150,112,40,', arm: 'rgba(255,248,226,', glow: 'rgba(222,190,120,' } },
+  dark:  { silver: { under: null, arm: 'rgba(240,244,250,', glow: 'rgba(190,204,226,' }, gold: { under: null, arm: 'rgba(255,240,205,', glow: 'rgba(222,188,118,' } } };
+
+document.querySelectorAll('.mock').forEach(sec => {
+  sec.querySelector('.in').innerHTML = `<header class="head"><h2>Serinin en<br>iddialıları<i>.</i></h2><p>5’i 1 arada sistemler, alev almaz katmanlar, laboratuvarda test edilen kumaşlar. En zorlu sahalar için tasarladığımız parçalar.</p></header>
+  <ul class="grid">${P.map(([f, n, k, p], i) => `<li class="cw" style="--i:${i % 4}"><img class="refl" src="../assets/top/${f}.webp?v=1" alt=""><img class="pc" src="../assets/top/${f}.webp?v=1" alt="${n}"><div class="sheen"></div><canvas></canvas>
+    <div class="cw-top"><span>${KIND[k]}</span><span>${String(i + 1).padStart(2, '0')}</span></div>
+    <div class="cw-bot"><div><b>${n}</b><span>${tl(p)}</span></div><button class="add" aria-label="${n}: sepete ekle">+</button></div></li>`).join('')}</ul>`;
+  if (sec.dataset.v !== '1') sec.querySelectorAll('.sheen').forEach(s => s.remove());
+});
+
+/* where light can catch: the garment's silhouette edge, and its brightest pixels (the reflective tape) */
+const SPOTS = {};
+function spots(img) {
+  if (SPOTS[img.src]) return SPOTS[img.src];
+  const W = 110, H = Math.round(W * img.naturalHeight / img.naturalWidth), c = document.createElement('canvas'); c.width = W; c.height = H;
+  const x = c.getContext('2d', { willReadFrequently: true }); x.drawImage(img, 0, 0, W, H); const d = x.getImageData(0, 0, W, H).data, A = (i, j) => d[(j * W + i) * 4 + 3];
+  const edge = [], tape = [];
+  for (let j = 1; j < H - 1; j++) for (let i = 1; i < W - 1; i++) {
+    const o = (j * W + i) * 4; if (d[o + 3] < 200) continue;
+    if (A(i - 1, j) < 60 || A(i + 1, j) < 60 || A(i, j - 1) < 60) { if (j / H < .7 || Math.random() < .3) edge.push([i / W, j / H]); continue; }
+    const r = d[o], g = d[o + 1], b = d[o + 2], l = .3 * r + .59 * g + .11 * b, sat = Math.max(r, g, b) - Math.min(r, g, b);
+    if (l > 175 && sat < 40) tape.push([i / W, j / H]);
+  }
+  return SPOTS[img.src] = { edge, tape };
+}
+const pick = s => { const useTape = s.tape.length > 8 && Math.random() < .6, L = useTape ? s.tape : s.edge; return L.length ? L[(Math.random() * L.length) | 0] : [.5, .3]; };
+
+function star(c, x, y, r, a, col, rot) {
+  c.save(); c.translate(x, y); c.rotate(rot);
+  const g = c.createRadialGradient(0, 0, 0, 0, 0, r * .75); g.addColorStop(0, col.glow + (a * .55) + ')'); g.addColorStop(1, col.glow + '0)');
+  c.fillStyle = g; c.beginPath(); c.arc(0, 0, r * .75, 0, 7); c.fill();
+  const arm = (L, w, ang, base) => { c.save(); c.rotate(ang); const lg = c.createLinearGradient(-L, 0, L, 0);
+    lg.addColorStop(0, base + '0)'); lg.addColorStop(.5, base + a + ')'); lg.addColorStop(1, base + '0)'); c.fillStyle = lg;
+    c.beginPath(); c.moveTo(-L, 0); c.quadraticCurveTo(0, -w, L, 0); c.quadraticCurveTo(0, w, -L, 0); c.fill(); c.restore(); };
+  if (col.under) { arm(r * 1.05, r * .16, 0, col.under); arm(r * 1.05, r * .16, Math.PI / 2, col.under); }
+  arm(r, r * .09, 0, col.arm); arm(r, r * .09, Math.PI / 2, col.arm); arm(r * .42, r * .06, Math.PI / 4, col.arm); arm(r * .42, r * .06, -Math.PI / 4, col.arm);
+  c.beginPath(); c.arc(0, 0, Math.max(.8, r * .07), 0, 7); c.fillStyle = col.arm + Math.min(1, a * 1.2) + ')'; c.fill();
+  c.restore();
+}
+
+const live = new Set(), tiles = [], dusts = [];
+document.querySelectorAll('.mock').forEach(sec => {
+  const cfg = CFG[sec.dataset.v], pal = PAL[cfg.dark ? 'dark' : 'light'];
+  sec.querySelectorAll('.cw').forEach(tile => {
+    const T = { tile, sec, cfg, pal, cv: tile.querySelector('canvas'), img: tile.querySelector('.pc'), g: [], next: performance.now() + Math.random() * 2500, hov: false };
+    T.ctx = T.cv.getContext('2d'); tiles.push(T);
+    if (cfg.hover) { tile.addEventListener('pointerenter', () => { T.hov = true; for (let k = 0; k < cfg.hover; k++) T.next = 0; }); tile.addEventListener('pointerleave', () => T.hov = false); }
+  });
+  const dc = sec.querySelector('canvas.dust');
+  if (dc && cfg.dust) { const D = { sec, cv: dc, ctx: dc.getContext('2d'), cfg, p: [] }; dusts.push(D); }
+});
+const io = new IntersectionObserver(es => es.forEach(e => e.isIntersecting ? live.add(e.target) : live.delete(e.target)));
+document.querySelectorAll('.mock').forEach(s => io.observe(s));
+
+function size(cv) { const r = cv.getBoundingClientRect(), dpr = Math.min(2, devicePixelRatio || 1);
+  if (cv.width !== Math.round(r.width * dpr) || cv.height !== Math.round(r.height * dpr)) { cv.width = Math.round(r.width * dpr); cv.height = Math.round(r.height * dpr); }
+  return { w: r.width, h: r.height, dpr }; }
+function seedDust(D) { const { w, h } = size(D.cv), n = Math.round(D.cfg.dust.n * (w * h) / (1400 * 1100));
+  D.p = Array.from({ length: n }, () => ({ x: Math.random() * w, y: Math.random() * h, r: .5 + Math.random() * 1.1, a: .25 + Math.random() * .55, ph: Math.random() * 6.3, sp: .4 + Math.random() * .9, vy: -(3 + Math.random() * 7), vx: (Math.random() - .5) * 3, big: Math.random() < .05 })); }
+
+let last = performance.now();
+function frame(now) {
+  const dt = Math.min(.05, (now - last) / 1000); last = now;
+  for (const T of tiles) {
+    if (!live.has(T.sec) || !T.img.complete || !T.img.naturalWidth) continue;
+    const { w, h, dpr } = size(T.cv), c = T.ctx; c.setTransform(dpr, 0, 0, dpr, 0, 0); c.clearRect(0, 0, w, h);
+    const want = T.cfg.hover ? (T.hov ? T.cfg.hover : 0) : T.cfg.n;
+    if (T.g.length < Math.ceil(want) && now > T.next && (T.cfg.hover || Math.random() < want / Math.ceil(want) || T.g.length === 0)) {
+      const tr = T.tile.getBoundingClientRect(), ir = T.img.getBoundingClientRect(), [u, v] = pick(spots(T.img));
+      T.g.push({ x: ir.left - tr.left + u * ir.width, y: ir.top - tr.top + v * ir.height, t0: now, life: 1500 + Math.random() * 900, r: 10 + Math.random() * 9, col: T.cfg.cols[(Math.random() * T.cfg.cols.length) | 0], rot: Math.random() * .5 });
+      T.next = now + (T.cfg.hover ? 140 : 900 + Math.random() * 2600);
+    }
+    T.g = T.g.filter(s => { const t = (now - s.t0) / s.life; if (t >= 1) return false; const e = Math.sin(Math.PI * t);
+      if (T.cfg.dark) c.globalCompositeOperation = 'lighter';
+      star(c, s.x, s.y, s.r * (.55 + .45 * e), Math.pow(e, 1.4) * .95, T.pal[s.col], s.rot + t * .6); c.globalCompositeOperation = 'source-over'; return true; });
+  }
+  for (const D of dusts) {
+    if (!live.has(D.sec)) continue;
+    const { w, h, dpr } = size(D.cv); if (!D.p.length || D.w !== w || D.h !== h) { seedDust(D); D.w = w; D.h = h; }
+    const c = D.ctx; c.setTransform(dpr, 0, 0, dpr, 0, 0); c.clearRect(0, 0, w, h);
+    const gold = D.cfg.dust.col === 'gold', base = gold ? 'rgba(176,138,62,' : 'rgba(222,230,242,', pal = PAL[D.cfg.dark ? 'dark' : 'light'][D.cfg.dust.col];
+    for (const p of D.p) {
+      if (!RM) { p.y += p.vy * dt; p.x += p.vx * dt; if (p.y < -4) { p.y = h + 4; p.x = Math.random() * w; } }
+      const tw = .5 + .5 * Math.sin(now / 1000 * p.sp + p.ph), a = p.a * (.25 + .75 * tw);
+      if (p.big && tw > .7) star(c, p.x, p.y, 4 + 3 * tw, a, pal, 0);
+      else { c.fillStyle = base + a + ')'; c.beginPath(); c.arc(p.x, p.y, p.r, 0, 7); c.fill(); }
+    }
+  }
+  if (!RM) requestAnimationFrame(frame);
+}
+document.fonts.ready.then(() => requestAnimationFrame(frame));
+if (RM) setTimeout(() => frame(performance.now()), 600);
+</script>
+</body>
+</html>

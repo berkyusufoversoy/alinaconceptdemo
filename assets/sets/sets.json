@@ -1,0 +1,623 @@
+[
+ {
+  "name": "Kış Şantiyesi",
+  "env": "Şantiye · Şafak · −12°C",
+  "line": "Ayaz ne kadar sert olursa olsun.",
+  "alt": "Karlı şantiyede omzunda inşaat demiri taşıyan, neon sarı hi-vis parka giymiş usta",
+  "en": {
+   "name": "Winter Site",
+   "env": "Construction site · Dawn · −12°C",
+   "line": "Layer by layer against the cold.",
+   "alt": "Builder in a neon yellow hi-vis parka carrying rebar across a snowy construction site",
+   "items": [
+    {
+     "name": "Alaska Hi-Vis 5-in-1 Parka",
+     "spec": "EN ISO 20471 · 5 in 1"
+    },
+    {
+     "name": "Oscarthin Trousers Navy",
+     "spec": "Reflective tape"
+    },
+    {
+     "name": "Fleece Beanie Navy",
+     "spec": "Thin fleece, fits under a helmet"
+    }
+   ],
+   "spots": [
+    {
+     "t": "Neon yellow, 5 in 1",
+     "d": "Outer parka, inner fleece and vest can each be worn alone."
+    },
+    {
+     "t": "Fleece beanie",
+     "d": "Thin enough for under a helmet, warm enough for frost."
+    },
+    {
+     "t": "Reflective cuffs",
+     "d": "Visible in low light, under snow and fog."
+    }
+   ]
+  },
+  "size": [
+   1536,
+   1024
+  ],
+  "box": {
+   "x": 0.3235677083333333,
+   "y": 0.115234375,
+   "w": 0.2962239583333333,
+   "h": 0.853515625
+  },
+  "world": "assets/sets/01-world.jpg",
+  "worldSm": "assets/sets/01-world-sm.jpg",
+  "fig": "assets/sets/01-fig.webp",
+  "items": [
+   {
+    "name": "Alaska Hi-Vis 5 in 1 Parka",
+    "price": 7100,
+    "spec": "EN ISO 20471 · 5'i 1 arada",
+    "img": "assets/sets/items/01-0.jpg"
+   },
+   {
+    "name": "Oscarthin Pantolon Lacivert",
+    "price": 650,
+    "spec": "Reflektör bantlı",
+    "img": "assets/sets/items/01-1.jpg"
+   },
+   {
+    "name": "Polar Bere Lacivert",
+    "price": 200,
+    "spec": "Kask altına ince polar",
+    "img": "assets/sets/items/01-2.jpg"
+   }
+  ],
+  "spots": [
+   {
+    "x": 0.4902929587185413,
+    "y": 0.33886727757494234,
+    "t": "Neon sarı, 5'i 1 arada",
+    "d": "Dış parka, iç polar ve yelek ayrı ayrı giyilebilir."
+   },
+   {
+    "x": 0.5043145303672316,
+    "y": 0.12725313460799384,
+    "t": "Polar bere",
+    "d": "Kask altına sığacak kadar ince, ayaz için yeterince sıcak."
+   },
+   {
+    "x": 0.4715975298536209,
+    "y": 0.7419418356072253,
+    "t": "Reflektörlü paça",
+    "d": "Kar ve sis altında alçak ışıkta görünür."
+   }
+  ]
+ },
+ {
+  "name": "Enerji ve Elektrik",
+  "env": "Trafo merkezi · Akşam",
+  "line": "Elektrik arkına ve aleve karşı, vardiya boyunca.",
+  "alt": "Trafo merkezinde omzunda kablo taşıyan, alev almaz lacivert kaban giymiş elektrik mühendisi",
+  "en": {
+   "name": "Power Grid",
+   "env": "Substation · Dusk",
+   "line": "Arc and flame protection, all shift long.",
+   "alt": "Electrical engineer in a flame-resistant navy coat carrying cable at a substation",
+   "items": [
+    {
+     "name": "Maxima FR Quilted Coat",
+     "spec": "EN ISO 11612 · IEC 61482-2"
+    },
+    {
+     "name": "Maxima FR Trousers",
+     "spec": "EN ISO 11612"
+    },
+    {
+     "name": "Maxima FR Shirt",
+     "spec": "Flame-resistant base layer"
+    }
+   ],
+   "spots": [
+    {
+     "t": "Reflective tape",
+     "d": "Yellow-edged silver tape on chest, sleeves and legs."
+    },
+    {
+     "t": "FR badges",
+     "d": "Heat, flame and arc ratings above the pocket."
+    },
+    {
+     "t": "Arc-glove fit",
+     "d": "Cuffs are cut to close over the glove."
+    }
+   ]
+  },
+  "size": [
+   1536,
+   1024
+  ],
+  "box": {
+   "x": 0.3743489583333333,
+   "y": 0.0556640625,
+   "w": 0.23111979166666666,
+   "h": 0.91796875
+  },
+  "world": "assets/sets/02-world.jpg",
+  "worldSm": "assets/sets/02-world-sm.jpg",
+  "fig": "assets/sets/02-fig.webp",
+  "items": [
+   {
+    "name": "Maxima FR Kapitoneli Kaban",
+    "price": 10000,
+    "spec": "EN ISO 11612 · IEC 61482-2",
+    "img": "assets/sets/items/02-0.jpg"
+   },
+   {
+    "name": "Maxima FR Pantolon",
+    "price": 3600,
+    "spec": "EN ISO 11612",
+    "img": "assets/sets/items/02-1.jpg"
+   },
+   {
+    "name": "Maxima FR Gömlek",
+    "price": 3500,
+    "spec": "Alev almaz astar katmanı",
+    "img": "assets/sets/items/02-2.jpg"
+   }
+  ],
+  "spots": [
+   {
+    "x": 0.47748561507936504,
+    "y": 0.4011375708215298,
+    "t": "Reflektör bant",
+    "d": "Sarı kenarlı gümüş bant göğüs, kol ve paçada."
+   },
+   {
+    "x": 0.5360887896825397,
+    "y": 0.6208259560906515,
+    "t": "FR rozetleri",
+    "d": "Isı, alev ve ark koruma sınıfları cebin üstünde."
+   },
+   {
+    "x": 0.40986656746031747,
+    "y": 0.29129337818696877,
+    "t": "Ark sınıfı eldiven uyumu",
+    "d": "Kol ağzı eldivenin üstüne kapanacak şekilde kesildi."
+   }
+  ]
+ },
+ {
+  "name": "Arazi ve Outdoor",
+  "env": "Baraj sahası · Rüzgâr · Yağmur",
+  "line": "Rüzgâr, yağmur, yokuş: fark etmez.",
+  "alt": "Rüzgârlı baraj sahasında beton bloğa basan, kırmızı softshell mont giymiş saha mühendisi",
+  "en": {
+   "name": "Field Work",
+   "env": "Dam site · Wind · Rain",
+   "line": "Wind, rain, slope: no difference.",
+   "alt": "Field engineer in a red softshell jacket with one foot on a concrete block at a windy dam site",
+   "items": [
+    {
+     "name": "Arrowstar Softshell Jacket Red",
+     "spec": "Water-repellent softshell · hooded"
+    },
+    {
+     "name": "Arrowstar Softshell Trousers Black",
+     "spec": "Stretch, reflective strips"
+    }
+   ],
+   "spots": [
+    {
+     "t": "Hood",
+     "d": "Adjustable, stays put in the wind."
+    },
+    {
+     "t": "Tablet pocket",
+     "d": "Wide zipped chest pocket."
+    },
+    {
+     "t": "Stretch knees",
+     "d": "Steps, rock, scaffolding: nothing holds you back."
+    }
+   ]
+  },
+  "size": [
+   1536,
+   1024
+  ],
+  "box": {
+   "x": 0.37890625,
+   "y": 0.154296875,
+   "w": 0.2623697916666667,
+   "h": 0.798828125
+  },
+  "world": "assets/sets/03-world.jpg",
+  "worldSm": "assets/sets/03-world-sm.jpg",
+  "fig": "assets/sets/03-fig.webp",
+  "items": [
+   {
+    "name": "Arrowstar Softshell Mont Kırmızı",
+    "price": 3500,
+    "spec": "Su itici softshell · kapüşonlu",
+    "img": "assets/sets/items/03-0.jpg"
+   },
+   {
+    "name": "Arrowstar Softshell Pantolon Siyah",
+    "price": 2350,
+    "spec": "Esnek, reflektör şeritli",
+    "img": "assets/sets/items/03-1.jpg"
+   }
+  ],
+  "spots": [
+   {
+    "x": 0.4924029042494481,
+    "y": 0.1931774375,
+    "t": "Kapüşon",
+    "d": "Rüzgârda yerinde kalan ayarlanabilir kapüşon."
+   },
+   {
+    "x": 0.4479216680463576,
+    "y": 0.39931343750000003,
+    "t": "Tablet cebi",
+    "d": "Göğüste geniş fermuarlı cep."
+   },
+   {
+    "x": 0.5769172530353202,
+    "y": 0.6643454375000001,
+    "t": "Esnek dizler",
+    "d": "Basamak, kaya, iskele: hareketi kısıtlamaz."
+   }
+  ]
+ },
+ {
+  "name": "Gece Yol Çalışması",
+  "env": "Otoyol · Gece · Yağmur",
+  "line": "Farlarda parlar, yolda korur.",
+  "alt": "Yağmurlu gece otoyolda kırmızı ışıklı çubukla trafiği yöneten, turuncu hi-vis parka giymiş yol işçisi",
+  "en": {
+   "name": "Night Roadworks",
+   "env": "Motorway · Night · Rain",
+   "line": "Be seen, stay safe.",
+   "alt": "Road worker in an orange hi-vis parka directing traffic with a lit baton on a rainy motorway at night",
+   "items": [
+    {
+     "name": "Alaska Hi-Vis Parka Neon Orange",
+     "spec": "EN ISO 20471 · waterproof"
+    },
+    {
+     "name": "Berlin Trousers",
+     "spec": "Reflective tape"
+    }
+   ],
+   "spots": [
+    {
+     "t": "Double reflective tape",
+     "d": "Picked out by headlights from hundreds of metres."
+    },
+    {
+     "t": "Leg band",
+     "d": "Placed for dipped headlights."
+    },
+    {
+     "t": "Adjustable cuff",
+     "d": "Keeps rain out of the sleeve."
+    }
+   ]
+  },
+  "size": [
+   1536,
+   1024
+  ],
+  "box": {
+   "x": 0.400390625,
+   "y": 0.1279296875,
+   "w": 0.3072916666666667,
+   "h": 0.791015625
+  },
+  "world": "assets/sets/04-world.jpg",
+  "worldSm": "assets/sets/04-world-sm.jpg",
+  "fig": "assets/sets/04-fig.webp",
+  "items": [
+   {
+    "name": "Alaska Hi-Vis Parka Neon Turuncu",
+    "price": 2550,
+    "spec": "EN ISO 20471 · su geçirmez",
+    "img": "assets/sets/items/04-0.jpg"
+   },
+   {
+    "name": "Berlin Pantolon",
+    "price": 1800,
+    "spec": "Reflektör bantlı",
+    "img": "assets/sets/items/04-1.jpg"
+   }
+  ],
+  "spots": [
+   {
+    "x": 0.4648077250495295,
+    "y": 0.3745815205857385,
+    "t": "Çift reflektör bant",
+    "d": "Farlarda yüzlerce metreden seçilir."
+   },
+   {
+    "x": 0.44142981519316493,
+    "y": 0.7871451878183362,
+    "t": "Paça bandı",
+    "d": "Alçak far ışığına göre konumlandı."
+   },
+   {
+    "x": 0.5583193644749876,
+    "y": 0.19924196201188454,
+    "t": "Ayarlanabilir manşet",
+    "d": "Yağmur kola girmez."
+   }
+  ]
+ },
+ {
+  "name": "Mutfak",
+  "env": "Açık mutfak · Servis",
+  "line": "Ocağın başında, servis bitene kadar.",
+  "alt": "Açık mutfakta alevli tavayı çeviren, siyah barista önlüğü takmış şef",
+  "en": {
+   "name": "Kitchen",
+   "env": "Open kitchen · Service",
+   "line": "In front of the fire, all service long.",
+   "alt": "Chef in a black barista apron tossing a flaming pan in an open kitchen",
+   "items": [
+    {
+     "name": "Barista Apron Black",
+     "spec": "Adjustable neck strap"
+    },
+    {
+     "name": "Classic Shirt White",
+     "spec": "Band collar, long sleeve"
+    },
+    {
+     "name": "Classic Trousers Black",
+     "spec": "Straight cut, pressed crease"
+    }
+   ],
+   "spots": [
+    {
+     "t": "Barista apron",
+     "d": "Heavy weave, white piping, built for long service."
+    },
+    {
+     "t": "Neck strap",
+     "d": "Adjustable; takes the load off the shoulders."
+    },
+    {
+     "t": "White shirt",
+     "d": "Sleeves roll up; poplin that survives frequent washing."
+    },
+    {
+     "t": "Black trousers",
+     "d": "Straight cut; easy movement all service."
+    }
+   ]
+  },
+  "size": [
+   1536,
+   1024
+  ],
+  "box": {
+   "x": 0.3776041666666667,
+   "y": 0.087890625,
+   "w": 0.33984375,
+   "h": 0.869140625
+  },
+  "world": "assets/sets/05-world.jpg",
+  "worldSm": "assets/sets/05-world-sm.jpg",
+  "fig": "assets/sets/05-fig.webp",
+  "items": [
+   {
+    "name": "Barista Önlük Siyah",
+    "price": 700,
+    "spec": "Ayarlanabilir boyun askısı",
+    "img": "assets/sets/items/05-0.jpg"
+   },
+   {
+    "name": "Klasik Erkek Gömlek Beyaz",
+    "price": 1100,
+    "spec": "Hâkim yaka, uzun kol",
+    "img": "assets/sets/items/05-1.jpg"
+   },
+   {
+    "name": "Klasik Pantolon Siyah",
+    "price": 1050,
+    "spec": "Düz kesim, ütü izli",
+    "img": "assets/sets/items/05-2.jpg"
+   }
+  ],
+  "spots": [
+   {
+    "x": 0.620587551032661,
+    "y": 0.47166565306886227,
+    "t": "Barista önlük",
+    "d": "Kalın dokuma, beyaz biyeli, uzun servise dayanıklı."
+   },
+   {
+    "x": 0.5955155049231509,
+    "y": 0.3017928985778443,
+    "t": "Boyun askısı",
+    "d": "Ayarlanabilir; omza yük bindirmez."
+   },
+   {
+    "x": 0.6757460524735832,
+    "y": 0.38173301833832335,
+    "t": "Beyaz gömlek",
+    "d": "Kolları kıvrılır; sık yıkamaya dayanıklı poplin."
+   },
+   {
+    "x": 0.5554002311479347,
+    "y": 0.8014186470808383,
+    "t": "Siyah pantolon",
+    "d": "Düz kesim; servis boyunca rahat hareket."
+   }
+  ]
+ },
+ {
+  "name": "Özel Güvenlik",
+  "env": "Plaza girişi · Gece · Yağmur",
+  "line": "Her koşulda derli toplu.",
+  "alt": "Yağmurlu gecede plaza girişinde kollarını kavuşturmuş, lacivert softshell ceketli güvenlik görevlisi",
+  "en": {
+   "name": "Security",
+   "env": "Plaza entrance · Night · Rain",
+   "line": "Calm and composed, whatever the weather.",
+   "alt": "Security officer in a navy softshell jacket, arms crossed, at a plaza entrance on a rainy night",
+   "items": [
+    {
+     "name": "Dark Softshell Jacket Navy",
+     "spec": "Windproof softshell"
+    },
+    {
+     "name": "Tommy Trousers",
+     "spec": "Multi-pocket cargo"
+    },
+    {
+     "name": "Security Rain Poncho",
+     "spec": "Waterproof poncho"
+    }
+   ],
+   "spots": [
+    {
+     "t": "Stand collar",
+     "d": "Closes the neck in wind, holds the radio cable."
+    },
+    {
+     "t": "Cargo pocket",
+     "d": "Flapped, for a torch and notebook."
+    }
+   ]
+  },
+  "size": [
+   1536,
+   1024
+  ],
+  "box": {
+   "x": 0.423828125,
+   "y": 0.1572265625,
+   "w": 0.16341145833333334,
+   "h": 0.81640625
+  },
+  "world": "assets/sets/06-world.jpg",
+  "worldSm": "assets/sets/06-world-sm.jpg",
+  "fig": "assets/sets/06-fig.webp",
+  "items": [
+   {
+    "name": "Dark Softshell Ceket Lacivert",
+    "price": 1750,
+    "spec": "Rüzgâr geçirmez softshell",
+    "img": "assets/sets/items/06-0.jpg"
+   },
+   {
+    "name": "Tommy Pantolon",
+    "price": 1500,
+    "spec": "Çok cepli kargo",
+    "img": "assets/sets/items/06-1.jpg"
+   },
+   {
+    "name": "Özel Güvenlik Yağmurluk",
+    "price": 1500,
+    "spec": "Su geçirmez panço",
+    "img": "assets/sets/items/06-2.jpg"
+   }
+  ],
+  "spots": [
+   {
+    "x": 0.5046310284300184,
+    "y": 0.26933925112153345,
+    "t": "Dik yaka",
+    "d": "Rüzgârda boynu kapatır, telsiz kablosunu tutar."
+   },
+   {
+    "x": 0.5508557061464088,
+    "y": 0.6784746507952691,
+    "t": "Kargo cep",
+    "d": "Fener ve not defteri için kapaklı."
+   }
+  ]
+ },
+ {
+  "name": "Depo ve Lojistik",
+  "env": "Lojistik merkezi · Gece vardiyası",
+  "line": "Raflar arasında, gece vardiyasında.",
+  "alt": "Lojistik deposunda paletin yanında diz çöküp barkod okutan, gri yelekli ekip lideri",
+  "en": {
+   "name": "Warehouse",
+   "env": "Logistics hub · Night shift",
+   "line": "Between the racks, at full speed.",
+   "alt": "Team leader in a grey vest kneeling beside a pallet scanning a barcode in a logistics warehouse",
+   "items": [
+    {
+     "name": "Tommy Vest",
+     "spec": "Multi-pocket · reflective piping"
+    },
+    {
+     "name": "King Fleece Jacket Navy",
+     "spec": "Heavy fleece"
+    },
+    {
+     "name": "Star Denim Trousers",
+     "spec": "Stretch denim · cargo pocket"
+    }
+   ],
+   "spots": [
+    {
+     "t": "Multi-pocket vest",
+     "d": "Scanner, pen and labels on you at once."
+    },
+    {
+     "t": "Stretch denim",
+     "d": "Kneel, stand, repeat: comfortable."
+    }
+   ]
+  },
+  "size": [
+   1536,
+   1024
+  ],
+  "box": {
+   "x": 0.3072916666666667,
+   "y": 0.1796875,
+   "w": 0.3268229166666667,
+   "h": 0.7216796875
+  },
+  "world": "assets/sets/07-world.jpg",
+  "worldSm": "assets/sets/07-world-sm.jpg",
+  "fig": "assets/sets/07-fig.webp",
+  "items": [
+   {
+    "name": "Tommy Yelek",
+    "price": 1800,
+    "spec": "Çok cepli · reflektör biyeli",
+    "img": "assets/sets/items/07-0.jpg"
+   },
+   {
+    "name": "King Polar Ceket Lacivert",
+    "price": 900,
+    "spec": "Kalın polar",
+    "img": "assets/sets/items/07-1.jpg"
+   },
+   {
+    "name": "Star Kot Pantolon",
+    "price": 1200,
+    "spec": "Esnek kot · kargo cep",
+    "img": "assets/sets/items/07-2.jpg"
+   }
+  ],
+  "spots": [
+   {
+    "x": 0.5266796506137866,
+    "y": 0.4432997398269411,
+    "t": "Çok cepli yelek",
+    "d": "Okuyucu, kalem ve etiket aynı anda yanında."
+   },
+   {
+    "x": 0.5456409348441926,
+    "y": 0.8269713955799813,
+    "t": "Esnek kot",
+    "d": "Diz çökmek, kalkmak, tekrar: rahat."
+   }
+  ]
+ }
+]
