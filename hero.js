@@ -106,7 +106,9 @@ function geom(s) {
   const W = heroEl.clientWidth, H = heroEl.clientHeight, [iw, ih] = s.size;
   const k = Math.max(W / iw, H / ih), dw = iw * k, dh = ih * k;
   const target = mobile() ? W * .5 : W * .56, pcx = (s.box.x + s.box.w / 2) * dw;
-  const left = Math.min(0, Math.max(W - dw, target - pcx)), top = (H - dh) / 2;
+  /* centred vertically, unless that would crop the head: on wide, short screens the image drops so the head clears the nav */
+  const head = 92 - s.box.y * dh, top = Math.min(0, Math.max(H - dh, (H - dh) / 2, head));
+  const left = Math.min(0, Math.max(W - dw, target - pcx));
   return { dw, dh, left, top, person: { x: left + s.box.x * dw, y: top + s.box.y * dh, w: s.box.w * dw, h: s.box.h * dh } };
 }
 function place(i) {
