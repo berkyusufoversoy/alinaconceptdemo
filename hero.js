@@ -517,7 +517,7 @@ function drawNet(p) {
 }
 
 /* ---------- 2 · distributors ---------- */
-const DSTATS = [['46', ['ülkede distribütör', 'countries with distributors']], ['320+', ['bayi ve satış noktası', 'dealers and points of sale']], ['81', ['ilde teslimat', 'provinces served in Türkiye']], ['48 sa', ['içinde stoktan sevk', 'dispatch from stock']]];
+const DSTATS = [['46', ['ülkede distribütör', 'countries with distributors']], ['320+', ['bayi ve satış noktası', 'dealers and points of sale']], ['81', ['ilde teslimat', 'provinces served in Türkiye']], ['48', ['saatte stoktan sevk', 'hours to dispatch from stock']]];
 /* the box a new distributor opens on day one: every object in it stands for something the network gives you */
 const PERKS = [
   { x: 0.8, y: 0.36, h: ['Kuruma özel renk ve kumaş', 'Custom colour and fabric'], d: ['Kartelada gördüğünüz her renk, müşteriniz için üretilebilir.', 'Every colour in the swatch book can be made for your customer.'] },
@@ -688,7 +688,7 @@ trSet(PERKS, 'd', ['Kartelada gördüğünüz her rengi müşteriniz için üret
 [['Kumaş', 'Her top kumaş test raporuyla gelir ve parti numarasıyla kaydedilir. Dokusunu önce elimizle kontrol ederiz.'], ['Kesim', 'Kat kat serilen kumaş pastal çizgisinden kesilir. Bütün bedenler aynı kalıptan çıkar.'], ['Dikim', 'Çift dikiş, dayanıklı iş kıyafetinin imzasıdır. Dikim bandında her makineci kendi işinin ustasıdır.'], ['Reflektör bant', 'Reflektör bant ısıyla yapıştırılır ve standardın öngördüğü yere yerleştirilir.'], ['Kontrol', 'Her partiden numune alınıp ölçülür. Dikiş payı tutmayan parti sevk edilmez.'], ['Sevkiyat', 'Ürünler beden ve kişi bazında paketlenir; belgeleriyle birlikte 81 ile ve dünyaya gönderilir.']].forEach(([h, d], k) => { MSTEPS[k][1][0] = h; MSTEPS[k][2][0] = d; });
 MSTATS[2][1][0] = 'adet / yıl'; MSTATS[3][1][0] = 'içinde numune';
 ['Fason ve özel etiketli üretim', 'Kurumunuza özel renk, kumaş ve kalıp', 'Logo nakışı ve baskı', 'Çerçeve sözleşme ve toplu sipariş', 'Numune ve onay süreci', 'İhracat evrakı ve lojistik'].forEach((v, k) => { CAPS[k][0] = v; });
-DSTATS[3][0] = '48 saat'; DSTATS[3][1][0] = 'içinde stoktan sevk';
+DSTATS[3][0] = '48'; DSTATS[3][1][0] = 'saatte stoktan sevk';
 [['Yüksek görünürlük', 'Floresan kumaş ve reflektör bant miktarına göre üç sınıfa ayrılır. Trafikte ve şantiyede sürücülerin sizi görmesini sağlar.'], ['Isı ve alev', 'Alevle temasa, konvektif ve radyan ısıya karşı test edilir. Kaynak, döküm ve enerji sahaları için.'], ['Elektrik arkı', 'Ark parlamasının ısıl etkisine karşı sınıflandırılır. Pano ve trafo bakım ekipleri için.'], ['En yüksek risk kategorisi', 'Ölümcül riske karşı koruyan KKD’ler onaylanmış kuruluş denetiminden geçer. Maxima FR serisi bu kategoridedir.']].forEach(([h, d], k) => { CERTS[k].t[0] = h; CERTS[k].d[0] = d; });
 
 /* ---------- colourways: real Alina products in colours the sets don't show ---------- */
@@ -713,21 +713,27 @@ CATS[3].img = 'assets/col/c6.webp?v=1'; CATS[3].d = ['Kırmızı, saks, lacivert
 CATS[5] = { n: ['Tişört ve Sweatshirt', 'Polos and Sweatshirts'], d: ['Polo, bisiklet yaka; 10 renk', 'Polo, crew neck; 10 colours'], img: 'assets/col/c1.webp?v=1', u: 't-shirt' };
 
 /* ---------- the footer wordmark grows into the space above it (two-thirds of the gap) ---------- */
-function fitFinMark() {
-  /* grow the wordmark until the tallest head sits just under the legal row */
-  const fm = finMark; fm.style.fontSize = ''; fm.style.fontStretch = '';
+function fitFinMark() { // size the letters so the tallest head sits ~36px under the legal row, on any screen height; desktop only
+  const fm = finMark; fm.style.fontSize = ''; fm.style.fontStretch = ''; fm.style.paddingTop = '';
   if (innerWidth < 900) return;
-  const base = $('.foot .foot-base').getBoundingClientRect(), g0 = fm.querySelector('.fl-g'); if (!g0) return;
-  const r = g0.getBoundingClientRect(), avail = r.bottom - base.bottom - 36; if (avail < 120) return;
-  const cs = parseFloat(getComputedStyle(fm).fontSize), size = Math.max(cs, cs * (avail / 1.56) / r.height);
+  const baseEl = $('.foot .foot-base'), g0 = fm.querySelector('.fl-g'); if (!g0) return;
   const pad2 = parseFloat(getComputedStyle(fm).paddingLeft) * 2, room = fm.clientWidth - pad2;
-  fm.style.fontSize = size + 'px';
+  let size = parseFloat(getComputedStyle(fm).fontSize);
+  for (let it = 0; it < 6; it++) { // converges in one step when the footer is exactly one screen tall, a few when it starts out taller
+    const r = g0.getBoundingClientRect(), want = (r.bottom - baseEl.getBoundingClientRect().bottom - 36) / 1.56;
+    const next = Math.max(140, size * want / r.height); if (Math.abs(next - size) < 1) break;
+    size = next; fm.style.fontSize = size + 'px';
+  }
   for (const st of [125, 116, 108, 100, 92, 84, 76, 68]) {
     fm.style.fontStretch = st + '%';
     const sum = [...fm.querySelectorAll('.fl-g')].reduce((a, g) => a + g.offsetWidth, 0);
     if (sum < room * .86) break;
   }
+  /* very short screens hit the size floor: then the footer grows instead, with room above the letters */
+  const g = g0.getBoundingClientRect(), need = baseEl.getBoundingClientRect().bottom + 36 - (g.top - .56 * g.height);
+  if (need > 1) fm.style.paddingTop = (parseFloat(getComputedStyle(fm).paddingTop) + need) + 'px';
 }
+
 
 /* ---------- one scroll loop drives every scroll-linked moment ---------- */
 let tick = 0;

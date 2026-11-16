@@ -66,3 +66,9 @@
 @keyframes cwOrbitLoop{from{--ang:0deg;opacity:1}to{--ang:360deg;opacity:1}}
 @media (hover:hover) and (pointer:fine){.cw:hover .cw-orbit{animation:cwOrbitLoop 2.4s linear infinite}}
 @media (prefers-reduced-motion:reduce){.cw-orbit{display:none}}
+
+/* ---------- hero on short, wide screens: the set list moves above the controls so the wordmark never runs into it ---------- */
+@media (min-width:901px) and (max-height:980px){
+  .rail{left:auto;right:3vw;bottom:calc(5.5vh + 72px + 22px)}
+}
+@media (min-width:901px) and (max-height:700px){ .rail{display:none} }
