@@ -1,0 +1,1626 @@
+{
+ "cats": [
+  {
+   "slug": "softshell-outdoor",
+   "tr": "Softshell ve Outdoor",
+   "en": "Softshell and Outdoor",
+   "scene": 2,
+   "n": 6
+  },
+  {
+   "slug": "mont-parka",
+   "tr": "Mont ve Parka",
+   "en": "Jackets and Parkas",
+   "scene": 0,
+   "n": 7
+  },
+  {
+   "slug": "alev-almaz",
+   "tr": "Alev Almaz ve Elektrikçi",
+   "en": "Flame Resistant and Electrical",
+   "scene": 1,
+   "n": 5
+  },
+  {
+   "slug": "yuksek-gorunurluk",
+   "tr": "Yüksek Görünürlük",
+   "en": "High Visibility",
+   "scene": 3,
+   "n": 7
+  },
+  {
+   "slug": "asci-garson",
+   "tr": "Aşçı ve Garson",
+   "en": "Chef and Service",
+   "scene": 4,
+   "n": 6
+  },
+  {
+   "slug": "ozel-guvenlik",
+   "tr": "Özel Güvenlik",
+   "en": "Security",
+   "scene": 5,
+   "n": 3
+  },
+  {
+   "slug": "is-yelekleri",
+   "tr": "İş Yelekleri",
+   "en": "Work Vests",
+   "scene": 6,
+   "n": 3
+  },
+  {
+   "slug": "tisort-sweatshirt",
+   "tr": "Tişört ve Sweatshirt",
+   "en": "T-Shirts and Sweatshirts",
+   "scene": 7,
+   "n": 5
+  },
+  {
+   "slug": "is-pantolonlari",
+   "tr": "İş Pantolonları",
+   "en": "Work Trousers",
+   "scene": null,
+   "n": 13
+  },
+  {
+   "slug": "polar",
+   "tr": "Polar",
+   "en": "Fleece",
+   "scene": null,
+   "n": 3
+  },
+  {
+   "slug": "denim",
+   "tr": "Denim (Kot)",
+   "en": "Denim",
+   "scene": null,
+   "n": 1
+  },
+  {
+   "slug": "yagmurluk",
+   "tr": "Yağmurluk",
+   "en": "Rainwear",
+   "scene": null,
+   "n": 2
+  },
+  {
+   "slug": "tulum",
+   "tr": "İş Tulumları",
+   "en": "Overalls",
+   "scene": null,
+   "n": 1
+  },
+  {
+   "slug": "aksesuar",
+   "tr": "Şapka ve Aksesuar",
+   "en": "Hats and Accessories",
+   "scene": null,
+   "n": 4
+  }
+ ],
+ "products": [
+  {
+   "code": "SW4121",
+   "name": "Alaska Hi-Vis 5 in 1 Parka",
+   "en": "Alaska Hi-Vis 5-in-1 Parka",
+   "cats": [
+    "yuksek-gorunurluk",
+    "mont-parka"
+   ],
+   "price": 7100.0,
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "2XL",
+    "3XL"
+   ],
+   "desc": "5'i 1 arada hi-vis parka (CE EN ISO 20471/EN 343/EN 14058); Oxford PU dış ceket + polar astarlı iç ceket, bantlı dikişler.",
+   "descEn": "5-in-1 hi-vis parka (CE EN ISO 20471 / EN 343 / EN 14058): Oxford PU shell and a fleece-lined inner jacket, taped seams.",
+   "colors": [
+    "Neon Turuncu - Lacivert",
+    "Neon Sarı - Lacivert"
+   ],
+   "url": "https://www.alina.com.tr/alaska-hi-vis-5-in-1-parka-neon-turuncu---lacivert",
+   "images": [
+    {
+     "img": "assets/p/SW4121.jpg",
+     "color": "Neon Turuncu - Lacivert",
+     "hex": "#ff6a13"
+    },
+    {
+     "img": "assets/p/SW4121-2.jpg",
+     "color": "Neon Sarı - Lacivert",
+     "hex": "#d8f21c"
+    }
+   ]
+  },
+  {
+   "code": "SW4124",
+   "name": "Alaska 5 in 1 Parka Lacivert",
+   "en": "Alaska 5-in-1 Parka Navy",
+   "cats": [
+    "mont-parka"
+   ],
+   "price": 7000.0,
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "2XL",
+    "3XL"
+   ],
+   "desc": "5'i 1 arada lacivert parka; Oxford PU dış ceket ve polar astarlı iç ceket, reflektif bant, bantlı dikişler.",
+   "descEn": "5-in-1 navy parka: Oxford PU shell and fleece-lined inner jacket, reflective tape, taped seams.",
+   "colors": [
+    "Lacivert"
+   ],
+   "url": "https://www.alina.com.tr/alaska-5-in-1-parka-lacivert",
+   "images": [
+    {
+     "img": "assets/p/SW4124.jpg",
+     "color": "Lacivert",
+     "hex": "#1d2a44"
+    }
+   ]
+  },
+  {
+   "code": "SW4122",
+   "name": "Alaska Hi-Vis Parka",
+   "en": "Alaska Hi-Vis Parka",
+   "cats": [
+    "yuksek-gorunurluk",
+    "mont-parka"
+   ],
+   "price": 2550.0,
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "2XL",
+    "3XL",
+    "4XL"
+   ],
+   "desc": "Kapitone dolgulu hi-vis parka (CE); bantlı dikişler, reflektif bant, gizli cep.",
+   "descEn": "Padded hi-vis parka (CE): taped seams, reflective tape, hidden pocket.",
+   "colors": [
+    "Neon Sarı - Lacivert",
+    "Neon Turuncu - Lacivert"
+   ],
+   "url": "https://www.alina.com.tr/alaska-hi-vis-parka-neon-sarı---lacivert-",
+   "images": [
+    {
+     "img": "assets/p/SW4122.jpg",
+     "color": "Neon Turuncu - Lacivert",
+     "hex": "#ff6a13"
+    }
+   ]
+  },
+  {
+   "code": "SW9145",
+   "name": "Alaska Hi-Vis Mühendis Yeleği",
+   "en": "Alaska Hi-Vis Engineer Vest",
+   "cats": [
+    "yuksek-gorunurluk",
+    "is-yelekleri"
+   ],
+   "price": 500.0,
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "2XL",
+    "3XL",
+    "4XL"
+   ],
+   "desc": "125 GSM hafif triko hi-vis mühendis yeleği (CE); telefon cebi, telsiz halkası, şeffaf kimlik cebi.",
+   "descEn": "Lightweight 125 gsm knit hi-vis engineer vest (CE): phone pocket, radio loop, clear ID pocket.",
+   "colors": [
+    "Neon Sarı - Lacivert",
+    "Neon Turuncu - Lacivert"
+   ],
+   "url": "https://www.alina.com.tr/alaska-hi-vis-mühendis-yeleği-neon-sarı---lacivert",
+   "images": [
+    {
+     "img": "assets/p/SW9145.jpg",
+     "color": "Neon Sarı - Lacivert",
+     "hex": "#d8f21c"
+    }
+   ]
+  },
+  {
+   "code": "SW8145",
+   "name": "Alaska Hi-Vis Polo T-Shirt",
+   "en": "Alaska Hi-Vis Polo Shirt",
+   "cats": [
+    "yuksek-gorunurluk",
+    "tisort-sweatshirt"
+   ],
+   "price": 800.0,
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "2XL",
+    "3XL",
+    "4XL"
+   ],
+   "desc": "Poli-pamuk 200 GSM hi-vis polo t-shirt; segmentli reflektif şeritler.",
+   "descEn": "200 gsm polycotton hi-vis polo with segmented reflective stripes.",
+   "colors": [
+    "Neon Sarı",
+    "Neon Turuncu"
+   ],
+   "url": "https://www.alina.com.tr/alaska-hi-vis-polo-t-shirt-neon-sarı",
+   "images": [
+    {
+     "img": "assets/p/SW8145.jpg",
+     "color": "Neon Sarı",
+     "hex": "#d8f21c"
+    }
+   ]
+  },
+  {
+   "code": "SW8142",
+   "name": "Alaska Hi-Vis Sweatshirt",
+   "en": "Alaska Hi-Vis Sweatshirt",
+   "cats": [
+    "yuksek-gorunurluk",
+    "tisort-sweatshirt"
+   ],
+   "price": 1200.0,
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "2XL",
+    "3XL",
+    "4XL"
+   ],
+   "desc": "Poli-pamuk 320 GSM içi şardonlu hi-vis sweatshirt (CE EN ISO 20471); reflektif bant.",
+   "descEn": "320 gsm brushed polycotton hi-vis sweatshirt (CE EN ISO 20471) with reflective tape.",
+   "colors": [
+    "Neon Sarı - Lacivert",
+    "Neon Turuncu - Lacivert"
+   ],
+   "url": "https://www.alina.com.tr/alaska-hi-vis-sweatshirt-neon-sarı---lacivert",
+   "images": [
+    {
+     "img": "assets/p/SW8142.jpg",
+     "color": "Neon Sarı - Lacivert",
+     "hex": "#d8f21c"
+    }
+   ]
+  },
+  {
+   "code": "SW16102",
+   "name": "Alaska Hi-Vis Yağmurluk",
+   "en": "Alaska Hi-Vis Rain Jacket",
+   "cats": [
+    "yagmurluk",
+    "yuksek-gorunurluk"
+   ],
+   "price": 1800.0,
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "2XL",
+    "3XL",
+    "4XL"
+   ],
+   "desc": "Neon hi-vis yağmurluk (CE EN ISO 20471/EN 343); gizli kapüşon, reflektif şeritler, kaynak bantlı dikişler.",
+   "descEn": "Neon hi-vis rain jacket (CE EN ISO 20471 / EN 343): concealed hood, reflective stripes, welded seams.",
+   "colors": [
+    "Neon Sarı",
+    "Neon Turuncu"
+   ],
+   "url": "https://www.alina.com.tr/alaska-hi-vis-yağmurluk-neon-sarı",
+   "images": [
+    {
+     "img": "assets/p/SW16102.jpg",
+     "color": "Neon Sarı",
+     "hex": "#d8f21c"
+    }
+   ]
+  },
+  {
+   "code": "SW2145",
+   "name": "Alaska Hi-Vis Kapitoneli Pantolon",
+   "en": "Alaska Hi-Vis Padded Trousers",
+   "cats": [
+    "yuksek-gorunurluk",
+    "is-pantolonlari"
+   ],
+   "price": 2200.0,
+   "sizes": [
+    "S/40-42",
+    "M/44",
+    "L/46",
+    "XL/48",
+    "2XL/50",
+    "3XL/52",
+    "4XL/54"
+   ],
+   "desc": "300D Oxford PU kaplı dış kumaş ve kapitone dolgulu kışlık hi-vis pantolon (CE, EN 343/EN 14058); elastik bel, çoklu kargo cepleri, ayarlanabilir paça.",
+   "descEn": "Padded winter hi-vis trousers, 300D Oxford PU shell (CE, EN 343 / EN 14058): elastic waist, cargo pockets, adjustable hems.",
+   "colors": [
+    "Lacivert - Neon Sarı",
+    "Lacivert - Neon Turuncu"
+   ],
+   "url": "https://www.alina.com.tr/alaska-hi-vis-kapitoneli-pantolon-lacivert---neon-sarı",
+   "images": [
+    {
+     "img": "assets/p/SW2145.jpg",
+     "color": "Lacivert - Neon Sarı",
+     "hex": "#1d2a44"
+    }
+   ]
+  },
+  {
+   "code": "SW42007",
+   "name": "Maxima FR Kapitoneli Kaban",
+   "en": "Maxima FR Padded Coat",
+   "cats": [
+    "alev-almaz",
+    "mont-parka"
+   ],
+   "price": 10000.0,
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "2XL",
+    "3XL",
+    "4XL"
+   ],
+   "desc": "Alev almaz 585 GSM kapitoneli kaban, aleve dayanıklı keçe astar; telsiz aparatı, yanmaz fermuar.",
+   "descEn": "Flame-resistant 585 gsm padded coat with flame-retardant felt lining, radio holder, non-flammable zip.",
+   "colors": [],
+   "url": "https://www.alina.com.tr/maxima-fr-kapitoneli-kaban",
+   "images": [
+    {
+     "img": "assets/p/SW42007.jpg",
+     "color": "",
+     "hex": null
+    }
+   ]
+  },
+  {
+   "code": "SW42009",
+   "name": "Maxima FR Ceket",
+   "en": "Maxima FR Jacket",
+   "cats": [
+    "alev-almaz"
+   ],
+   "price": 4600.0,
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "2XL",
+    "3XL",
+    "4XL"
+   ],
+   "desc": "Alev almaz ceket, CE sertifikalı; yanmaz fermuar ve yanmaz segmentli reflektör baskı.",
+   "descEn": "Flame-resistant jacket, CE certified: non-flammable zip and flame-resistant segmented reflective print.",
+   "colors": [],
+   "url": "https://www.alina.com.tr/maxima-fr-ceket",
+   "images": [
+    {
+     "img": "assets/p/SW42009.jpg",
+     "color": "",
+     "hex": null
+    }
+   ]
+  },
+  {
+   "code": "SW42003",
+   "name": "Maxima FR Yelek",
+   "en": "Maxima FR Vest",
+   "cats": [
+    "alev-almaz",
+    "is-yelekleri"
+   ],
+   "price": 3300.0,
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "2XL",
+    "3XL",
+    "4XL"
+   ],
+   "desc": "Alev almaz 360 GSM yelek, CE sertifikalı; yanmaz fermuar ve segmentli reflektör.",
+   "descEn": "Flame-resistant 360 gsm vest, CE certified: non-flammable zip and segmented reflective.",
+   "colors": [],
+   "url": "https://www.alina.com.tr/maxima-fr-yelek-",
+   "images": [
+    {
+     "img": "assets/p/SW42003.jpg",
+     "color": "",
+     "hex": null
+    }
+   ]
+  },
+  {
+   "code": "SW42002",
+   "name": "Maxima FR Pantolon",
+   "en": "Maxima FR Trousers",
+   "cats": [
+    "alev-almaz",
+    "is-pantolonlari"
+   ],
+   "price": 3600.0,
+   "sizes": [
+    "S/40-42",
+    "M/44",
+    "L/46",
+    "XL/48",
+    "2XL/50",
+    "3XL/52",
+    "4XL/54"
+   ],
+   "desc": "Alev almaz kumaş, CE sertifikalı (EN ISO 11612, 11611, 1149-3, IEC 61482-2 ark); elastik bel, yanmaz segmentli reflektör, kapaklı kargo cebi.",
+   "descEn": "Flame-resistant fabric, CE (EN ISO 11612, 11611, 1149-3, IEC 61482-2 arc): elastic waist, segmented reflective, flap cargo pocket.",
+   "colors": [],
+   "url": "https://www.alina.com.tr/maxima-fr-pantolon",
+   "images": [
+    {
+     "img": "assets/p/SW42002.jpg",
+     "color": "",
+     "hex": null
+    }
+   ]
+  },
+  {
+   "code": "SW42001",
+   "name": "Maxima FR Gömlek",
+   "en": "Maxima FR Shirt",
+   "cats": [
+    "alev-almaz"
+   ],
+   "price": 3500.0,
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "2XL",
+    "3XL",
+    "4XL"
+   ],
+   "desc": "Alev almaz 245 GSM gömlek, CE sertifikalı (EN ISO 11612/11611, ark koruma); kapaklı göğüs cepleri.",
+   "descEn": "Flame-resistant 245 gsm shirt, CE (EN ISO 11612 / 11611, arc protection): flap chest pockets.",
+   "colors": [],
+   "url": "https://www.alina.com.tr/maxima-fr-gömlek",
+   "images": [
+    {
+     "img": "assets/p/SW42001.jpg",
+     "color": "",
+     "hex": null
+    }
+   ]
+  },
+  {
+   "code": "SW2020",
+   "name": "Arrowstar Softshell Mont",
+   "en": "Arrowstar Softshell Jacket",
+   "cats": [
+    "softshell-outdoor",
+    "mont-parka"
+   ],
+   "price": 3500.0,
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "2XL",
+    "3XL",
+    "4XL"
+   ],
+   "desc": "300 GSM softshell dış, dolgu ve polar astarlı kapüşonlu kışlık mont; su geçirmez ön fermuar ve reflektif detaylar.",
+   "descEn": "300 gsm softshell winter jacket with padding and fleece lining, hood, waterproof front zip, reflective details.",
+   "colors": [
+    "Kırmızı",
+    "Siyah"
+   ],
+   "url": "https://www.alina.com.tr/arrowstar-softshell-mont-kırmızı",
+   "images": [
+    {
+     "img": "assets/p/SW2020.jpg",
+     "color": "Kırmızı",
+     "hex": "#c4232b"
+    },
+    {
+     "img": "assets/p/SW2020-2.jpg",
+     "color": "Siyah",
+     "hex": "#16171a"
+    }
+   ]
+  },
+  {
+   "code": "SW2021",
+   "name": "Arrowstar Softshell Pantolon",
+   "en": "Arrowstar Softshell Trousers",
+   "cats": [
+    "softshell-outdoor",
+    "is-pantolonlari"
+   ],
+   "price": 2350.0,
+   "sizes": [
+    "S/40-42",
+    "M/44",
+    "L/46",
+    "XL/48",
+    "2XL/50",
+    "3XL/52",
+    "4XL/54"
+   ],
+   "desc": "%100 polyester 300 GSM softshell; elastik bel, kumpas, telefon ve telsiz cepleri, alet askılıkları ve 2 sıra 5 cm reflektif şerit.",
+   "descEn": "300 gsm softshell: elastic waist, rule, phone and radio pockets, tool loops, two rows of 5 cm reflective tape.",
+   "colors": [
+    "Kırmızı",
+    "Siyah"
+   ],
+   "url": "https://www.alina.com.tr/arrowstar-softshell-pantolon-kırmızı",
+   "images": [
+    {
+     "img": "assets/p/SW2021.jpg",
+     "color": "Siyah",
+     "hex": "#16171a"
+    }
+   ]
+  },
+  {
+   "code": "SW2526",
+   "name": "Tork Softshell Kaban",
+   "en": "Tork Softshell Coat",
+   "cats": [
+    "softshell-outdoor",
+    "mont-parka"
+   ],
+   "price": 2500.0,
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "2XL",
+    "3XL",
+    "4XL"
+   ],
+   "desc": "300 GSM softshell dış, astar ve dolgulu kaban; 4 kapaklı cep, 5 cm reflektör, çıtçıtlı rüzgarlık.",
+   "descEn": "300 gsm softshell coat, lined and padded: four flap pockets, 5 cm reflective, snap storm flap.",
+   "colors": [],
+   "url": "https://www.alina.com.tr/tork-softshell-kaban",
+   "images": [
+    {
+     "img": "assets/p/SW2526.jpg",
+     "color": "",
+     "hex": null
+    }
+   ]
+  },
+  {
+   "code": "SW3131",
+   "name": "Rubi Softshell Mont",
+   "en": "Rubi Softshell Jacket",
+   "cats": [
+    "softshell-outdoor"
+   ],
+   "price": 2300.0,
+   "sizes": [
+    "XS",
+    "S",
+    "M",
+    "L",
+    "XL",
+    "2XL",
+    "3XL",
+    "4XL"
+   ],
+   "desc": "300 GSM softshell mont; çıkarılabilir kapüşon, fermuarlı cepler, iç gizli cepler ve segmentli reflektör.",
+   "descEn": "300 gsm softshell: detachable hood, zipped and hidden inner pockets, segmented reflective.",
+   "colors": [
+    "Lacivert",
+    "Gri"
+   ],
+   "url": "https://www.alina.com.tr/rubi-softshell-mont-lacivert",
+   "images": [
+    {
+     "img": "assets/p/SW3131.jpg",
+     "color": "Gri",
+     "hex": "#8a8d92"
+    }
+   ]
+  },
+  {
+   "code": "SW3108",
+   "name": "Dark Softshell Ceket",
+   "en": "Dark Softshell Jacket",
+   "cats": [
+    "softshell-outdoor",
+    "ozel-guvenlik"
+   ],
+   "price": 1750.0,
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "2XL",
+    "3XL",
+    "4XL"
+   ],
+   "desc": "300 GSM softshell ceket; su geçirmez fermuarlar, iç gizli cepler, cırtlı ayarlanabilir manşet.",
+   "descEn": "300 gsm softshell jacket: waterproof zips, hidden inner pockets, adjustable hook-and-loop cuffs.",
+   "colors": [
+    "Gri",
+    "Siyah",
+    "Kırmızı",
+    "Lacivert"
+   ],
+   "url": "https://www.alina.com.tr/dark-softshell-ceket-gri",
+   "images": [
+    {
+     "img": "assets/p/SW3108.jpg",
+     "color": "Lacivert",
+     "hex": "#1d2a44"
+    }
+   ]
+  },
+  {
+   "code": "SW2154",
+   "name": "Dark Softshell Pantolon",
+   "en": "Dark Softshell Trousers",
+   "cats": [
+    "softshell-outdoor",
+    "is-pantolonlari"
+   ],
+   "price": 1900.0,
+   "sizes": [
+    "S/40-42",
+    "M/44",
+    "L/46",
+    "XL/48",
+    "2XL/50",
+    "3XL/52",
+    "4XL/54"
+   ],
+   "desc": "%100 polyester 300 GSM softshell; su geçirmez fermuarlı yan ve arka cepler, segmentli reflektör baskı.",
+   "descEn": "300 gsm softshell trousers: water-resistant zipped side and back pockets, segmented reflective print.",
+   "colors": [
+    "Siyah",
+    "Lacivert"
+   ],
+   "url": "https://www.alina.com.tr/dark-softshell-pantolon-siyah",
+   "images": [
+    {
+     "img": "assets/p/SW2154.jpg",
+     "color": "Siyah",
+     "hex": "#16171a"
+    }
+   ]
+  },
+  {
+   "code": "SW9141",
+   "name": "Master Ceket",
+   "en": "Master Work Jacket",
+   "cats": [
+    "mont-parka"
+   ],
+   "price": 2900.0,
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "2XL",
+    "3XL",
+    "4XL"
+   ],
+   "desc": "%65 polyester/%35 pamuk 245 GSM iş ceketi; ayarlanabilir manşet, kalem cepleri, fermuarlı göğüs cebi ve segmentli reflektörler.",
+   "descEn": "65/35 polycotton 245 gsm work jacket: adjustable cuffs, pen pockets, zipped chest pocket, segmented reflectives.",
+   "colors": [],
+   "url": "https://www.alina.com.tr/master-ceket",
+   "images": [
+    {
+     "img": "assets/p/SW9141.jpg",
+     "color": "",
+     "hex": null
+    }
+   ]
+  },
+  {
+   "code": "SW9143",
+   "name": "Master Pantolon",
+   "en": "Master Trousers",
+   "cats": [
+    "is-pantolonlari"
+   ],
+   "price": 2600.0,
+   "sizes": [
+    "S/40-42",
+    "M/44",
+    "L/46",
+    "XL/48",
+    "2XL/50",
+    "3XL/52",
+    "4XL/54"
+   ],
+   "desc": "%65 polyester/%35 pamuk 245 GSM kumaştan; fermuarlı yan cepler, telefon cebi ve segmentli reflektörler.",
+   "descEn": "65/35 polycotton 245 gsm: zipped side pockets, phone pocket and segmented reflectives.",
+   "colors": [],
+   "url": "https://www.alina.com.tr/master-pantolon1",
+   "images": [
+    {
+     "img": "assets/p/SW9143.jpg",
+     "color": "",
+     "hex": null
+    }
+   ]
+  },
+  {
+   "code": "SW2026",
+   "name": "Rio Pantolon",
+   "en": "Rio Trousers",
+   "cats": [
+    "is-pantolonlari"
+   ],
+   "price": 2700.0,
+   "sizes": [
+    "S/40-42",
+    "M/44",
+    "L/46",
+    "XL/48",
+    "2XL/50",
+    "3XL/52",
+    "4XL/54"
+   ],
+   "desc": "%92 polyester/%8 elastan 260 GSM esnek kumaştan; fermuarlı yan cep, çoklu yan cepler, telsiz halkası, kumpas cebi ve segmentli reflektör.",
+   "descEn": "92/8 polyester-elastane 260 gsm stretch: zipped side pocket, side pockets, radio loop, rule pocket, segmented reflective.",
+   "colors": [],
+   "url": "https://www.alina.com.tr/rio-pantolon",
+   "images": [
+    {
+     "img": "assets/p/SW2026.jpg",
+     "color": "",
+     "hex": null
+    }
+   ]
+  },
+  {
+   "code": "SW2025",
+   "name": "Milano Pantolon",
+   "en": "Milano Trousers",
+   "cats": [
+    "is-pantolonlari"
+   ],
+   "price": 2500.0,
+   "sizes": [
+    "S/40-42",
+    "M/44",
+    "L/46",
+    "XL/48",
+    "3XL/52",
+    "4XL/54",
+    "2XL/50"
+   ],
+   "desc": "%65 polyester/%32 pamuk/%3 likra 300 GSM kumaştan; kargo ve kumpas cebi, gizli dizlik ve segmentli reflektör.",
+   "descEn": "Polycotton with 3% lycra, 300 gsm: cargo and rule pockets, concealed knee-pad pockets, segmented reflective.",
+   "colors": [],
+   "url": "https://www.alina.com.tr/milano-pantolon",
+   "images": [
+    {
+     "img": "assets/p/SW2025.jpg",
+     "color": "",
+     "hex": null
+    }
+   ]
+  },
+  {
+   "code": "SW2147",
+   "name": "Berlin Pantolon",
+   "en": "Berlin Trousers",
+   "cats": [
+    "is-pantolonlari"
+   ],
+   "price": 1800.0,
+   "sizes": [
+    "S/40-42",
+    "M/44",
+    "L/46",
+    "XL/48",
+    "2XL/50",
+    "3XL/52",
+    "4XL/54"
+   ],
+   "desc": "Pamuk-polyester-likra karışımı 260 GSM kumaştan; yan ve arka cepler, fermuarlı yan cepler, telsiz halkası ve kumpas cebi.",
+   "descEn": "Cotton-polyester-lycra 260 gsm: side and back pockets, zipped side pockets, radio loop and rule pocket.",
+   "colors": [
+    "Antrasit"
+   ],
+   "url": "https://www.alina.com.tr/berlin-pantolon",
+   "images": [
+    {
+     "img": "assets/p/SW2147.jpg",
+     "color": "Antrasit",
+     "hex": "#3c3f44"
+    }
+   ]
+  },
+  {
+   "code": "SW2146",
+   "name": "Tommy Pantolon",
+   "en": "Tommy Trousers",
+   "cats": [
+    "is-pantolonlari",
+    "ozel-guvenlik"
+   ],
+   "price": 1500.0,
+   "sizes": [
+    "S/40-42",
+    "M/44",
+    "L/46",
+    "XL/48",
+    "2XL/50",
+    "3XL/52",
+    "4XL/54"
+   ],
+   "desc": "%65 polyester/%32 pamuk/%3 likra 245 GSM kumaştan; yan ve arka cepler, kargo cebi ve kumpas cebi.",
+   "descEn": "Polycotton with 3% lycra, 245 gsm: side and back pockets, cargo pocket and rule pocket.",
+   "colors": [],
+   "url": "https://www.alina.com.tr/tommy-pantolon",
+   "images": [
+    {
+     "img": "assets/p/SW2146.jpg",
+     "color": "",
+     "hex": null
+    }
+   ]
+  },
+  {
+   "code": "SW2151",
+   "name": "Oscarthin Pantolon",
+   "en": "Oscarthin Trousers",
+   "cats": [
+    "is-pantolonlari"
+   ],
+   "price": 650.0,
+   "sizes": [
+    "S/40-42",
+    "M/44",
+    "L/46",
+    "XL/48",
+    "2XL/50",
+    "3XL/52",
+    "4XL/54"
+   ],
+   "desc": "%100 pamuk 245 GSM; fleto cepler, sol yanda kargo, sağda kumpas cebi ve lastikli bel.",
+   "descEn": "100% cotton 245 gsm: welt pockets, cargo pocket on the left, rule pocket on the right, elastic waist.",
+   "colors": [
+    "Lacivert",
+    "Gri"
+   ],
+   "url": "https://www.alina.com.tr/oscarthin-pantolon-lacivert-",
+   "images": [
+    {
+     "img": "assets/p/SW2151.jpg",
+     "color": "Lacivert",
+     "hex": "#1d2a44"
+    }
+   ]
+  },
+  {
+   "code": "SW2142",
+   "name": "Oscar Pantolon",
+   "en": "Oscar Trousers",
+   "cats": [
+    "is-pantolonlari"
+   ],
+   "price": 800.0,
+   "sizes": [
+    "S/40-42",
+    "M/44",
+    "L/46",
+    "XL/48",
+    "2XL/50",
+    "3XL/52",
+    "4XL/54"
+   ],
+   "desc": "%100 pamuk 390 GSM ağır kumaştan; fleto cepler, tek arka cep, D halkası ve lastikli bel.",
+   "descEn": "Heavy 100% cotton 390 gsm: welt pockets, back pocket, D-ring and elastic waist.",
+   "colors": [
+    "Gri",
+    "Lacivert"
+   ],
+   "url": "https://www.alina.com.tr/oscar-pantolon-gri",
+   "images": [
+    {
+     "img": "assets/p/SW2142.jpg",
+     "color": "Gri",
+     "hex": "#8a8d92"
+    }
+   ]
+  },
+  {
+   "code": "SW2101",
+   "name": "Klasik Pantolon",
+   "en": "Classic Trousers",
+   "cats": [
+    "is-pantolonlari",
+    "asci-garson"
+   ],
+   "price": 1050.0,
+   "sizes": [
+    "S/40-42",
+    "M/44",
+    "L/46",
+    "XL/48",
+    "2XL/50",
+    "3XL/52",
+    "4XL/54"
+   ],
+   "desc": "%75 polyester/%25 viskon 200 GSM klasik kesim; yan cepler ve arkada çift cep.",
+   "descEn": "75/25 polyester-viscose 200 gsm, classic cut: side pockets and two back pockets.",
+   "colors": [
+    "Lacivert",
+    "Siyah"
+   ],
+   "url": "https://www.alina.com.tr/klasik-pantolon-lacivert-",
+   "images": [
+    {
+     "img": "assets/p/SW2101.jpg",
+     "color": "Siyah",
+     "hex": "#16171a"
+    }
+   ]
+  },
+  {
+   "code": "SW2148",
+   "name": "Star Kot Pantolon",
+   "en": "Star Denim Trousers",
+   "cats": [
+    "denim",
+    "is-pantolonlari"
+   ],
+   "price": 1200.0,
+   "sizes": [
+    "S/40-42",
+    "M/44",
+    "L/46",
+    "XL/48",
+    "2XL/50",
+    "3XL/52",
+    "4XL/54"
+   ],
+   "desc": "340 GSM likralı kot; lastikli bel, telefon ve komando cebi dahil 6 cep, alet cebi/tutucu ve güçlendirilmiş diz.",
+   "descEn": "340 gsm stretch denim: elastic waist, six pockets incl. phone and cargo, tool holder, reinforced knees.",
+   "colors": [],
+   "url": "https://www.alina.com.tr/star-kot-pantolon",
+   "images": [
+    {
+     "img": "assets/p/SW2148.jpg",
+     "color": "",
+     "hex": null
+    }
+   ]
+  },
+  {
+   "code": "SW10101",
+   "name": "Bahçıvan Tulum",
+   "en": "Bib Overalls",
+   "cats": [
+    "tulum"
+   ],
+   "price": 1000.0,
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "2XL",
+    "3XL",
+    "4XL"
+   ],
+   "desc": "%100 pamuk 245 GSM bahçıvan tulum; telefon cebi, telsiz halkası, reflektif şerit ve elastik bel.",
+   "descEn": "100% cotton 245 gsm bib overalls: phone pocket, radio loop, reflective stripe and elastic waist.",
+   "colors": [
+    "Lacivert"
+   ],
+   "url": "https://www.alina.com.tr/bahcıvan-tulum",
+   "images": [
+    {
+     "img": "assets/p/SW10101.jpg",
+     "color": "Lacivert",
+     "hex": "#1d2a44"
+    }
+   ]
+  },
+  {
+   "code": "SW6117",
+   "name": "Klasik Aşçı Ceketi",
+   "en": "Classic Chef Jacket",
+   "cats": [
+    "asci-garson"
+   ],
+   "price": 1100.0,
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "2XL",
+    "3XL",
+    "4XL"
+   ],
+   "desc": "%75 polyester/%25 viskon 180 GSM kruvaze aşçı ceketi; çıtçıtlı, renkli biyeli, kolları Türkiye nakışlı.",
+   "descEn": "75/25 polyester-viscose 180 gsm double-breasted chef jacket: snap buttons, contrast piping, Türkiye-embroidered sleeves.",
+   "colors": [
+    "Siyah",
+    "Kırmızı",
+    "Beyaz"
+   ],
+   "url": "https://www.alina.com.tr/klasik-aşçı-ceketi-siyah",
+   "images": [
+    {
+     "img": "assets/p/SW6117.jpg",
+     "color": "Beyaz",
+     "hex": "#f4f4f1"
+    }
+   ]
+  },
+  {
+   "code": "SW6118",
+   "name": "Barista Önlük",
+   "en": "Barista Apron",
+   "cats": [
+    "asci-garson"
+   ],
+   "price": 700.0,
+   "sizes": [],
+   "desc": "%75 polyester/%25 viskon 180 GSM barista önlüğü.",
+   "descEn": "75/25 polyester-viscose 180 gsm barista apron.",
+   "colors": [
+    "Siyah",
+    "Siyah Bej"
+   ],
+   "url": "https://www.alina.com.tr/barista-önlük-siyah",
+   "images": [
+    {
+     "img": "assets/p/SW6118.jpg",
+     "color": "Siyah",
+     "hex": "#16171a"
+    }
+   ]
+  },
+  {
+   "code": "SW2116",
+   "name": "Klasik Erkek Gömlek",
+   "en": "Classic Men's Shirt",
+   "cats": [
+    "asci-garson"
+   ],
+   "price": 1100.0,
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "2XL",
+    "3XL",
+    "4XL"
+   ],
+   "desc": "Pamuk-polyester 125 GSM klasik erkek gömleği.",
+   "descEn": "Cotton-polyester 125 gsm classic men's shirt.",
+   "colors": [
+    "Beyaz",
+    "Mavi"
+   ],
+   "url": "https://www.alina.com.tr/klasik-erkek-gömlek-beyaz",
+   "images": [
+    {
+     "img": "assets/p/SW2116.jpg",
+     "color": "Beyaz",
+     "hex": "#f4f4f1"
+    }
+   ]
+  },
+  {
+   "code": "SW11106",
+   "name": "Şef Kep",
+   "en": "Chef Hat",
+   "cats": [
+    "asci-garson",
+    "aksesuar"
+   ],
+   "price": 250.0,
+   "sizes": [],
+   "desc": "Klasik pliseli şef kepi; Beyaz, Kırmızı ve Siyah renk seçenekleriyle.",
+   "descEn": "Classic pleated chef hat; in white, red and black.",
+   "colors": [
+    "Beyaz"
+   ],
+   "url": "https://www.alina.com.tr/",
+   "images": [
+    {
+     "img": "assets/p/SW11106.jpg",
+     "color": "Beyaz",
+     "hex": "#f4f4f1"
+    }
+   ]
+  },
+  {
+   "code": "SW11112",
+   "name": "Bandana",
+   "en": "Bandana",
+   "cats": [
+    "asci-garson",
+    "aksesuar"
+   ],
+   "price": 250.0,
+   "sizes": [],
+   "desc": "Pamuklu aşçı bandanası; boyna bağlanır, terli servislerde ferah tutar.",
+   "descEn": "Cotton chef's bandana, tied at the neck to stay fresh through a hot service.",
+   "colors": [
+    "Siyah"
+   ],
+   "url": "https://www.alina.com.tr/",
+   "images": [
+    {
+     "img": "assets/p/SW11112.jpg",
+     "color": "Siyah",
+     "hex": "#16171a"
+    }
+   ]
+  },
+  {
+   "code": "SW16111",
+   "name": "Özel Güvenlik Yağmurluk",
+   "en": "Security Rain Jacket",
+   "cats": [
+    "ozel-guvenlik",
+    "yagmurluk"
+   ],
+   "price": 1500.0,
+   "sizes": [],
+   "desc": "110 GSM ripstop kumaştan özel güvenlik yağmurluğu.",
+   "descEn": "110 gsm ripstop security rain jacket.",
+   "colors": [],
+   "url": "https://www.alina.com.tr/özel-güvenlik-yağmurluk",
+   "images": [
+    {
+     "img": "assets/p/SW16111.jpg",
+     "color": "",
+     "hex": null
+    }
+   ]
+  },
+  {
+   "code": "SW9140",
+   "name": "Tommy Yelek",
+   "en": "Tommy Vest",
+   "cats": [
+    "is-yelekleri"
+   ],
+   "price": 1800.0,
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "2XL",
+    "3XL",
+    "4XL"
+   ],
+   "desc": "245 GSM likralı kumaş; telefon ve göğüs cebi, telsiz halkası, arkada fermuarlı derin cepler.",
+   "descEn": "245 gsm stretch fabric: phone and chest pockets, radio loop, deep zipped back pockets.",
+   "colors": [],
+   "url": "https://www.alina.com.tr/tommy-yelek",
+   "images": [
+    {
+     "img": "assets/p/SW9140.jpg",
+     "color": "",
+     "hex": null
+    }
+   ]
+  },
+  {
+   "code": "SW3105",
+   "name": "King Polar Ceket",
+   "en": "King Fleece Jacket",
+   "cats": [
+    "polar"
+   ],
+   "price": 900.0,
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "2XL",
+    "3XL",
+    "4XL"
+   ],
+   "desc": "280 GSM anti-pilling polar ceket; iki fermuarlı yan cep ve göğüs cebi.",
+   "descEn": "280 gsm anti-pilling fleece: two zipped side pockets and a chest pocket.",
+   "colors": [
+    "Gri",
+    "Siyah",
+    "Lacivert"
+   ],
+   "url": "https://www.alina.com.tr/king-polar-ceket-gri",
+   "images": [
+    {
+     "img": "assets/p/SW3105.jpg",
+     "color": "Lacivert",
+     "hex": "#1d2a44"
+    }
+   ]
+  },
+  {
+   "code": "SW3106",
+   "name": "Alp Polar Ceket",
+   "en": "Alp Fleece Jacket",
+   "cats": [
+    "polar"
+   ],
+   "price": 900.0,
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "2XL",
+    "3XL",
+    "4XL"
+   ],
+   "desc": "280 GSM anti-pilling polar ceket; lastikli bel, fermuarlı yan cepler ve gizli iç cepler.",
+   "descEn": "280 gsm anti-pilling fleece: elastic hem, zipped side pockets and hidden inner pockets.",
+   "colors": [
+    "Lacivert",
+    "Gri",
+    "Siyah",
+    "Saks Mavi"
+   ],
+   "url": "https://www.alina.com.tr/alp-polar-ceket-lacivert1",
+   "images": [
+    {
+     "img": "assets/p/SW3106.jpg",
+     "color": "Kırmızı",
+     "hex": "#c4232b"
+    },
+    {
+     "img": "assets/p/SW3106-2.jpg",
+     "color": "Saks Mavi",
+     "hex": "#2747c9"
+    }
+   ]
+  },
+  {
+   "code": "ALM003",
+   "name": "Eso Deep Polar Ceket",
+   "en": "Eso Deep Fleece Jacket",
+   "cats": [
+    "polar"
+   ],
+   "price": 1250.0,
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "2XL",
+    "3XL",
+    "4XL"
+   ],
+   "desc": "Allime serisi 400 GSM kalın anti-pilling polar ceket, iki renkli tasarım.",
+   "descEn": "Allime series 400 gsm heavy anti-pilling fleece in a two-tone design.",
+   "colors": [
+    "Gri - Turuncu",
+    "Siyah - Kırmızı",
+    "Lacivert - Mavi",
+    "Siyah - Yeşil"
+   ],
+   "url": "https://www.alina.com.tr/eso-deep-polar-ceket-gri---turuncu-",
+   "images": [
+    {
+     "img": "assets/p/ALM003.jpg",
+     "color": "Gri - Turuncu",
+     "hex": "#6f7276"
+    }
+   ]
+  },
+  {
+   "code": "SW8103",
+   "name": "Elegans Polo Pike T-Shirt",
+   "en": "Elegans Piqué Polo",
+   "cats": [
+    "tisort-sweatshirt"
+   ],
+   "price": 450.0,
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "2XL",
+    "3XL",
+    "4XL"
+   ],
+   "desc": "%60 pamuk/%40 polyester 210 GSM pike polo t-shirt.",
+   "descEn": "60/40 cotton-polyester 210 gsm piqué polo shirt, in ten colours.",
+   "colors": [
+    "Saks Mavi",
+    "Gri",
+    "Kırmızı",
+    "Lacivert",
+    "Beyaz",
+    "Antrasit",
+    "Turuncu",
+    "Bordo",
+    "Siyah",
+    "Turkuaz"
+   ],
+   "url": "https://www.alina.com.tr/elegans-polo-pike-t-shirt-saks-mavi",
+   "images": [
+    {
+     "img": "assets/p/SW8103.jpg",
+     "color": "Turuncu",
+     "hex": "#f07b1f"
+    },
+    {
+     "img": "assets/p/SW8103-2.jpg",
+     "color": "Turkuaz",
+     "hex": "#21b3b0"
+    },
+    {
+     "img": "assets/p/SW8103-3.jpg",
+     "color": "Bordo",
+     "hex": "#7a1d2a"
+    }
+   ]
+  },
+  {
+   "code": "SW8107",
+   "name": "Regular Polo Pike Uzun Kol T-Shirt",
+   "en": "Regular Long-Sleeve Piqué Polo",
+   "cats": [
+    "tisort-sweatshirt"
+   ],
+   "price": 500.0,
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "2XL",
+    "3XL",
+    "4XL"
+   ],
+   "desc": "220 GSM pike uzun kollu polo; düğmeli pat, renk solmasına dayanıklı.",
+   "descEn": "220 gsm long-sleeve piqué polo: button placket, fade-resistant colour.",
+   "colors": [
+    "Lacivert",
+    "Kırmızı",
+    "Gri",
+    "Siyah",
+    "Saks Mavi"
+   ],
+   "url": "https://www.alina.com.tr/regular-polo-pike-uzun-kol-t-shirt-lacivert",
+   "images": [
+    {
+     "img": "assets/p/SW8107.jpg",
+     "color": "Saks Mavi",
+     "hex": "#2747c9"
+    }
+   ]
+  },
+  {
+   "code": "SW8125",
+   "name": "Regular Bisiklet Yaka Sweatshirt",
+   "en": "Regular Crew-Neck Sweatshirt",
+   "cats": [
+    "tisort-sweatshirt"
+   ],
+   "price": 400.0,
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL",
+    "2XL",
+    "3XL",
+    "4XL"
+   ],
+   "desc": "%60 pamuk 240 GSM şardonlu bisiklet yaka sweatshirt; ribanalı yaka ve manşet.",
+   "descEn": "60% cotton 240 gsm brushed crew-neck sweatshirt with ribbed collar and cuffs.",
+   "colors": [
+    "Lacivert",
+    "Saks Mavi",
+    "Gri",
+    "Kırmızı",
+    "Siyah",
+    "Antrasit"
+   ],
+   "url": "https://www.alina.com.tr/regular-bisiklet-yaka-sweatshirt-lacivert",
+   "images": [
+    {
+     "img": "assets/p/SW8125.jpg",
+     "color": "Kırmızı",
+     "hex": "#c4232b"
+    }
+   ]
+  },
+  {
+   "code": "SW5002",
+   "name": "Elegans Şapka",
+   "en": "Elegans Cap",
+   "cats": [
+    "aksesuar"
+   ],
+   "price": 150.0,
+   "sizes": [],
+   "desc": "Elegans kep şapka (kumaş bilgisi sitede yok).",
+   "descEn": "Six-panel cotton work cap with adjustable strap; in seven colours.",
+   "colors": [
+    "Gri",
+    "Lacivert",
+    "Krem Rengi",
+    "Kırmızı",
+    "Siyah",
+    "Saks Mavi",
+    "Beyaz"
+   ],
+   "url": "https://www.alina.com.tr/elegans-şapka-gri",
+   "images": [
+    {
+     "img": "assets/p/SW5002.jpg",
+     "color": "Lacivert",
+     "hex": "#1d2a44"
+    }
+   ]
+  },
+  {
+   "code": "SW11118",
+   "name": "Polar Bere Lacivert",
+   "en": "Fleece Beanie Navy",
+   "cats": [
+    "aksesuar"
+   ],
+   "price": 200.0,
+   "sizes": [],
+   "desc": "Yumuşak polar bere; soğuk sahada kulakları ve başı sıcak tutar.",
+   "descEn": "Soft fleece beanie that keeps head and ears warm on a cold site.",
+   "colors": [
+    "Lacivert"
+   ],
+   "url": "https://www.alina.com.tr/",
+   "images": [
+    {
+     "img": "assets/p/SW11118.jpg",
+     "color": "Lacivert",
+     "hex": "#1d2a44"
+    }
+   ]
+  }
+ ],
+ "seasons": [
+  {
+   "key": "yagmurlu-gece",
+   "scene": 3,
+   "plate": "04",
+   "items": [
+    "SW4122",
+    "SW2147",
+    "SW16102"
+   ],
+   "tr": [
+    "Yağmurlu gece",
+    "Otoyol · Gece · Yağmur",
+    "Farlarda parlar, yağmurda kuru kalır."
+   ],
+   "en": [
+    "Rainy night",
+    "Motorway · Night · Rain",
+    "Shines in the headlights, stays dry in the rain."
+   ]
+  },
+  {
+   "key": "ayazda-saha",
+   "scene": 0,
+   "plate": "01",
+   "items": [
+    "SW4121",
+    "SW2145",
+    "SW11118"
+   ],
+   "tr": [
+    "Ayazda dış saha",
+    "Şantiye · Şafak · −12°C",
+    "Ayaz ne kadar sert olursa olsun."
+   ],
+   "en": [
+    "Freezing outdoors",
+    "Building site · Dawn · −12°C",
+    "However hard the frost bites."
+   ]
+  },
+  {
+   "key": "yaz-sicagi",
+   "scene": 7,
+   "plate": "08",
+   "items": [
+    "SW8145",
+    "SW2142",
+    "SW5002"
+   ],
+   "tr": [
+    "Yaz sıcağında saha",
+    "Yol yapımı · Öğleden sonra · 38°C",
+    "Güneşin altında serin, sürücünün gözünde görünür."
+   ],
+   "en": [
+    "Summer heat outdoors",
+    "Road works · Afternoon · 38°C",
+    "Cool under the sun, visible to every driver."
+   ]
+  },
+  {
+   "key": "mutfak",
+   "scene": 4,
+   "plate": "05",
+   "items": [
+    "SW6117",
+    "SW6118",
+    "SW2101",
+    "SW11106",
+    "SW11112"
+   ],
+   "tr": [
+    "Mutfak",
+    "Açık mutfak · Servis",
+    "Ocağın başında, servis bitene kadar."
+   ],
+   "en": [
+    "The kitchen",
+    "Open kitchen · Service",
+    "At the stove until the last plate goes out."
+   ]
+  }
+ ],
+ "flagship": [
+  "SW4121",
+  "SW4124",
+  "SW42009",
+  "SW2020",
+  "SW42003",
+  "SW9141",
+  "SW2526",
+  "SW3131",
+  "SW42002",
+  "SW2026",
+  "SW9143",
+  "SW2025",
+  "SW2021",
+  "SW2145",
+  "SW2154",
+  "SW2147"
+ ],
+ "flagImg": {
+  "SW2020": 1
+ }
+}

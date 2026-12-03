@@ -272,12 +272,12 @@
   "name": "Gece Yol Çalışması",
   "env": "Otoyol · Gece · Yağmur",
   "line": "Farlarda parlar, yolda korur.",
-  "alt": "Yağmurlu gece otoyolda kırmızı ışıklı çubukla trafiği yöneten, turuncu hi-vis parka giymiş yol işçisi",
+  "alt": "Temiz traşlı bir yol çalışanı, yağmurlu gece otoyolda turuncu yüksek görünürlüklü parka ile kırmızı ışıklı çubuğu kaldırıyor",
   "en": {
    "name": "Night Roadworks",
    "env": "Motorway · Night · Rain",
    "line": "Be seen, stay safe.",
-   "alt": "Road worker in an orange hi-vis parka directing traffic with a lit baton on a rainy motorway at night",
+   "alt": "A clean-shaven road worker raises a red light baton on a rainy motorway at night, in an orange hi-vis parka",
    "items": [
     {
      "name": "Alaska Hi-Vis Parka Neon Orange",
@@ -309,9 +309,9 @@
   ],
   "box": {
    "x": 0.400390625,
-   "y": 0.1279296875,
+   "y": 0.126953125,
    "w": 0.3072916666666667,
-   "h": 0.791015625
+   "h": 0.7919921875
   },
   "world": "assets/sets/04-world.jpg",
   "worldSm": "assets/sets/04-world-sm.jpg",
@@ -355,12 +355,12 @@
   "name": "Mutfak",
   "env": "Açık mutfak · Servis",
   "line": "Ocağın başında, servis bitene kadar.",
-  "alt": "Açık mutfakta alevli tavayı çeviren, siyah barista önlüğü takmış şef",
+  "alt": "Şef kepi, boyun bandanası ve beyaz aşçı ceketiyle bir şef, açık mutfakta alevli tavayı çeviriyor",
   "en": {
    "name": "Kitchen",
    "env": "Open kitchen · Service",
    "line": "In front of the fire, all service long.",
-   "alt": "Chef in a black barista apron tossing a flaming pan in an open kitchen",
+   "alt": "A chef in a toque, neckerchief and white chef jacket tosses a flaming pan in an open kitchen",
    "items": [
     {
      "name": "Barista Apron Black",
@@ -399,10 +399,10 @@
    1024
   ],
   "box": {
-   "x": 0.3776041666666667,
-   "y": 0.087890625,
-   "w": 0.33984375,
-   "h": 0.869140625
+   "x": 0.376953125,
+   "y": 0.0185546875,
+   "w": 0.23763020833333334,
+   "h": 0.9384765625
   },
   "world": "assets/sets/05-world.jpg",
   "worldSm": "assets/sets/05-world-sm.jpg",
@@ -619,5 +619,34 @@
     "d": "Diz çökmek, kalkmak, tekrar: rahat."
    }
   ]
+ },
+ {
+  "name": "Yaz Sahası",
+  "env": "Yol yapımı · Öğleden sonra · 38°C",
+  "line": "Güneşin altında serin, sürücünün gözünde görünür.",
+  "alt": "Yol yapım sahasında, yaz güneşinde neon sarı yüksek görünürlüklü polo ve gri iş pantolonuyla bir çalışan",
+  "en": {
+   "name": "Summer Site",
+   "env": "Road works · Afternoon · 38°C",
+   "line": "Cool under the sun, visible to every driver.",
+   "alt": "A road worker in a neon yellow hi-vis polo and grey work trousers under the summer sun",
+   "items": [],
+   "spots": []
+  },
+  "size": [
+   1536,
+   1024
+  ],
+  "box": {
+   "x": 0.3177083333333333,
+   "y": 0.02734375,
+   "w": 0.2565104166666667,
+   "h": 0.9169921875
+  },
+  "world": "assets/sets/08-world.jpg",
+  "worldSm": "assets/sets/08-world-sm.jpg",
+  "fig": "assets/sets/08-fig.webp",
+  "items": [],
+  "spots": []
  }
 ]

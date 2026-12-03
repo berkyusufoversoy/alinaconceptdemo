@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ürünler · Alina İş Elbiseleri</title>
+<meta name="description" content="Alina iş kıyafetleri: yüksek görünürlük, alev almaz, softshell, iş pantolonu, aşçı ve güvenlik kıyafetleri. Ürün kodu ya da isimle arayın, kategoriye göre süzün.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,400..900;1,62..125,500..800&family=JetBrains+Mono:wght@500;600&display=swap">
+<link rel="stylesheet" href="pages.css?v=2">
+</head>
+<body>
+<div id="siteHead"></div>
+<main id="main" class="wrap">
+  <header class="shop-head">
+    <ol class="crumbs"><li><a href="index.html" data-t="home">Ana sayfa</a></li><li id="crumbCat" data-t="prod">Ürünler</li></ol>
+    <div class="row">
+      <h1 class="h1" id="shopH">Ürünler</h1>
+      <form class="find in-shop" id="shopFind" role="search"><div class="find-box"><svg class="ico"><use href="#i-search"/></svg>
+        <input id="shopQ" autocomplete="off"><button type="submit" data-t="go">Ara</button></div><ul class="find-list" id="shopList" hidden></ul></form>
+    </div>
+  </header>
+  <div class="shop">
+    <aside class="filters" id="filters" aria-labelledby="fH">
+      <div class="filters-x"><b id="fH" data-t="filters">Filtreler</b><button id="fClose" aria-label="Kapat"><svg class="ico"><use href="#i-x"/></svg></button></div>
+      <section class="fgroup"><h2 data-t="cats">Kategoriler</h2><ul class="fcats" id="fCats"></ul></section>
+      <section class="fgroup"><h2 data-t="sets">Mevsim setleri</h2><ul class="fcats" id="fSets"></ul></section>
+      <section class="fgroup"><h2 data-t="colour">Renk</h2><div class="fcolors" id="fColors"></div></section>
+      <section class="fgroup"><h2 data-t="price">Fiyat</h2><div class="fchecks" id="fPrice"></div></section>
+      <section class="fgroup"><button class="fclear" id="fReset" data-t="clear">Filtreleri temizle</button></section>
+    </aside>
+    <div class="scrim" id="scrim"></div>
+    <section aria-labelledby="shopH">
+      <div class="results-bar">
+        <button class="ftoggle" id="fOpen"><svg class="ico"><use href="#i-filter"/></svg><span data-t="filters">Filtreler</span></button>
+        <p id="resCount" aria-live="polite"></p>
+        <div class="chips" id="chips"></div>
+        <label><span class="sr" data-t="sort">Sırala</span><select id="sort"></select></label>
+      </div>
+      <ul class="pgrid" id="grid"></ul>
+      <p class="empty" id="empty" hidden></p>
+    </section>
+  </div>
+</main>
+<div id="siteFoot"></div>
+<script type="module" src="urunler.js?v=1"></script>
+</body>
+</html>

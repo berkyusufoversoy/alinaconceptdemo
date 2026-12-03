@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Alina · İşinin Arkasında</title>
-<meta name="description" content="Alina: Türkiye'de üretilen iş kıyafetleri. Yedi sektör seti, kurumsal üretim, bayilik ve ihracat.">
+<meta name="description" content="Alina: Türkiye'de üretilen iş kıyafetleri. Kategoriye göre iş kıyafetleri, mevsim setleri ve kendi fabrikamızda üretim. Ürün kodu ya da isimle arayın.">
 <link rel="alternate" hreflang="tr" href="https://www.alina.com.tr/">
 <link rel="alternate" hreflang="en" href="https://www.alina.com.tr/en">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -18,7 +18,8 @@
 <link rel="stylesheet" href="r8.css?v=4">
 <link rel="stylesheet" href="r9.css?v=3">
 <link rel="stylesheet" href="r10.css?v=5">
-<link rel="stylesheet" href="r11.css?v=5">
+<link rel="stylesheet" href="r11.css?v=6">
+<link rel="stylesheet" href="r12.css?v=2">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -40,15 +41,14 @@
 <header class="nav">
   <nav class="nav-l" aria-label="Ana menü">
     <div class="menu">
-      <button class="nl" id="prodBtn" aria-expanded="false" aria-controls="mega"><span data-i18n="nSets">Setler</span> <svg class="ico"><use href="#i-down"/></svg></button>
+      <button class="nl" id="prodBtn" aria-expanded="false" aria-controls="mega"><span data-i18n="nSets">Ürünler</span> <svg class="ico"><use href="#i-down"/></svg></button>
       <div class="mega" id="mega" hidden></div>
     </div>
-    <a class="nl hide-sm" href="#kategoriler" data-i18n="nProducts">Ürünler</a>
-    <a class="nl hide-sm" href="#kurumsal" data-i18n="nCorp">Kurumsal</a>
-    <a class="nl hide-sm" href="#fabrika" data-i18n="nFab">Fabrika</a>
-    <a class="nl hide-sm" href="#bayilik" data-i18n="nWorld">Bayilik</a>
+    <a class="nl hide-sm" href="#setler" data-i18n="nSeason">Mevsim setleri</a>
+    <a class="nl hide-sm" href="kurumsal.html" data-i18n="nCorp">Kurumsal</a>
+    <a class="nl hide-sm" href="fabrika.html" data-i18n="nFab">Fabrika</a>
   </nav>
-  <a class="brand-sm" href="#hero" aria-label="Alina">ALINA</a>
+  <a class="brand-sm" href="index.html" aria-label="Alina">ALINA</a>
   <div class="nav-r">
     <button class="nl search-btn" id="searchBtn" aria-expanded="false"><svg class="ico"><use href="#i-search"/></svg><span data-i18n="nSearch">Ara</span></button>
     <span class="sep" aria-hidden="true"></span>
@@ -56,51 +56,28 @@
     <span class="sep" aria-hidden="true"></span>
     <button class="nl bag" aria-label="Sepet" data-i18n-aria="aBag"><svg class="ico"><use href="#i-bag"/></svg><span class="count" id="count">0</span></button>
   </div>
-  <form class="searchbar" id="searchbar" hidden><svg class="ico"><use href="#i-search"/></svg><input id="q" placeholder="Ürün veya standart ara: EN ISO 20471" data-i18n-ph="phSearch" aria-label="Ara"><button type="button" id="searchClose" aria-label="Kapat"><svg class="ico"><use href="#i-x"/></svg></button></form>
+  <form class="searchbar" id="searchbar" role="search" hidden><svg class="ico"><use href="#i-search"/></svg><input id="q" placeholder="Ürün kodu ya da ismi girerek arama yapabilirsiniz" data-i18n-ph="heroPh" autocomplete="off"><button type="button" id="searchClose" aria-label="Kapat"><svg class="ico"><use href="#i-x"/></svg></button><ul class="find-list" id="qList" hidden></ul></form>
 </header>
 
 <main>
-<section class="hero" id="hero" aria-label="Setler">
-  <!-- camera: each set is one sealed layer (world, wordmark, person); the camera eases in when a set opens -->
+<section class="hero" id="hero" aria-label="Kategoriler">
+  <!-- camera: each category is one sealed layer (world, wordmark, person); a new one rolls in every three seconds -->
   <div class="cam" id="cam">
-    <div class="scenes" id="scenes" role="group" aria-roledescription="carousel" aria-label="Setler" tabindex="0"></div>
-    <div class="spots" id="spots"></div>
+    <div class="scenes" id="scenes" role="group" aria-roledescription="carousel" aria-label="Kategoriler" tabindex="0"></div>
   </div>
-  <div class="d-title" id="dTitle" aria-live="polite"><span id="dNo"></span><b id="dName"></b><em id="dLine"></em></div>
 
-  <ol class="rail" id="rail" aria-label="Set listesi"></ol>
+  <ol class="rail" id="rail" aria-label="Kategoriler"></ol>
+
+  <form class="hero-find find" id="heroFind" role="search">
+    <div class="find-box"><svg class="ico"><use href="#i-search"/></svg><input id="hq" placeholder="Ürün kodu ya da ismi girerek arama yapabilirsiniz" data-i18n-ph="heroPh" autocomplete="off"><button type="submit" data-i18n="heroGo">Ara</button></div>
+    <ul class="find-list" id="hqList" hidden></ul>
+  </form>
 
   <div class="copy">
     <h1 data-i18n="h">İŞİNİN<br>ARKASINDA.</h1>
-    <p data-i18n="sub">Her işin kendi dünyası var. Yedi set, yedi saha.</p>
-    <a class="cta" href="#kategoriler"><span data-i18n="cta">Koleksiyonu keşfet</span> <svg class="ico"><use href="#i-s"/></svg></a>
+    <p data-i18n="sub">Her işin kendi sahası var. Sahaya göre giyinin.</p>
+    <a class="cta" id="heroCta" href="urunler.html"><span>Ürünler</span> <svg class="ico"><use href="#i-ne"/></svg></a>
   </div>
-
-  <div class="pill" role="group" aria-label="Set gezintisi">
-    <button class="pb" id="prev" aria-label="Önceki set" data-i18n-aria="aPrev"><svg class="ico"><use href="#i-l"/></svg></button>
-    <button class="pb auto" id="auto" aria-pressed="false" aria-label="Otomatik geçişi durdur"><svg class="ring" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22.5"/></svg><svg class="ico"><use href="#i-pause"/></svg></button>
-    <button class="pb" id="next" aria-label="Sonraki set" data-i18n-aria="aNext"><svg class="ico"><use href="#i-r"/></svg></button>
-    <button class="open" id="open"><img id="openThumb" src="assets/sets/01-fig.webp" alt=""><span><small data-i18n="view">Seti incele</small><b id="openName"></b></span><svg class="ico"><use href="#i-ne"/></svg></button>
-  </div>
-
-  <!-- detail: the product panel for the open set -->
-  <section class="detail" id="detail" aria-hidden="true" aria-label="Set detayı">
-    <aside class="d-panel" id="dPanel" aria-label="Bu sette">
-      <header class="dp-head"><div><small data-i18n="inSet">Bu sette</small><h2 id="pName"></h2><span class="dp-env" id="pEnv"></span></div>
-        <button class="dp-x" id="close" aria-label="Kapat" data-i18n-aria="aClose"><svg class="ico"><use href="#i-x"/></svg></button></header>
-      <ul class="dp-items" id="pItems"></ul>
-      <div class="dp-team">
-        <div><b data-i18n="team">Ekip için çoğalt</b><small data-i18n="teamSub">Kişi sayısını girin, set fiyatı kademeye göre düşer.</small></div>
-        <div class="qty"><button id="qMinus" aria-label="Azalt"><svg class="ico"><use href="#i-minus"/></svg></button><input id="qty" type="number" min="1" value="1" inputmode="numeric" aria-label="Kişi sayısı"><button id="qPlus" aria-label="Artır"><svg class="ico"><use href="#i-plus"/></svg></button></div>
-      </div>
-      <footer class="dp-foot">
-        <div class="dp-sum"><span><span data-i18n="total">Set toplamı</span> <small id="pPer"></small></span><b id="pTotal"></b></div>
-        <button class="dp-add" id="addSet"><span data-i18n="add">Tüm seti sepete ekle</span> <svg class="ico"><use href="#i-check"/></svg></button>
-        <p class="dp-size"><span data-i18n="sizeNote">Bedenleri sepette, parça parça seçersiniz.</span> <a href="https://www.alina.com.tr/" target="_blank" rel="noopener" data-i18n="sizeGuide">Beden tablosu</a></p>
-        <div class="dp-nav"><button id="dPrev"><svg class="ico"><use href="#i-l"/></svg><span id="dPrevName"></span></button><button id="dNext"><span id="dNextName"></span><svg class="ico"><use href="#i-r"/></svg></button></div>
-      </footer>
-    </aside>
-  </section>
 </section>
 
 <!-- ============ proof strip: Alina's own claims ============ -->
@@ -113,42 +90,21 @@
   </div>
 </section>
 
-<!-- ============ categories ============ -->
-<section class="sec light" id="kategoriler" aria-labelledby="katH">
-  <div class="wrap">
-    <header class="sec-head rv">
-      <h2 id="katH" data-i18n="catH">İşin neyse,<br>kıyafeti burada.</h2>
-      <p data-i18n="catP">Alev almazdan yüksek görünürlüğe, mutfaktan güvenliğe: sahada sınanmış serilerin tamamı.</p>
+<!-- ============ seasonal sets: scroll slides four cards; behind them, the active card's place with nobody in it ============ -->
+<section class="season" id="setler" aria-labelledby="ssH">
+  <div class="ss-pin">
+    <div class="ss-bg" id="ssBg" aria-hidden="true"></div>
+    <header class="ss-head wrap">
+      <h2 id="ssH" data-i18n="ssH">Her mevsime<br>bir set.</h2>
+      <p data-i18n="ssP">Yağmurlu gecede yolda, ayazda şantiyede, yaz sıcağında sahada, servis saatinde mutfakta.</p>
     </header>
-    <div class="cats" id="cats"></div>
+    <ol class="ss-track" id="ssTrack"></ol>
+    <div class="ss-meta wrap" aria-hidden="true"><b id="ssNo">01 / 04</b><span id="ssName"></span></div>
   </div>
 </section>
 
-<!-- ============ 24 hours: scroll moves the clock across seven sites ============ -->
-<section class="day" id="gun" aria-labelledby="dayH">
-  <div class="day-pin">
-    <header class="day-head wrap">
-      <div class="day-clock" aria-hidden="true"><span id="clk">02:30</span></div>
-      <div class="day-copy"><h2 id="dayH" data-i18n="dayH">Saat kaç<br>olursa olsun.</h2><p data-i18n="dayP">Birileri her an işinin arkasında. Yedi saha, yirmi dört saat, tek marka.</p></div>
-    </header>
-    <ol class="day-track" id="dayTrack"></ol>
-    <div class="day-line wrap" aria-hidden="true"><div class="dl-bar" id="dayBar"><i id="dayDot"></i></div><div class="dl-ticks"><span>00</span><span>06</span><span>12</span><span>18</span><span>24</span></div></div>
-  </div>
-</section>
-
-<!-- ============ pieces rail ============ -->
-<section class="sec light tight" id="urunler" aria-labelledby="urnH">
-  <div class="wrap">
-    <header class="sec-head row rv">
-      <h2 id="urnH" data-i18n="railH">Setlerden parçalar</h2>
-      <div class="rail-ctl"><button class="rc" id="rPrev" aria-label="Geri"><svg class="ico"><use href="#i-l"/></svg></button><button class="rc" id="rNext" aria-label="İleri"><svg class="ico"><use href="#i-r"/></svg></button></div>
-    </header>
-  </div>
-  <div class="prail" id="prail" tabindex="0" aria-label="Ürünler"></div>
-</section>
-
-<!-- ============ colourways: the same quality in many colours ============ -->
-<section class="colors" id="renkler" aria-labelledby="cwH">
+<!-- ============ flagship pieces: sixteen, four by four ============ -->
+<section class="colors flag" id="renkler" aria-labelledby="cwH">
   <div class="wrap">
     <header class="colors-head">
       <h2 id="cwH" class="rv" data-i18n="cwH">Serinin en<br>iddialıları.</h2>
@@ -164,83 +120,8 @@
     <canvas class="net-map" id="netMap" aria-hidden="true"></canvas>
     <div class="net-copy wrap">
       <h2 id="netH" data-i18n="netH">Türkiye’den<br>dünyaya.</h2>
-      <div class="net-stats">
-        <p class="ns" id="nsTr"><b id="nsTrN">0</b><span data-i18n="nsTr">il · Türkiye’nin her köşesi</span></p>
-        <p class="ns" id="nsW"><b id="nsWN">0</b><span data-i18n="nsW">ülke · dört kıtaya sevkiyat</span></p>
-      </div>
-      <p class="net-line" id="netLine" aria-live="off"></p>
-      <a class="link net-cta" href="#bayilik"><span data-i18n="netCta">Ağa katılın</span> <svg class="ico"><use href="#i-ne"/></svg></a>
+      
     </div>
-  </div>
-</section>
-
-<!-- ============ distributors: how big the network is, and how to join it ============ -->
-<section class="dist" id="bayilik" aria-labelledby="dnyH">
-  <div class="dist-hero">
-    <div class="wb-img" aria-hidden="true"><img src="assets/sets/03-world.jpg?v=51" alt="" loading="lazy"></div>
-    <div class="wrap dist-head">
-      <h2 id="dnyH" class="rv" data-i18n="dsH">Dünyanın her<br>şantiyesi için.</h2>
-      <p class="rv" data-i18n="dsP">Alina, 46 ülkede distribütör ve Türkiye’nin 81 ilinde bayi ağıyla sahaya ulaşıyor. Kendi pazarınızda Alina’nın adresi olun.</p>
-      <dl class="dist-stats" id="distStats"></dl>
-    </div>
-  </div>
-  <!-- what arrives in the box on day one -->
-  <div class="kit">
-    <div class="wrap kit-head">
-      <h3 class="rv" data-i18n="kitH">Kutuyu açtığınız gün.</h3>
-      <p class="rv" data-i18n="kitP">Bayi olduğunuz hafta fabrikadan size bir kutu yola çıkar. İçindeki her şey, ağın size sağladığı bir şeydir.</p>
-    </div>
-    <div class="wrap"><ol class="spec" id="perks"></ol></div>
-  </div>
-  <!-- four stops from you to the first shipment -->
-  <div class="route">
-    <div class="wrap">
-      <h3 class="rv" data-i18n="dsHowH">Başvurudan ilk sevkiyata, dört durak.</h3>
-      <ol class="route-line" id="path"></ol>
-    </div>
-  </div>
-  <!-- the call -->
-  <div class="join" id="basvuru">
-    <div class="wrap join-in">
-      <h3 class="rv" data-i18n="joinH">Haritadaki bir<br>sonraki nokta<br>siz olun.</h3>
-      <form class="join-form rv" id="apply" novalidate>
-        <label><span data-i18n="qCo">Firma adı</span><input id="aFirma" required autocomplete="organization"></label>
-        <label><span data-i18n="qCountry">Ülke</span><select id="aUlke" autocomplete="country-name"></select></label>
-        <label><span data-i18n="apRole">Başvuru türü</span><select id="aRole"></select></label>
-        <label><span data-i18n="qMail">İş e-postası</span><input id="aMail" type="email" required autocomplete="email" placeholder="ad@firma.com"></label>
-        <button class="join-btn" type="submit"><span data-i18n="apSend">Başvuruyu gönder</span> <svg class="ico"><use href="#i-ne"/></svg></button>
-        <p class="q-note" id="aNote" role="status"></p>
-        <p class="q-consent" data-i18n="qConsent">Gönderdiğinizde bilgileriniz yalnızca teklif hazırlamak için kullanılır.</p>
-      </form>
-    </div>
-  </div>
-</section>
-
-<!-- ============ corporate ============ -->
-<section class="sec dark corp" id="kurumsal" aria-labelledby="krmH">
-  <div class="corp-bg" aria-hidden="true"></div>
-  <div class="wrap corp-grid">
-    <div class="rv">
-      <h2 id="krmH" data-i18n="corpH">Ekibinizi<br>biz giydirelim.</h2>
-      <p class="lead" data-i18n="corpP">10 kişiden 1.000 kişiye: bedenden logoya, kurumunuza özel teklif.</p>
-      <ol class="steps">
-        <li><b data-i18n="st1">Seti seçin</b><span data-i18n="st1p">Sektörünüze uygun seti ya da tek tek ürünleri.</span></li>
-        <li><b data-i18n="st2">Logonuzu ekleyin</b><span data-i18n="st2p">Nakış veya baskı; yaka, göğüs ya da sırt.</span></li>
-        <li><b data-i18n="st3">Teslim alın</b><span data-i18n="st3p">Bedenlere göre paketlenmiş, kişi başı etiketli.</span></li>
-      </ol>
-    </div>
-    <form class="quote rv" id="quote" novalidate>
-      <h3 data-i18n="qH">Teklif isteyin</h3>
-      <label><span data-i18n="qCo">Firma adı</span><input id="qFirma" required autocomplete="organization"></label>
-      <div class="q2"><label><span data-i18n="qMail">İş e-postası</span><input id="qMail" type="email" required autocomplete="email" placeholder="ad@firma.com"></label>
-      <label><span data-i18n="qCountry">Ülke</span><select id="qUlke" autocomplete="country-name"></select></label></div>
-      <div class="q2"><label><span data-i18n="qN">Kişi sayısı</span><input id="qKisi" inputmode="numeric" placeholder="40"></label>
-      <label><span data-i18n="qSetL">Set</span><select id="qSet"></select></label></div>
-      <label><span data-i18n="qTel">Telefon (isteğe bağlı)</span><input id="qTel" type="tel" inputmode="tel" autocomplete="tel" placeholder="+90 5xx xxx xx xx"></label>
-      <button class="dp-add" type="submit"><span data-i18n="qSend">Teklif iste</span> <svg class="ico"><use href="#i-ne"/></svg></button>
-      <p class="q-consent" data-i18n="qConsent">Gönderdiğinizde bilgileriniz yalnızca teklif hazırlamak için kullanılır.</p>
-      <p class="q-note" id="qNote" role="status"></p>
-    </form>
   </div>
 </section>
 
@@ -251,27 +132,14 @@
     <p class="rv" data-i18n="fabP">Alina iş kıyafetini kendi tesisinde, kumaştan sevkiyata üreten bir üretici ve tedarikçidir. Kurumlara, bayilere ve markalara aracısız, doğrudan fabrikadan.</p>
   </div>
   <dl class="wrap mfg-stats" id="mfgStats"></dl>
-  <div class="wrap line" id="line">
-    <ol class="line-steps" id="mfgSteps"></ol>
-  </div>
   <div class="wrap mfg-cap">
     <h3 class="rv" data-i18n="capH">Tedarikçiniz olarak</h3>
     <ul class="cap-list" id="capList"></ul>
-    <div class="cap-cta rv"><a class="cta-solid" href="#kurumsal"><span data-i18n="capCta1">Üretim teklifi alın</span> <svg class="ico"><use href="#i-ne"/></svg></a>
-      <a class="link" href="https://www.alina.com.tr/Iletisim" target="_blank" rel="noopener"><span data-i18n="capCta2">Fabrikayı ziyaret edin</span> <svg class="ico"><use href="#i-ne"/></svg></a></div>
+    <div class="cap-cta rv"><a class="cta-solid" href="fabrika.html"><span data-i18n="capCta3">Üretimi adım adım görün</span> <svg class="ico"><use href="#i-ne"/></svg></a>
+      <a class="link" href="kurumsal.html#teklif"><span data-i18n="capCta1">Üretim teklifi alın</span> <svg class="ico"><use href="#i-ne"/></svg></a></div>
   </div>
 </section>
 
-<!-- ============ certificates in the spotlight ============ -->
-<section class="certs" id="belgeler" aria-labelledby="stdH">
-  <div class="wrap">
-    <header class="certs-head">
-      <h2 id="stdH" class="rv" data-i18n="stdH">Güven,<br>belgeyle başlar.</h2>
-      <p class="rv" data-i18n="stdP">Koruyucu serilerimiz Avrupa standartlarına göre test edilir ve belgelendirilir. Her etiket, bir laboratuvar raporunun özetidir. Bir belgeye dokunun, onu taşıyan seti görün.</p>
-    </header>
-    <ol class="cert-row" id="stds"></ol>
-  </div>
-</section>
 </main>
 
 <footer class="foot" id="final">
@@ -282,9 +150,9 @@
       <span data-i18n="fTel">Sipariş, teklif ve destek</span>
     </div>
     <div class="foot-cols">
-      <div><h4 data-i18n="fSetsH">Setler</h4><ul id="fSets"></ul></div>
-      <div><h4 data-i18n="fCatsH">Kategoriler</h4><ul id="fCats"></ul></div>
-      <div><h4 data-i18n="fCorpH">Kurumsal</h4><ul><li><a href="#kurumsal" data-i18n="fQuote">Teklif iste</a></li><li><a href="#bayilik" data-i18n="fDealer">Bayilik ve ihracat</a></li><li><a href="https://www.alina.com.tr/referanslarimiz" target="_blank" rel="noopener" data-i18n="fRefs">Referanslar</a></li><li><a href="https://www.alina.com.tr/hakkimiza" target="_blank" rel="noopener" data-i18n="fabL">Biz kimiz?</a></li></ul></div>
+      <div><h4 data-i18n="fCatsH">Kategoriler</h4><ul id="fSets"></ul></div>
+      <div><h4 data-i18n="fMoreH">Diğer kategoriler</h4><ul id="fCats"></ul></div>
+      <div><h4 data-i18n="fCorpH">Kurumsal</h4><ul><li><a href="kurumsal.html" data-i18n="fAbout">Hakkımızda</a></li><li><a href="fabrika.html" data-i18n="fFab">Fabrika</a></li><li><a href="kurumsal.html#teklif" data-i18n="fQuote">Teklif alın</a></li><li><a href="kurumsal.html#bayilik" data-i18n="fDealer">Bayilik ve ihracat</a></li></ul></div>
       <div><h4 data-i18n="fHelpH">Yardım</h4><ul><li><a href="https://www.alina.com.tr/siparistakip" target="_blank" rel="noopener" data-i18n="fTrack">Sipariş takibi</a></li><li><a href="https://www.alina.com.tr/iade-ve-de%C4%9Fi%C5%9Fim-kosullari" target="_blank" rel="noopener" data-i18n="fReturn">İade ve değişim</a></li><li><a href="https://www.alina.com.tr/Iletisim" target="_blank" rel="noopener" data-i18n="fContact">İletişim</a></li></ul></div>
       <div><h4 data-i18n="fSocH">Takip edin</h4><ul><li><a href="https://www.instagram.com/alinaiselbiseleri/" target="_blank" rel="noopener">Instagram</a></li><li><a href="https://www.linkedin.com/company/alina-concept/" target="_blank" rel="noopener">LinkedIn</a></li><li><a href="https://www.youtube.com/channel/UCuBcQV7-TvwXkr2EYyZN9mQ/featured" target="_blank" rel="noopener">YouTube</a></li><li><a href="https://www.facebook.com/alinaiselbiseleri" target="_blank" rel="noopener">Facebook</a></li></ul></div>
     </div>
@@ -297,6 +165,6 @@
   <div class="fin-mark" id="finMark" aria-hidden="true"></div>
 </footer>
 
-<script src="hero.js?v=104" type="module"></script>
+<script src="hero.js?v=121" type="module"></script>
 </body>
 </html>
