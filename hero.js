@@ -9,8 +9,8 @@ const DUR = reduce ? 1 : 1000;
 document.documentElement.classList.add('js');
 import { mountSearch } from './search.js?v=1';
 
-const [RAW, CAT] = await Promise.all([fetch('assets/sets/sets.json?v=60').then(r => r.json()), fetch('assets/catalog.json?v=1').then(r => r.json())]);
-RAW.forEach(s => { for (const k of ['world', 'worldSm', 'fig']) s[k] += '?v=60'; s.items.forEach(x => { x.img += '?v=60'; }); });
+const [RAW, CAT] = await Promise.all([fetch('assets/sets/sets.json?v=62').then(r => r.json()), fetch('assets/catalog.json?v=2').then(r => r.json())]);
+RAW.forEach(s => { for (const k of ['world', 'worldSm', 'fig']) s[k] += '?v=61'; s.items.forEach(x => { x.img += '?v=61'; }); });
 /* running order of the hero: one scene per category. Data keeps its build order; ix() maps it. */
 const ORDER = [2, 0, 1, 3, 4, 5, 6, 7], SETS = ORDER.map(k => RAW[k]), ix = k => ORDER.indexOf(k);
 const N = SETS.length;
@@ -92,7 +92,7 @@ const SC = SETS.map((s, i) => {
   const el = document.createElement('div'); el.className = 'scene'; el.dataset.i = i;
   el.setAttribute('role', 'group'); el.setAttribute('aria-roledescription', 'slide');
   el.innerHTML = `<div class="s-bg"><img class="world" alt="" decoding="async"><div class="s-shade"></div></div>
-    <div class="wordmark" aria-hidden="true"><span>A</span><span>L</span><span>I</span><span>N</span><span>A</span></div>
+    <div class="wordmark" aria-hidden="true"><span>A</span><span>L</span><span>İ</span><span>N</span><span>A</span></div>
     <div class="s-fg"><img class="person" alt="" decoding="async"></div>`;
   scenesEl.append(el);
   const c = { el, bg: el.querySelector('.s-bg'), fg: el.querySelector('.s-fg'), world: el.querySelector('.world'), person: el.querySelector('.person'),
@@ -105,10 +105,18 @@ function load(i) { // small world first, sharp one swaps in; only for the sets t
   const full = new Image(); full.onload = () => { c.world.src = s.world; }; full.src = s.world;
 }
 const mobile = () => innerWidth < 900;
+/* the gap between L and İ in the wordmark, in hero coordinates: every person's head sits there */
+function gapX() {
+  const sp = SC[0]?.el.querySelectorAll('.wordmark span'); if (!sp || sp.length < 3) return null;
+  const h = heroEl.getBoundingClientRect(), l = sp[1].getBoundingClientRect(), i = sp[2].getBoundingClientRect();
+  return l.width ? (l.right + i.left) / 2 - h.left : null;
+}
 function geom(s) {
   const W = heroEl.clientWidth, H = heroEl.clientHeight, [iw, ih] = s.size;
-  const k = Math.max(W / iw, H / ih), dw = iw * k, dh = ih * k;
-  const target = mobile() ? W * .5 : W * .56, pcx = (s.box.x + s.box.w / 2) * dw;
+  const target = gapX() ?? (mobile() ? W * .5 : W * .56), hx = s.headX ?? (s.box.x + s.box.w / 2);
+  /* cover the frame, then zoom in just enough (at most 35%) that the head can reach the L–İ gap without exposing an edge */
+  const k0 = Math.max(W / iw, H / ih), k = Math.min(k0 * 1.35, Math.max(k0, (W - target) / (iw * (1 - hx)), target / (hx * iw)));
+  const dw = iw * k, dh = ih * k, pcx = hx * dw;
   /* centred vertically, unless that would crop the head: on wide, short screens the image drops so the head clears the nav */
   const head = 92 - s.box.y * dh, top = Math.min(0, Math.max(H - dh, (H - dh) / 2, head));
   const left = Math.min(0, Math.max(W - dw, target - pcx));
@@ -236,6 +244,7 @@ addEventListener('keydown', e => {
   if ((e.key === 'Enter' || e.key === ' ') && document.activeElement === scenesEl) { e.preventDefault(); goCat(); }
 });
 addEventListener('resize', () => layout());
+document.fonts?.ready.then(() => layout()); // the L–İ gap is measured from the wordmark, so wait for its font
 document.fonts?.ready.then(() => layout());
 
 /* ---------- bag: one count across every page ---------- */
@@ -246,9 +255,9 @@ function addToBag(n) { bag += n; localStorage.setItem('alinaBag', bag); const c 
 /* ================= rest of the homepage ================= */
 const li = lang => lang === 'en' ? 1 : 0;
 const pn = p => lang === 'en' ? p.en : p.name;
-Object.assign(T.tr, { catCta: (n, k) => `${n}: ${k} ürün`, heroPh: 'Ürün kodu ya da ismi girerek arama yapabilirsiniz', heroGo: 'Ara', nSets: 'Ürünler', nSeason: 'Mevsim setleri', allProd: 'Tüm ürünler',
+Object.assign(T.tr, { catCta: (n, k) => `${n}: ${k} ürün`, heroPh: 'Ürün kodu ya da ismi girerek arama yapabilirsiniz', heroGo: 'Ara', nSets: 'Ürünler', nUretim: 'Üretim Gücümüz', since: '2006’dan beri · 21. yıl', kick21: '21. yıl', nKatalog: 'E-katalog', nIletisim: 'İletişim', nSeason: 'Mevsim setleri', allProd: 'Tüm ürünler',
   sub: 'Her işin kendi sahası var. Sahaya göre giyinin.', fCatsH: 'Kategoriler', fMoreH: 'Diğer kategoriler', fAbout: 'Hakkımızda', fFab: 'Fabrika', fQuote: 'Teklif alın', fDealer: 'Bayilik ve ihracat' });
-Object.assign(T.en, { catCta: (n, k) => `${n}: ${k} products`, heroPh: 'Search by product code or name', heroGo: 'Search', nSets: 'Products', nSeason: 'Seasonal sets', allProd: 'All products',
+Object.assign(T.en, { catCta: (n, k) => `${n}: ${k} products`, heroPh: 'Search by product code or name', heroGo: 'Search', nSets: 'Products', nUretim: 'Production', since: 'Since 2006 · our 21st year', kick21: '21st year', nKatalog: 'E-catalogue', nIletisim: 'Contact', nSeason: 'Seasonal sets', allProd: 'All products',
   sub: 'Every job has its own ground. Dress for yours.', fCatsH: 'Categories', fMoreH: 'More categories', fAbout: 'About us', fFab: 'Factory', fQuote: 'Request a quote', fDealer: 'Distribution and export' });
 function renderAll() {
   const L = li(lang), cn = c => lang === 'en' ? c.en : c.tr;
@@ -414,7 +423,7 @@ function renderFab(L) {
 
 /* ---------- 5 · the sign-off: five people stepping out of five letters ---------- */
 const FIN = [0, 1, 3, 5, 2].map(ix);
-const finMark = $('#finMark');
+const finMark = $('#finMark') || document.createElement('div'); // the footer now carries the logo; the figure mark stays dormant
 /* the L is a woman engineer from the same substation (footer only; the hero set keeps its own model) */
 let FIN_L = null; try { FIN_L = await (await fetch('assets/fin/l.json?v=1')).json(); } catch {}
 const FS = k => (k === 1 && FIN_L) ? FIN_L : SETS[FIN[k]];
@@ -438,7 +447,7 @@ Object.assign(T.tr, { ssH: 'Her mevsime<br>bir set.', ssP: 'Yağmurlu gecede yol
 Object.assign(T.en, { ssH: 'A set for<br>every season.', ssP: 'On the road on a rainy night, on site in the frost, outdoors in the summer heat, in the kitchen at service. Four sets, each thought through from head to toe.', ssAll: 'The whole set', ssN: n => `${n} pieces` });
 const SEAS = CAT.seasons.map(s => ({ ...s, i: ix(s.scene) }));
 const ssEl = $('#setler'), ssTrack = $('#ssTrack'), ssBg = $('#ssBg');
-ssBg.innerHTML = SEAS.map((s, k) => `<img src="assets/sets/${s.plate}-plate.jpg?v=60" alt="" data-k="${k}"${k ? ' loading="lazy"' : ''} class="${k ? '' : 'on'}">`).join('');
+ssBg.innerHTML = SEAS.map((s, k) => `<img src="assets/sets/${s.plate}-plate.jpg?v=61" alt="" data-k="${k}"${k ? ' loading="lazy"' : ''} class="${k ? '' : 'on'}">`).join('');
 function renderSeasons() {
   ssTrack.innerHTML = SEAS.map((s, k) => { const S = SETS[s.i], b = S.box, [name, env, line] = s[lang];
     const items = s.items.map(c => byCode[c]).filter(Boolean);
@@ -565,9 +574,10 @@ if (reduce) netEl.classList.add('static');
 
 /* ---------- menus, search, language ---------- */
 const prodBtn = $('#prodBtn'), mega = $('#mega'), sb = $('#searchbar'), sBtn = $('#searchBtn');
-function closeMenus() { mega.hidden = true; prodBtn.setAttribute('aria-expanded', 'false'); sb.hidden = true; }
-prodBtn.onclick = e => { e.stopPropagation(); const o = mega.hidden; mega.hidden = !o; prodBtn.setAttribute('aria-expanded', o); };
-document.addEventListener('click', e => { if (!e.target.closest('.menu')) { mega.hidden = true; prodBtn.setAttribute('aria-expanded', 'false'); } });
+function closeMenus() { sb.hidden = true; $('#drawer').hidden = true; $('#burger').setAttribute('aria-expanded', 'false'); document.body.classList.remove('drawer-open'); }
+const drawer = $('#drawer'), burger = $('#burger');
+burger.onclick = e => { e.stopPropagation(); const o = drawer.hidden; drawer.hidden = !o; burger.setAttribute('aria-expanded', o); document.body.classList.toggle('drawer-open', o); };
+document.addEventListener('click', e => { if (!e.target.closest('#drawer,#burger') && !$('#drawer').hidden) closeMenus(); });
 sBtn.onclick = () => { const o = sb.hidden; sb.hidden = !o; sBtn.setAttribute('aria-expanded', o); if (o) setTimeout(() => $('#q').focus(), 50); };
 $('#searchClose').onclick = () => { sb.hidden = true; sBtn.focus(); };
 const all = q => `urunler.html?q=${encodeURIComponent(q)}`;

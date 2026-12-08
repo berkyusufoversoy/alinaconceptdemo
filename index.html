@@ -20,6 +20,7 @@
 <link rel="stylesheet" href="r10.css?v=5">
 <link rel="stylesheet" href="r11.css?v=6">
 <link rel="stylesheet" href="r12.css?v=2">
+<link rel="stylesheet" href="r13.css?v=1">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -35,20 +36,24 @@
   <symbol id="i-s" viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6"/></symbol>
   <symbol id="i-pause" viewBox="0 0 24 24"><path d="M9 6v12M15 6v12"/></symbol>
   <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
   <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7"/></symbol>
 </svg>
 
 <header class="nav">
+  <button class="nl burger" id="burger" aria-expanded="false" aria-controls="drawer" aria-label="Menü"><svg class="ico"><use href="#i-menu"/></svg></button>
+  <a class="logo" href="index.html" aria-label="Alina ana sayfa"><img src="assets/brand/alina-logo-red.png" alt="alina" width="978" height="403"></a>
   <nav class="nav-l" aria-label="Ana menü">
     <div class="menu">
-      <button class="nl" id="prodBtn" aria-expanded="false" aria-controls="mega"><span data-i18n="nSets">Ürünler</span> <svg class="ico"><use href="#i-down"/></svg></button>
-      <div class="mega" id="mega" hidden></div>
+      <a class="nl" id="prodBtn" href="urunler.html" aria-haspopup="true"><span data-i18n="nSets">Ürünler</span> <svg class="ico"><use href="#i-down"/></svg></a>
+      <div class="mega" id="mega"></div>
     </div>
-    <a class="nl hide-sm" href="#setler" data-i18n="nSeason">Mevsim setleri</a>
-    <a class="nl hide-sm" href="kurumsal.html" data-i18n="nCorp">Kurumsal</a>
-    <a class="nl hide-sm" href="fabrika.html" data-i18n="nFab">Fabrika</a>
+    <a class="nl" href="allime.html">Allime</a>
+    <a class="nl" href="uretim.html" data-i18n="nUretim">Üretim Gücümüz</a>
+    <a class="nl" href="outlet.html">Outlet</a>
+    <a class="nl" href="ekatalog.html" data-i18n="nKatalog">E-katalog</a>
+    <a class="nl" href="iletisim.html" data-i18n="nIletisim">İletişim</a>
   </nav>
-  <a class="brand-sm" href="index.html" aria-label="Alina">ALINA</a>
   <div class="nav-r">
     <button class="nl search-btn" id="searchBtn" aria-expanded="false"><svg class="ico"><use href="#i-search"/></svg><span data-i18n="nSearch">Ara</span></button>
     <span class="sep" aria-hidden="true"></span>
@@ -58,6 +63,7 @@
   </div>
   <form class="searchbar" id="searchbar" role="search" hidden><svg class="ico"><use href="#i-search"/></svg><input id="q" placeholder="Ürün kodu ya da ismi girerek arama yapabilirsiniz" data-i18n-ph="heroPh" autocomplete="off"><button type="button" id="searchClose" aria-label="Kapat"><svg class="ico"><use href="#i-x"/></svg></button><ul class="find-list" id="qList" hidden></ul></form>
 </header>
+<div class="drawer" id="drawer" hidden><nav aria-label="Menü"><a href="urunler.html" data-i18n="nSets">Ürünler</a><a href="allime.html">Allime</a><a href="uretim.html" data-i18n="nUretim">Üretim Gücümüz</a><a href="outlet.html">Outlet</a><a href="ekatalog.html" data-i18n="nKatalog">E-katalog</a><a href="iletisim.html" data-i18n="nIletisim">İletişim</a></nav></div>
 
 <main>
 <section class="hero" id="hero" aria-label="Kategoriler">
@@ -74,6 +80,7 @@
   </form>
 
   <div class="copy">
+    <span class="kick21" data-i18n="since">2006’dan beri · 21. yıl</span>
     <h1 data-i18n="h">İŞİNİN<br>ARKASINDA.</h1>
     <p data-i18n="sub">Her işin kendi sahası var. Sahaya göre giyinin.</p>
     <a class="cta" id="heroCta" href="urunler.html"><span>Ürünler</span> <svg class="ico"><use href="#i-ne"/></svg></a>
@@ -135,7 +142,7 @@
   <div class="wrap mfg-cap">
     <h3 class="rv" data-i18n="capH">Tedarikçiniz olarak</h3>
     <ul class="cap-list" id="capList"></ul>
-    <div class="cap-cta rv"><a class="cta-solid" href="fabrika.html"><span data-i18n="capCta3">Üretimi adım adım görün</span> <svg class="ico"><use href="#i-ne"/></svg></a>
+    <div class="cap-cta rv"><a class="cta-solid" href="uretim.html"><span data-i18n="capCta3">Üretimi adım adım görün</span> <svg class="ico"><use href="#i-ne"/></svg></a>
       <a class="link" href="kurumsal.html#teklif"><span data-i18n="capCta1">Üretim teklifi alın</span> <svg class="ico"><use href="#i-ne"/></svg></a></div>
   </div>
 </section>
@@ -152,8 +159,8 @@
     <div class="foot-cols">
       <div><h4 data-i18n="fCatsH">Kategoriler</h4><ul id="fSets"></ul></div>
       <div><h4 data-i18n="fMoreH">Diğer kategoriler</h4><ul id="fCats"></ul></div>
-      <div><h4 data-i18n="fCorpH">Kurumsal</h4><ul><li><a href="kurumsal.html" data-i18n="fAbout">Hakkımızda</a></li><li><a href="fabrika.html" data-i18n="fFab">Fabrika</a></li><li><a href="kurumsal.html#teklif" data-i18n="fQuote">Teklif alın</a></li><li><a href="kurumsal.html#bayilik" data-i18n="fDealer">Bayilik ve ihracat</a></li></ul></div>
-      <div><h4 data-i18n="fHelpH">Yardım</h4><ul><li><a href="https://www.alina.com.tr/siparistakip" target="_blank" rel="noopener" data-i18n="fTrack">Sipariş takibi</a></li><li><a href="https://www.alina.com.tr/iade-ve-de%C4%9Fi%C5%9Fim-kosullari" target="_blank" rel="noopener" data-i18n="fReturn">İade ve değişim</a></li><li><a href="https://www.alina.com.tr/Iletisim" target="_blank" rel="noopener" data-i18n="fContact">İletişim</a></li></ul></div>
+      <div><h4 data-i18n="fCorpH">Kurumsal</h4><ul><li><a href="kurumsal.html" data-i18n="fAbout">Hakkımızda</a></li><li><a href="uretim.html" data-i18n="nUretim">Üretim Gücümüz</a></li><li><a href="kurumsal.html#teklif" data-i18n="fQuote">Teklif alın</a></li><li><a href="kurumsal.html#bayilik" data-i18n="fDealer">Bayilik ve ihracat</a></li></ul></div>
+      <div><h4 data-i18n="fHelpH">Yardım</h4><ul><li><a href="https://www.alina.com.tr/siparistakip" target="_blank" rel="noopener" data-i18n="fTrack">Sipariş takibi</a></li><li><a href="https://www.alina.com.tr/iade-ve-de%C4%9Fi%C5%9Fim-kosullari" target="_blank" rel="noopener" data-i18n="fReturn">İade ve değişim</a></li><li><a href="iletisim.html" data-i18n="fContact">İletişim</a></li></ul></div>
       <div><h4 data-i18n="fSocH">Takip edin</h4><ul><li><a href="https://www.instagram.com/alinaiselbiseleri/" target="_blank" rel="noopener">Instagram</a></li><li><a href="https://www.linkedin.com/company/alina-concept/" target="_blank" rel="noopener">LinkedIn</a></li><li><a href="https://www.youtube.com/channel/UCuBcQV7-TvwXkr2EYyZN9mQ/featured" target="_blank" rel="noopener">YouTube</a></li><li><a href="https://www.facebook.com/alinaiselbiseleri" target="_blank" rel="noopener">Facebook</a></li></ul></div>
     </div>
     <p class="fin-name" data-i18n="finName">İş elbisesi, koruyucu giyim ve kurumsal tekstil. Türkiye’de tasarlanır ve üretilir, dünyaya gönderilir.</p>
@@ -161,10 +168,9 @@
       <span class="foot-legal"><a href="https://www.alina.com.tr/kvkk" target="_blank" rel="noopener">KVKK</a><a href="https://www.alina.com.tr/gizlilik-cerez-politikasi" target="_blank" rel="noopener" data-i18n="fPriv">Gizlilik ve çerezler</a><a href="https://www.alina.com.tr/mesafeli-satislar-sozlesmesi" target="_blank" rel="noopener" data-i18n="fTerms">Mesafeli satış</a></span>
       <span data-i18n="fNote">EN ISO 20471 · EN ISO 11612 · IEC 61482 · CE</span></div>
   </div>
-  <!-- the sign-off: five letters, five worlds, five people stepping out of them -->
-  <div class="fin-mark" id="finMark" aria-hidden="true"></div>
+  <div class="fin-logo"><img src="assets/brand/alina-logo-red.png" alt="alina" width="978" height="403" loading="lazy"><span class="since" data-i18n="since">2006’dan beri · 21. yıl</span></div>
 </footer>
 
-<script src="hero.js?v=121" type="module"></script>
+<script src="hero.js?v=122" type="module"></script>
 </body>
 </html>

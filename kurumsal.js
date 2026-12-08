@@ -1,5 +1,5 @@
 /* Kurumsal: about us and corporate, in one page. The story is paraphrased from a 10LAR Dergisi interview published by Konya Yenigün. */
-import { $, $$, chrome, watch, lang } from './site.js?v=1';
+import { $, $$, chrome, watch, lang } from './site.js?v=3';
 
 const SRC = 'https://www.konyayenigun.com/hedefi-ulusal-marka-olmak';
 const T = {
@@ -12,7 +12,7 @@ const T = {
     st: ['Alina’nın hikâyesi, kurucusu Alime Dolapoğlu’nun henüz 21 yaşındayken iş hayatına atıldığı 2000 yılında başlıyor. Altı yıl sonra, 2006’da Alina Concept kuruluyor.',
       'İlk yıllarda promosyon tekstili üreten firma, sanayiden gelen talep büyüdükçe rotasını iş elbisesine çeviriyor. Bugün kurumların kimliğine uygun iş kıyafetlerini tasarlayıp üretiyor ve pek çok büyük markanın ana tedarikçileri arasında yer alıyor.',
       'Alina bir aile işi: Alime Dolapoğlu şirketi üç kardeşiyle birlikte yürütüyor.'],
-    tlK: 'Kilometre taşları', tlH: 'Yirmi yılı aşkın bir yol.',
+    tlK: 'Kilometre taşları', tlH: '2006’dan bugüne: 21. yıl.',
     tl: [['2000', 'İlk adım', 'Alime Dolapoğlu 21 yaşında iş hayatına başlıyor.'],
       ['2006', 'Alina Concept', 'Şirket kuruluyor; ilk ürünler promosyon tekstili.'],
       ['Sonra', 'İş elbisesine geçiş', 'Sanayinin talebi büyüdükçe üretim iş kıyafetine yöneliyor.'],
@@ -58,7 +58,7 @@ const T = {
     st: ['Alina’s story begins in 2000, when its founder Alime Dolapoğlu started her working life at just 21. Six years later, in 2006, Alina Concept was founded.',
       'In its first years the company made promotional textiles. As demand from industry grew, it turned to workwear. Today it designs and produces workwear that matches each company’s corporate identity, and it is a main supplier to many large brands.',
       'Alina is a family business: Alime Dolapoğlu runs the company together with her three siblings.'],
-    tlK: 'Milestones', tlH: 'More than twenty years on the road.',
+    tlK: 'Milestones', tlH: 'From 2006 to today: our 21st year.',
     tl: [['2000', 'First step', 'Alime Dolapoğlu starts her working life at 21.'],
       ['2006', 'Alina Concept', 'The company is founded; its first products are promotional textiles.'],
       ['Then', 'Into workwear', 'As industry asks for more, production turns to workwear.'],
@@ -105,7 +105,7 @@ function render() {
   const qtys = ['1–49', '50–199', '200–999', '1000+'];
   $('#main').innerHTML = `
   <section class="ph-hero">
-    <img src="assets/atolye.jpg" alt="" fetchpriority="high">
+    <img src="assets/atolye-konya.jpg" alt="" fetchpriority="high">
     <div class="wrap">
       <ol class="crumbs"><li><a href="index.html">${t('home')}</a></li><li aria-current="page">${t('crumb')}</li></ol>
       <h1 class="h1">${t('h1')}</h1>
@@ -134,7 +134,7 @@ function render() {
       <div class="rv" style="display:grid;gap:22px;justify-items:start">
         <div class="prose"><p>${t('chP')}</p></div>
         <ol class="chain">${t('chain').map((c, k) => `<li>${pad(k + 1)} · ${c}</li>`).join('')}</ol>
-        <a class="btn" href="fabrika.html">${t('chCta')} <svg class="ico"><use href="#i-r"/></svg></a>
+        <a class="btn" href="uretim.html">${t('chCta')} <svg class="ico"><use href="#i-r"/></svg></a>
       </div>
     </div>
   </section>

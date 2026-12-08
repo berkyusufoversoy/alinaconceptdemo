@@ -90,7 +90,8 @@
     "t": "Reflektörlü paça",
     "d": "Kar ve sis altında alçak ışıkta görünür."
    }
-  ]
+  ],
+  "headX": 0.5021
  },
  {
   "name": "Enerji ve Elektrik",
@@ -183,7 +184,8 @@
     "t": "Ark sınıfı eldiven uyumu",
     "d": "Kol ağzı eldivenin üstüne kapanacak şekilde kesildi."
    }
-  ]
+  ],
+  "headX": 0.4866
  },
  {
   "name": "Arazi ve Outdoor",
@@ -266,7 +268,8 @@
     "t": "Esnek dizler",
     "d": "Basamak, kaya, iskele: hareketi kısıtlamaz."
    }
-  ]
+  ],
+  "headX": 0.474
  },
  {
   "name": "Gece Yol Çalışması",
@@ -349,7 +352,8 @@
     "t": "Ayarlanabilir manşet",
     "d": "Yağmur kola girmez."
    }
-  ]
+  ],
+  "headX": 0.4759
  },
  {
   "name": "Mutfak",
@@ -452,30 +456,27 @@
     "t": "Siyah pantolon",
     "d": "Düz kesim; servis boyunca rahat hareket."
    }
-  ]
+  ],
+  "headX": 0.5305
  },
  {
   "name": "Özel Güvenlik",
-  "env": "Plaza girişi · Gece · Yağmur",
+  "env": "Otel girişi · Mavi saat",
   "line": "Her koşulda derli toplu.",
-  "alt": "Yağmurlu gecede plaza girişinde kollarını kavuşturmuş, lacivert softshell ceketli güvenlik görevlisi",
+  "alt": "Mavi saatte beş yıldızlı bir otel girişinde siyah softshell ceket ve kargo pantolonla duran güvenlik şefi",
   "en": {
    "name": "Security",
-   "env": "Plaza entrance · Night · Rain",
+   "env": "Hotel entrance · Blue hour",
    "line": "Calm and composed, whatever the weather.",
-   "alt": "Security officer in a navy softshell jacket, arms crossed, at a plaza entrance on a rainy night",
+   "alt": "Security chief in a black softshell jacket and cargo trousers at a five-star hotel entrance at blue hour",
    "items": [
     {
-     "name": "Dark Softshell Jacket Navy",
+     "name": "Dark Softshell Jacket Black",
      "spec": "Windproof softshell"
     },
     {
      "name": "Tommy Trousers",
      "spec": "Multi-pocket cargo"
-    },
-    {
-     "name": "Security Rain Poncho",
-     "spec": "Waterproof poncho"
     }
    ],
    "spots": [
@@ -494,17 +495,17 @@
    1024
   ],
   "box": {
-   "x": 0.423828125,
-   "y": 0.1572265625,
-   "w": 0.16341145833333334,
-   "h": 0.81640625
+   "x": 0.4036458333333333,
+   "y": 0.03125,
+   "w": 0.19596354166666666,
+   "h": 0.9287109375
   },
   "world": "assets/sets/06-world.jpg",
   "worldSm": "assets/sets/06-world-sm.jpg",
   "fig": "assets/sets/06-fig.webp",
   "items": [
    {
-    "name": "Dark Softshell Ceket Lacivert",
+    "name": "Dark Softshell Ceket Siyah",
     "price": 1750,
     "spec": "Rüzgâr geçirmez softshell",
     "img": "assets/sets/items/06-0.jpg"
@@ -514,61 +515,52 @@
     "price": 1500,
     "spec": "Çok cepli kargo",
     "img": "assets/sets/items/06-1.jpg"
-   },
-   {
-    "name": "Özel Güvenlik Yağmurluk",
-    "price": 1500,
-    "spec": "Su geçirmez panço",
-    "img": "assets/sets/items/06-2.jpg"
    }
   ],
   "spots": [
    {
-    "x": 0.5046310284300184,
-    "y": 0.26933925112153345,
+    "x": 0.5,
+    "y": 0.17,
     "t": "Dik yaka",
     "d": "Rüzgârda boynu kapatır, telsiz kablosunu tutar."
    },
    {
-    "x": 0.5508557061464088,
-    "y": 0.6784746507952691,
+    "x": 0.553,
+    "y": 0.7,
     "t": "Kargo cep",
     "d": "Fener ve not defteri için kapaklı."
    }
-  ]
+  ],
+  "headX": 0.4762
  },
  {
-  "name": "Depo ve Lojistik",
-  "env": "Lojistik merkezi · Gece vardiyası",
-  "line": "Raflar arasında, gece vardiyasında.",
-  "alt": "Lojistik deposunda paletin yanında diz çöküp barkod okutan, gri yelekli ekip lideri",
+  "name": "Liman ve Lojistik",
+  "env": "Konteyner limanı · Gün batımı",
+  "line": "Vinçlerin gölgesinde, herkesin görebileceği yerde.",
+  "alt": "Gün batımında konteyner limanında, turuncu-lacivert yüksek görünürlüklü mühendis yeleği ve gri iş pantolonuyla yürüyen mühendis",
   "en": {
-   "name": "Warehouse",
-   "env": "Logistics hub · Night shift",
-   "line": "Between the racks, at full speed.",
-   "alt": "Team leader in a grey vest kneeling beside a pallet scanning a barcode in a logistics warehouse",
+   "name": "Port & Logistics",
+   "env": "Container port · Golden hour",
+   "line": "In the shadow of the cranes, where everyone can see you.",
+   "alt": "Engineer walking along a container port at golden hour in an orange and navy hi-vis engineer vest and grey work trousers",
    "items": [
     {
-     "name": "Tommy Vest",
-     "spec": "Multi-pocket · reflective piping"
+     "name": "Alaska Hi-Vis Engineer Vest Orange - Navy",
+     "spec": "EN ISO 20471 · ID pocket"
     },
     {
-     "name": "King Fleece Jacket Navy",
-     "spec": "Heavy fleece"
-    },
-    {
-     "name": "Star Denim Trousers",
-     "spec": "Stretch denim · cargo pocket"
+     "name": "Master Trousers",
+     "spec": "Knee panels · cargo pockets"
     }
    ],
    "spots": [
     {
-     "t": "Multi-pocket vest",
-     "d": "Scanner, pen and labels on you at once."
+     "t": "ID pocket",
+     "d": "Clear card window and pen pockets on the chest."
     },
     {
-     "t": "Stretch denim",
-     "d": "Kneel, stand, repeat: comfortable."
+     "t": "Knee panels",
+     "d": "Reinforced where you kneel on the quay."
     }
    ]
   },
@@ -577,76 +569,126 @@
    1024
   ],
   "box": {
-   "x": 0.3072916666666667,
-   "y": 0.1796875,
-   "w": 0.3268229166666667,
-   "h": 0.7216796875
+   "x": 0.357421875,
+   "y": 0.0078125,
+   "w": 0.2727864583333333,
+   "h": 0.9794921875
   },
   "world": "assets/sets/07-world.jpg",
   "worldSm": "assets/sets/07-world-sm.jpg",
   "fig": "assets/sets/07-fig.webp",
   "items": [
    {
-    "name": "Tommy Yelek",
-    "price": 1800,
-    "spec": "Çok cepli · reflektör biyeli",
+    "name": "Alaska Hi-Vis Mühendis Yelek Neon Turuncu - Lacivert",
+    "price": 500,
+    "spec": "EN ISO 20471 · kart cebi",
     "img": "assets/sets/items/07-0.jpg"
    },
    {
-    "name": "King Polar Ceket Lacivert",
-    "price": 900,
-    "spec": "Kalın polar",
+    "name": "Master Pantolon",
+    "price": 2600,
+    "spec": "Diz paneli · kargo cepler",
     "img": "assets/sets/items/07-1.jpg"
-   },
-   {
-    "name": "Star Kot Pantolon",
-    "price": 1200,
-    "spec": "Esnek kot · kargo cep",
-    "img": "assets/sets/items/07-2.jpg"
    }
   ],
   "spots": [
    {
-    "x": 0.5266796506137866,
-    "y": 0.4432997398269411,
-    "t": "Çok cepli yelek",
-    "d": "Okuyucu, kalem ve etiket aynı anda yanında."
+    "x": 0.535,
+    "y": 0.33,
+    "t": "Kart cebi",
+    "d": "Göğüste şeffaf kart cebi ve kalem cepleri."
    },
    {
-    "x": 0.5456409348441926,
-    "y": 0.8269713955799813,
-    "t": "Esnek kot",
-    "d": "Diz çökmek, kalkmak, tekrar: rahat."
+    "x": 0.487,
+    "y": 0.69,
+    "t": "Diz paneli",
+    "d": "Rıhtımda diz çöktüğünüz yerde takviyeli."
    }
-  ]
+  ],
+  "headX": 0.5038
  },
  {
   "name": "Yaz Sahası",
-  "env": "Yol yapımı · Öğleden sonra · 38°C",
-  "line": "Güneşin altında serin, sürücünün gözünde görünür.",
-  "alt": "Yol yapım sahasında, yaz güneşinde neon sarı yüksek görünürlüklü polo ve gri iş pantolonuyla bir çalışan",
+  "env": "Güneş santrali · Konya Ovası · Öğleden sonra",
+  "line": "Güneşin altında serin, uzaktan görünür.",
+  "alt": "Konya Ovası’ndaki bir güneş santralinde neon sarı yüksek görünürlüklü polo, gri iş pantolonu ve lacivert şapkayla duran teknisyen",
   "en": {
    "name": "Summer Site",
-   "env": "Road works · Afternoon · 38°C",
-   "line": "Cool under the sun, visible to every driver.",
-   "alt": "A road worker in a neon yellow hi-vis polo and grey work trousers under the summer sun",
-   "items": [],
-   "spots": []
+   "env": "Solar farm · Konya plain · Afternoon",
+   "line": "Cool under the sun, visible from afar.",
+   "alt": "Technician at a solar farm on the Konya plain in a neon yellow hi-vis polo, grey work trousers and a navy cap",
+   "items": [
+    {
+     "name": "Alaska Hi-Vis Polo T-Shirt",
+     "spec": "EN ISO 20471 · reflective tape"
+    },
+    {
+     "name": "Oscar Trousers Grey",
+     "spec": "Navy knee panels"
+    },
+    {
+     "name": "Elegance Cap Navy",
+     "spec": "Adjustable"
+    }
+   ],
+   "spots": [
+    {
+     "t": "Reflective tape",
+     "d": "Two rows of reflective tape around the body."
+    },
+    {
+     "t": "Knee panel",
+     "d": "Navy knee panel and reflective tape at the hem."
+    }
+   ]
   },
   "size": [
    1536,
    1024
   ],
   "box": {
-   "x": 0.3177083333333333,
-   "y": 0.02734375,
-   "w": 0.2565104166666667,
-   "h": 0.9169921875
+   "x": 0.3815104166666667,
+   "y": 0.017578125,
+   "w": 0.220703125,
+   "h": 0.96875
   },
   "world": "assets/sets/08-world.jpg",
   "worldSm": "assets/sets/08-world-sm.jpg",
   "fig": "assets/sets/08-fig.webp",
-  "items": [],
-  "spots": []
+  "items": [
+   {
+    "name": "Alaska Hi-Vis Polo T-Shirt",
+    "price": 800,
+    "spec": "EN ISO 20471 · reflektör bant",
+    "img": "assets/sets/items/08-0.jpg"
+   },
+   {
+    "name": "Oscar Pantolon Gri",
+    "price": 800,
+    "spec": "Lacivert diz paneli",
+    "img": "assets/sets/items/08-1.jpg"
+   },
+   {
+    "name": "Elegans Şapka Lacivert",
+    "price": 150,
+    "spec": "Ayarlanabilir",
+    "img": "assets/sets/items/08-2.jpg"
+   }
+  ],
+  "spots": [
+   {
+    "x": 0.507,
+    "y": 0.4,
+    "t": "Reflektör bant",
+    "d": "Gövdede iki sıra yansıtıcı bant."
+   },
+   {
+    "x": 0.531,
+    "y": 0.73,
+    "t": "Diz paneli",
+    "d": "Lacivert diz paneli, paçada yansıtıcı bant."
+   }
+  ],
+  "headX": 0.5488
  }
 ]

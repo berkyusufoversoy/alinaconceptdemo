@@ -1,5 +1,5 @@
-/* Fabrika: the production line, station by station. Process descriptions only; no figures we cannot stand behind. */
-import { $, $$, chrome, watch, lang } from './site.js?v=1';
+/* Üretim Gücümüz: who we are (rewritten from the alina.com.tr about page), then the production line, station by station. */
+import { $, $$, chrome, watch, lang } from './site.js?v=3';
 
 const ST = [
   { id: 'tasarim', img: ['fab/kit.jpg'],
@@ -44,12 +44,30 @@ const ST = [
       ['Packing by size and by person', 'Labels and packing list', 'Preparing the shipping documents', 'Shipping in Türkiye and abroad'], ['Boxes ready for delivery']] },
 ];
 const T = {
-  tr: { title: 'Fabrika · Alina İş Elbiseleri', home: 'Ana sayfa', crumb: 'Fabrika', h1: 'Kumaştan koliye,<br>tek çatı altında.',
-    lead: 'Alina’da bir iş elbisesi sekiz istasyondan geçer. Tasarımdan paketlemeye her adım kendi tesisimizde, kendi ekibimizle yapılır.',
+  tr: { title: 'Üretim Gücümüz · Alina İş Elbiseleri', home: 'Ana sayfa', crumb: 'Üretim Gücümüz', h1: 'Üretim<br>gücümüz.',
+    lead: 'Konya’daki tesisimizde, 21 yıldır kumaştan koliye. Bir iş elbisesi sekiz istasyondan geçer; tasarımdan paketlemeye her adım kendi ekibimizle yapılır.',
+    abK: 'Biz kimiz?', abH: '21 yıldır<br>üretiyoruz.',
+    ab: ['Concept Alina, 21 yıldır iş kıyafeti ve promosyon tekstili üreten bir firmadır. Alanında deneyimli ekibimiz müşterilerinin ihtiyacını önceden görür ve beklentinin ötesinde hizmet vermeyi hedefler.',
+      'Teknolojideki gelişmeleri yakından izliyor, işimizi kısa sürede teslim ediyoruz. Her adımda “kalite” ve “müşteri memnuniyeti” ilkesiyle ilerliyoruz.'],
+    imgCap: 'Concept Alina üretim tesisi, Karatay / Konya',
+    pil: [['Kalite politikamız', 'Her müşterinin sektörüne ve işine uygun kumaşları özenle seçiyoruz. Uzman ekibimiz bu kumaşları rahat ve konforlu modellere dönüştürüyor. Nakış ve baskıdan ütü ve kalite kontrole kadar üretimin her aşamasını kendimiz denetliyoruz.'],
+      ['Zamanında teslimat', 'Siparişleri zamanında ve taşıma sırasında zarar görmeden ulaştırmak en çok önem verdiğimiz konulardan biri. Uygun fiyat ve kolay ödeme seçenekleriyle beklediğinizden fazlasını sunmayı amaçlıyoruz.'],
+      ['Misyonumuz', 'Etik değerlerinden ödün vermeyen Concept Alina, “daha kaliteli iş” ve “daha kaliteli ürün” anlayışıyla çalışır; ürün ve hizmetlerini her seferinde beklentiyi aşarak sunar.'],
+      ['Vizyonumuz', 'Müşterisine ve çalışanına değer katan, kaliteli ürün ve hizmetleriyle geniş kitlelere ulaşan, toplumsal sorumluluğunun bilincinde ve değerlerine bağlı; güvenilirliği, kalite yönetimi, uzman kadrosu ve müşteri odaklı hizmetiyle ilk akla gelen ve tercih edilen firma olmak.']],
+    lineK: 'Üretim hattı', lineH: 'Kumaştan koliye,<br>sekiz istasyon.',
     idx: 'Üretim adımları', steps: 'Adımlar', out: 'Bu istasyondan çıkan', of: 'Adım',
     ctaH: 'Ekibiniz için üretelim.', ctaP: 'Logolu iş kıyafeti, toplu sipariş ya da kurumunuza özel bir koleksiyon için teklif alın.', cta1: 'Üretim teklifi alın', cta2: 'Ürünleri inceleyin' },
-  en: { title: 'Factory · Alina Workwear', home: 'Home', crumb: 'Factory', h1: 'From fabric to box,<br>under one roof.',
-    lead: 'At Alina a garment passes through eight stations. Every step, from design to packing, happens in our own facility with our own team.',
+  en: { title: 'Production · Alina Workwear', home: 'Home', crumb: 'Production', h1: 'Our production<br>strength.',
+    lead: 'From fabric to box in our Konya facility, for 21 years. A garment passes through eight stations; every step, from design to packing, is done by our own team.',
+    abK: 'Who we are', abH: 'Making it<br>for 21 years.',
+    ab: ['Concept Alina has been producing workwear and promotional textiles for 21 years. Our experienced team anticipates what customers need and aims to deliver beyond their expectations.',
+      'We follow new technology closely and deliver quickly, guided at every step by two principles: quality and customer satisfaction.'],
+    imgCap: 'Concept Alina production facility, Karatay / Konya',
+    pil: [['Quality policy', 'We carefully choose fabrics that suit each customer’s sector and work. Our specialist team turns them into comfortable, easy-wearing designs. From embroidery and print to pressing and quality control, we supervise every stage of production ourselves.'],
+      ['On-time delivery', 'Delivering orders on time and undamaged in transit is one of our highest priorities. We aim to give you more than you expect, with fair prices and easy payment options.'],
+      ['Our mission', 'Concept Alina never compromises on ethics and works to a simple idea: better work and better products, exceeding expectations every time.'],
+      ['Our vision', 'To be the first company that comes to mind and the one people choose: adding value for customers and employees, reaching many with quality products and services, aware of our social responsibility, true to our values, and known for reliability, quality management, expert staff and customer focus.']],
+    lineK: 'Production line', lineH: 'From fabric to box,<br>eight stations.',
     idx: 'Production steps', steps: 'Steps', out: 'What leaves this station', of: 'Step',
     ctaH: 'Let us make it for your crew.', ctaP: 'Get a quote for logo workwear, a bulk order or a collection built for your company.', cta1: 'Get a production quote', cta2: 'Browse products' },
 };
@@ -60,13 +78,22 @@ function render() {
   document.title = t('title');
   $('#main').innerHTML = `
   <section class="ph-hero">
-    <img src="assets/fab/f3-sewing.jpg" alt="" fetchpriority="high">
+    <img src="assets/fab/alina-tesis.jpg" alt="" fetchpriority="high">
     <div class="wrap">
       <ol class="crumbs"><li><a href="index.html">${t('home')}</a></li><li aria-current="page">${t('crumb')}</li></ol>
       <h1 class="h1">${t('h1')}</h1>
       <p class="lead">${t('lead')}</p>
     </div>
   </section>
+  <section class="band" id="biz">
+    <div class="wrap split">
+      <header class="rv"><span class="kick">${t('abK')}</span><h2 class="h2">${t('abH')}</h2></header>
+      <div class="prose rv">${t('ab').map(p => `<p>${p}</p>`).join('')}</div>
+    </div>
+    <figure class="wrap tesis rv"><img src="assets/fab/alina-tesis.jpg" alt="${t('imgCap')}" loading="lazy"><figcaption>${t('imgCap')}</figcaption></figure>
+    <div class="wrap"><ol class="pillars">${t('pil').map(([h, p], k) => `<li class="rv" style="--i:${k}"><i>${pad(k + 1)}</i><b>${h}</b><p>${p}</p></li>`).join('')}</ol></div>
+  </section>
+  <section class="band white line-head"><div class="wrap" style="display:grid;gap:14px"><span class="kick rv">${t('lineK')}</span><h2 class="h2 rv">${t('lineH')}</h2></div></section>
   <nav class="fx-index" aria-label="${t('idx')}"><ol>${ST.map((s, k) => `<li><a href="#${s.id}"><small>${pad(k + 1)}</small>${s[lang][0]}</a></li>`).join('')}</ol></nav>
   <div class="wrap">${ST.map((s, k) => { const [h, lead, checks, outs] = s[lang]; return `
     <section class="station" id="${s.id}" aria-labelledby="h-${s.id}">
@@ -101,6 +128,6 @@ function spy() {
   $$('.station').forEach(s => ob.observe(s));
 }
 
-chrome('fab', render);
+chrome('uretim', render);
 render();
 if (location.hash) requestAnimationFrame(() => document.querySelector(location.hash)?.scrollIntoView());

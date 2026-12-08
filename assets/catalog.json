@@ -103,7 +103,7 @@
   {
    "code": "SW4121",
    "name": "Alaska Hi-Vis 5 in 1 Parka",
-   "en": "Alaska Hi-Vis 5-in-1 Parka",
+   "en": "Alaska Hi-Vis 5 in 1 Parka",
    "cats": [
     "yuksek-gorunurluk",
     "mont-parka"
@@ -139,8 +139,8 @@
   },
   {
    "code": "SW4124",
-   "name": "Alaska 5 in 1 Parka Lacivert",
-   "en": "Alaska 5-in-1 Parka Navy",
+   "name": "Alaska 5 in 1 Parka",
+   "en": "Alaska 5 in 1 Parka",
    "cats": [
     "mont-parka"
    ],
@@ -202,8 +202,8 @@
   },
   {
    "code": "SW9145",
-   "name": "Alaska Hi-Vis Mühendis Yeleği",
-   "en": "Alaska Hi-Vis Engineer Vest",
+   "name": "Alaska Hi-Vis Mühendis Yelek",
+   "en": "Alaska Hi-Vis Two-Tone Engineer Vest",
    "cats": [
     "yuksek-gorunurluk",
     "is-yelekleri"
@@ -236,7 +236,7 @@
   {
    "code": "SW8145",
    "name": "Alaska Hi-Vis Polo T-Shirt",
-   "en": "Alaska Hi-Vis Polo Shirt",
+   "en": "Alaska Hi-Vis Polo T-Shirt",
    "cats": [
     "yuksek-gorunurluk",
     "tisort-sweatshirt"
@@ -302,7 +302,7 @@
   {
    "code": "SW16102",
    "name": "Alaska Hi-Vis Yağmurluk",
-   "en": "Alaska Hi-Vis Rain Jacket",
+   "en": "Alaska Hi-Vis Raincoat",
    "cats": [
     "yagmurluk",
     "yuksek-gorunurluk"
@@ -335,7 +335,7 @@
   {
    "code": "SW2145",
    "name": "Alaska Hi-Vis Kapitoneli Pantolon",
-   "en": "Alaska Hi-Vis Padded Trousers",
+   "en": "Alaska Hi-Vis Padded Trouser",
    "cats": [
     "yuksek-gorunurluk",
     "is-pantolonlari"
@@ -368,7 +368,7 @@
   {
    "code": "SW42007",
    "name": "Maxima FR Kapitoneli Kaban",
-   "en": "Maxima FR Padded Coat",
+   "en": "Maxima FR Padded Parka",
    "cats": [
     "alev-almaz",
     "mont-parka"
@@ -457,7 +457,7 @@
   {
    "code": "SW42002",
    "name": "Maxima FR Pantolon",
-   "en": "Maxima FR Trousers",
+   "en": "Maxima FR Trouser",
    "cats": [
     "alev-almaz",
     "is-pantolonlari"
@@ -516,7 +516,7 @@
   {
    "code": "SW2020",
    "name": "Arrowstar Softshell Mont",
-   "en": "Arrowstar Softshell Jacket",
+   "en": "Arrowstar Softshell Coat",
    "cats": [
     "softshell-outdoor",
     "mont-parka"
@@ -554,7 +554,7 @@
   {
    "code": "SW2021",
    "name": "Arrowstar Softshell Pantolon",
-   "en": "Arrowstar Softshell Trousers",
+   "en": "Arrowstar Softshell Trouser",
    "cats": [
     "softshell-outdoor",
     "is-pantolonlari"
@@ -617,7 +617,7 @@
   {
    "code": "SW3131",
    "name": "Rubi Softshell Mont",
-   "en": "Rubi Softshell Jacket",
+   "en": "Rubi Softshell Coat",
    "cats": [
     "softshell-outdoor"
    ],
@@ -685,7 +685,7 @@
   {
    "code": "SW2154",
    "name": "Dark Softshell Pantolon",
-   "en": "Dark Softshell Trousers",
+   "en": "Dark Softshell Trouser",
    "cats": [
     "softshell-outdoor",
     "is-pantolonlari"
@@ -718,7 +718,7 @@
   {
    "code": "SW9141",
    "name": "Master Ceket",
-   "en": "Master Work Jacket",
+   "en": "Master Jacket",
    "cats": [
     "mont-parka"
    ],
@@ -747,7 +747,7 @@
   {
    "code": "SW9143",
    "name": "Master Pantolon",
-   "en": "Master Trousers",
+   "en": "Master Trouser",
    "cats": [
     "is-pantolonlari"
    ],
@@ -776,7 +776,7 @@
   {
    "code": "SW2026",
    "name": "Rio Pantolon",
-   "en": "Rio Trousers",
+   "en": "Rio Trouser",
    "cats": [
     "is-pantolonlari"
    ],
@@ -805,7 +805,7 @@
   {
    "code": "SW2025",
    "name": "Milano Pantolon",
-   "en": "Milano Trousers",
+   "en": "Milano Trouser",
    "cats": [
     "is-pantolonlari"
    ],
@@ -834,7 +834,7 @@
   {
    "code": "SW2147",
    "name": "Berlin Pantolon",
-   "en": "Berlin Trousers",
+   "en": "Berlin Trouser",
    "cats": [
     "is-pantolonlari"
    ],
@@ -865,7 +865,7 @@
   {
    "code": "SW2146",
    "name": "Tommy Pantolon",
-   "en": "Tommy Trousers",
+   "en": "Tommy Trouser",
    "cats": [
     "is-pantolonlari",
     "ozel-guvenlik"
@@ -895,7 +895,7 @@
   {
    "code": "SW2151",
    "name": "Oscarthin Pantolon",
-   "en": "Oscarthin Trousers",
+   "en": "Oscarthin Trouser",
    "cats": [
     "is-pantolonlari"
    ],
@@ -927,7 +927,7 @@
   {
    "code": "SW2142",
    "name": "Oscar Pantolon",
-   "en": "Oscar Trousers",
+   "en": "Oscar Trouser",
    "cats": [
     "is-pantolonlari"
    ],
@@ -959,7 +959,7 @@
   {
    "code": "SW2101",
    "name": "Klasik Pantolon",
-   "en": "Classic Trousers",
+   "en": "Classic Trouser",
    "cats": [
     "is-pantolonlari",
     "asci-garson"
@@ -992,7 +992,7 @@
   {
    "code": "SW2148",
    "name": "Star Kot Pantolon",
-   "en": "Star Denim Trousers",
+   "en": "Star Denim Trouser",
    "cats": [
     "denim",
     "is-pantolonlari"
@@ -1022,7 +1022,7 @@
   {
    "code": "SW10101",
    "name": "Bahçıvan Tulum",
-   "en": "Bib Overalls",
+   "en": "Gardening Overall",
    "cats": [
     "tulum"
    ],
@@ -1086,7 +1086,7 @@
   {
    "code": "SW6118",
    "name": "Barista Önlük",
-   "en": "Barista Apron",
+   "en": "Bartender Apron",
    "cats": [
     "asci-garson"
    ],
@@ -1109,8 +1109,8 @@
   },
   {
    "code": "SW2116",
-   "name": "Klasik Erkek Gömlek",
-   "en": "Classic Men's Shirt",
+   "name": "Klasik Gömlek",
+   "en": "Classic Shirt",
    "cats": [
     "asci-garson"
    ],
@@ -1142,7 +1142,7 @@
   {
    "code": "SW11106",
    "name": "Şef Kep",
-   "en": "Chef Hat",
+   "en": "Chef Cap",
    "cats": [
     "asci-garson",
     "aksesuar"
@@ -1189,8 +1189,8 @@
   },
   {
    "code": "SW16111",
-   "name": "Özel Güvenlik Yağmurluk",
-   "en": "Security Rain Jacket",
+   "name": "Güvenlik Yağmurluk",
+   "en": "Security Raincoat",
    "cats": [
     "ozel-guvenlik",
     "yagmurluk"
@@ -1347,7 +1347,7 @@
   {
    "code": "SW8103",
    "name": "Elegans Polo Pike T-Shirt",
-   "en": "Elegans Piqué Polo",
+   "en": "Elegance Polo Pique T-Shirt",
    "cats": [
     "tisort-sweatshirt"
    ],
@@ -1397,7 +1397,7 @@
   {
    "code": "SW8107",
    "name": "Regular Polo Pike Uzun Kol T-Shirt",
-   "en": "Regular Long-Sleeve Piqué Polo",
+   "en": "Regular Polo Pique Long Sleeve T-Shirt",
    "cats": [
     "tisort-sweatshirt"
    ],
@@ -1432,7 +1432,7 @@
   {
    "code": "SW8125",
    "name": "Regular Bisiklet Yaka Sweatshirt",
-   "en": "Regular Crew-Neck Sweatshirt",
+   "en": "Regular Round Neck Sweatshirt",
    "cats": [
     "tisort-sweatshirt"
    ],
@@ -1468,7 +1468,7 @@
   {
    "code": "SW5002",
    "name": "Elegans Şapka",
-   "en": "Elegans Cap",
+   "en": "Elegance Cap",
    "cats": [
     "aksesuar"
    ],
@@ -1496,8 +1496,8 @@
   },
   {
    "code": "SW11118",
-   "name": "Polar Bere Lacivert",
-   "en": "Fleece Beanie Navy",
+   "name": "Polar Bere",
+   "en": "Fleece Beanie",
    "cats": [
     "aksesuar"
    ],

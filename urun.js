@@ -1,5 +1,5 @@
 /* Product detail: packshots only (no models), colour, size, quantity, the facts, and what else sits in its category. */
-import { $, $$, CAT, PRODUCTS, CATS, byCode, chrome, card, watch, lang, cn, pn, tl, addToBag, catHref, prodHref } from './site.js?v=1';
+import { $, $$, CAT, PRODUCTS, CATS, byCode, chrome, card, watch, lang, cn, pn, tl, addToBag, catHref, prodHref } from './site.js?v=3';
 
 const T = {
   tr: { home: 'Ana sayfa', prod: 'Ürünler', vat: 'KDV dahil', colour: 'Renk', size: 'Beden', sizeGuide: 'Beden tablosu', qty: 'Adet', add: 'Sepete ekle', added: n => `${n} adet sepete eklendi`,
@@ -20,7 +20,11 @@ const swatch = c => { const h = hexOf(c); return h.length > 1 ? `linear-gradient
 const code = new URLSearchParams(location.search).get('kod') || '';
 const p = byCode[code.toUpperCase()] || PRODUCTS.find(x => x.code.toLowerCase() === code.toLowerCase());
 let img = 0, colour = 0, size = '', qty = 1;
-if (p) { colour = Math.max(0, p.colors.indexOf(p.images[0].color)); }
+if (p) {
+  const rk = new URLSearchParams(location.search).get('renk'), k = rk ? p.images.findIndex(x => x.color === rk) : -1;
+  if (k > -1) img = k;
+  colour = Math.max(0, p.colors.indexOf(p.images[img].color));
+}
 
 function features(desc) { // the catalogue line, split into readable points
   return desc.split(/;\s*/).flatMap((part, k) => k === 0 ? [part] : part.split(/,\s*(?![^()]*\))/)).map(s => s.trim()).filter(Boolean).map(s => s[0].toLocaleUpperCase('tr') + s.slice(1));

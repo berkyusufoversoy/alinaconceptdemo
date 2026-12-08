@@ -1,0 +1,43 @@
+/* ===================== round thirteen: alina logo, six pages in the menu, ALİNA wordmark ===================== */
+
+/* nav: logo on the left, the six pages next to it, tools on the right */
+.nav{justify-content:flex-start;gap:clamp(20px,2.6vw,44px)}
+.nav .nav-r{margin-left:auto}
+.nav-l{gap:clamp(14px,1.9vw,32px)}
+.nav-l .nl{white-space:nowrap}
+.logo{display:block;flex:none;line-height:0}
+.logo img{height:30px;width:auto}
+.brand-sm{display:none!important}
+.burger{display:none}
+
+/* Ürünler: the list opens on hover or keyboard focus; a click goes straight to the products page */
+.menu{position:relative}
+.menu::after{content:"";position:absolute;left:-16px;right:-16px;top:100%;height:18px}
+.mega,.mega[hidden]{display:grid;opacity:0;visibility:hidden;pointer-events:none;transform:translateY(-6px) scale(.98);transition:opacity .2s ease,transform .25s var(--ease-out),visibility 0s .25s}
+.menu:hover .mega,.menu:focus-within .mega{opacity:1;visibility:visible;pointer-events:auto;transform:none;transition:opacity .2s ease,transform .25s var(--ease-out),visibility 0s}
+
+/* phones: a burger opens the six pages */
+.drawer{position:fixed;z-index:58;inset:0;padding:calc(84px + env(safe-area-inset-top,0px)) 24px 32px;background:rgba(12,13,16,.97);color:#fff;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.drawer[hidden]{display:none}
+.drawer nav{display:grid;gap:4px}
+.drawer a{font:800 clamp(30px,8vw,44px)/1.15 var(--f);font-stretch:112%;letter-spacing:-.02em;color:#fff;text-decoration:none;padding:6px 0;border-bottom:1px solid rgba(255,255,255,.12)}
+body.drawer-open{overflow:hidden}
+@media (max-width:1180px){ .nav-l>a.nl{display:none} .burger{display:inline-flex} }
+@media (max-width:900px){
+  .nav{gap:12px}
+  .logo img{height:24px}
+  .nav-l{display:none}
+  .search-btn span{display:none}
+}
+
+/* hero: the 21st year above the headline */
+.kick21{font:600 12.5px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.82);text-shadow:0 1px 12px rgba(0,0,0,.5)}
+
+/* footer: the logo instead of the figure mark */
+.fin-logo{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap;padding:clamp(40px,6vw,96px) max(3vw,20px) clamp(28px,4vw,56px)}
+.fin-logo img{width:min(62vw,820px);height:auto}
+.fin-logo .since{font:600 13px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.6)}
+
+/* ALİNA: the dot on the İ needs room under the nav */
+.scene .wordmark{top:calc(104px + 1.2vh)}
+@media (max-width:900px){ .scene .wordmark{top:calc(92px + 1vh)} }

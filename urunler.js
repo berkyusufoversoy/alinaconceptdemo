@@ -1,5 +1,5 @@
 /* Products: categories on the left, the grid on the right; the URL keeps the state (?kat= &set= &renk= &fiyat= &q= &sira=). */
-import { $, $$, CAT, PRODUCTS, CATS, chrome, card, watch, lang, cn, tl, prodHref } from './site.js?v=1';
+import { $, $$, CAT, PRODUCTS, CATS, chrome, card, variants, watch, lang, cn, tl, prodHref } from './site.js?v=3';
 import { mountSearch, rank } from './search.js?v=1';
 
 const T = {
@@ -60,7 +60,9 @@ function render() {
   $('#chips').innerHTML = chips.map(([k, v, l]) => `<button data-chip="${k}" data-v="${v}">${l}<svg class="ico"><use href="#i-x"/></svg></button>`).join('');
   const r = list();
   $('#resCount').textContent = t('n')(r.length);
-  $('#grid').innerHTML = r.map((p, k) => card(p, k, colourImage(p))).join('');
+  // every colour with its own photo gets a card, and a product's colours always sit next to each other
+  const cards = r.flatMap(p => { const v = variants(p); const keep = S.renk.size ? v.filter(x => [...S.renk].some(c => x.color.includes(c))) : v; return keep.length ? keep : [v[colourImage(p)] || v[0]]; });
+  $('#grid').innerHTML = cards.map((x, k) => card(x.p, k, x.img)).join('');
   $('#empty').hidden = !!r.length; $('#empty').textContent = t('none');
   sync(); watch();
 }
