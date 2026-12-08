@@ -1,5 +1,5 @@
 /* E-katalog: the Alina product catalogue (PDF from alina.com.tr), the series it holds with their pages, a viewer and a download. */
-import { $, $$, chrome, watch, lang } from './site.js?v=4';
+import { $, $$, chrome, watch, lang } from './site.js?v=6';
 
 const PDF = 'assets/ekatalog/alina-e-katalog.pdf';
 const SER = [ // from the catalogue's contents page; page numbers match the PDF

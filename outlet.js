@@ -1,5 +1,5 @@
 /* Outlet: twelve catalogue pieces with sample markdowns. The discounts are illustrative for this concept, and the page says so. */
-import { $, $$, PRODUCTS, CATS, chrome, watch, lang, tl, pn, cn, prodHref, swatch } from './site.js?v=4';
+import { $, $$, PRODUCTS, CATS, chrome, watch, lang, tl, pn, cn, prodHref, swatch } from './site.js?v=6';
 
 const OFF = [30, 20, 40, 25, 35, 20, 30, 50, 25, 40, 20, 30];
 // one product per category in turn, so the outlet spans the whole range

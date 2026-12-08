@@ -1,5 +1,5 @@
 /* Product detail: packshots only (no models), colour, size, quantity, the facts, and what else sits in its category. */
-import { $, $$, CAT, PRODUCTS, CATS, byCode, chrome, card, watch, lang, cn, pn, tl, addToBag, catHref, prodHref } from './site.js?v=4';
+import { $, $$, CAT, PRODUCTS, CATS, byCode, chrome, card, watch, lang, cn, pn, tl, addToBag, catHref, prodHref } from './site.js?v=6';
 
 const T = {
   tr: { home: 'Ana sayfa', prod: 'Ürünler', vat: 'KDV dahil', colour: 'Renk', size: 'Beden', sizeGuide: 'Beden tablosu', qty: 'Adet', add: 'Sepete ekle', added: n => `${n} adet sepete eklendi`,

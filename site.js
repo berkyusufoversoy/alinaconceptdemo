@@ -72,8 +72,7 @@ function header() {
 function footer() {
   const A = 'https://www.alina.com.tr/', ext = 'target="_blank" rel="noopener"';
   return `<footer class="foot"><div class="wrap">
-  <div class="foot-top"><a class="foot-mark" href="index.html" aria-label="Alina"><img src="assets/brand/alina-logo-red.png" alt="alina" width="978" height="403" loading="lazy"></a>
-    <div class="foot-contact"><a href="tel:+904440518">444 05 18</a><a href="mailto:info@alina.com.tr">info@alina.com.tr</a><span>${ui('fTel')}</span></div></div>
+  <div class="foot-top"><div class="foot-contact"><a href="tel:+904440518">444 05 18</a><a href="mailto:info@alina.com.tr">info@alina.com.tr</a><span>${ui('fTel')}</span></div></div>
   <div class="foot-cols">
     <div><h4>${ui('fCats')}</h4><ul>${CATS.slice(0, 7).map(c => `<li><a href="${catHref(c)}">${cn(c)}</a></li>`).join('')}</ul></div>
     <div><h4>${ui('fMore')}</h4><ul>${CATS.slice(7).map(c => `<li><a href="${catHref(c)}">${cn(c)}</a></li>`).join('')}</ul></div>
@@ -81,6 +80,7 @@ function footer() {
     <div><h4>${ui('fHelp')}</h4><ul><li><a href="${A}siparistakip" ${ext}>${ui('track')}</a></li><li><a href="${A}iade-ve-de%C4%9Fi%C5%9Fim-kosullari" ${ext}>${ui('ret')}</a></li><li><a href="iletisim.html">${ui('contact')}</a></li>
       <li><a href="https://www.instagram.com/alinaiselbiseleri/" ${ext}>Instagram</a> · <a href="https://www.linkedin.com/company/alina-concept/" ${ext}>LinkedIn</a></li></ul></div>
   </div>
+  <div class="foot-end"><img class="foot-pay" src="assets/brand/iyzico-band-white.svg?v=1" alt="iyzico ile Öde · Mastercard · Visa · American Express · Troy" width="456" height="32" loading="lazy"></div>
   <div class="foot-base"><span>© 2026 Alina · ${ui('since')} · ${ui('concept')}</span><span class="foot-legal"><a href="${A}kvkk" ${ext}>KVKK</a><a href="${A}gizlilik-cerez-politikasi" ${ext}>${ui('priv')}</a><a href="${A}mesafeli-satislar-sozlesmesi" ${ext}>${ui('terms')}</a></span></div>
 </div></footer>`;
 }

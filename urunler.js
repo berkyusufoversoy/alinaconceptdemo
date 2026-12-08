@@ -1,5 +1,5 @@
 /* Products: categories on the left, the grid on the right; the URL keeps the state (?kat= &set= &renk= &fiyat= &q= &sira=). */
-import { $, $$, CAT, PRODUCTS, CATS, chrome, card, variants, watch, lang, cn, tl, prodHref } from './site.js?v=4';
+import { $, $$, CAT, PRODUCTS, CATS, chrome, card, variants, watch, lang, cn, tl, prodHref } from './site.js?v=6';
 import { mountSearch, rank } from './search.js?v=1';
 
 const T = {

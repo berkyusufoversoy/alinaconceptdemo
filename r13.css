@@ -34,10 +34,14 @@ body.drawer-open{overflow:hidden}
 .kick21{font:600 12.5px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.82);text-shadow:0 1px 12px rgba(0,0,0,.5)}
 
 /* footer: the logo instead of the figure mark */
-.fin-logo{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap;padding:clamp(40px,6vw,96px) max(3vw,20px) clamp(28px,4vw,56px)}
-.fin-logo img{width:min(62vw,820px);height:auto}
-.fin-logo .since{font:600 13px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.6)}
+/* footer ends on the line about the work, the iyzico / card band beside it, then the legal row; no closing logo */
+.foot-end{grid-column:1/-1;display:flex;justify-content:space-between;align-items:flex-end;gap:20px 40px;flex-wrap:wrap;margin:clamp(8px,2vh,24px) 0 clamp(14px,2vh,22px)}
+.foot-end .fin-name{margin:0;flex:1 1 380px}
+.foot-pay{display:block;height:24px;width:auto;max-width:100%;opacity:.85}
+@media (max-width:600px){ .foot-pay{height:auto;width:100%;max-width:340px} }
 
 /* ALİNA: the dot on the İ needs room under the nav */
 .scene .wordmark{top:calc(104px + 1.2vh)}
 @media (max-width:900px){ .scene .wordmark{top:calc(92px + 1vh)} }
+/* without the closing logo the footer is only as tall as its content */
+.foot,#final.foot{min-height:0;padding-bottom:clamp(24px,3vw,36px)}

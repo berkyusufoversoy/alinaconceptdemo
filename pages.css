@@ -383,3 +383,10 @@ body.drawer-open{overflow:hidden}
 .line-head{padding-bottom:clamp(28px,3vw,44px)}
 @media (max-width:1000px){.pillars{grid-template-columns:1fr 1fr}}
 @media (max-width:620px){.pillars{grid-template-columns:1fr}}
+
+/* the iyzico / card band above the legal row */
+.foot-end{display:flex;justify-content:flex-end;margin:clamp(20px,3vw,36px) 0 18px}
+.foot-pay{display:block;height:24px;width:auto;max-width:100%;opacity:.85}
+@media (max-width:600px){ .foot-end{justify-content:flex-start} .foot-pay{height:auto;width:100%;max-width:340px} }
+/* no logo in the footer any more: the contact block leads, left-aligned */
+.foot-top .foot-contact{text-align:left}
