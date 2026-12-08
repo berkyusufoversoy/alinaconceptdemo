@@ -9,8 +9,8 @@ const DUR = reduce ? 1 : 1000;
 document.documentElement.classList.add('js');
 import { mountSearch } from './search.js?v=1';
 
-const [RAW, CAT] = await Promise.all([fetch('assets/sets/sets.json?v=63').then(r => r.json()), fetch('assets/catalog.json?v=2').then(r => r.json())]);
-RAW.forEach(s => { for (const k of ['world', 'worldSm', 'fig']) s[k] += '?v=63'; s.items.forEach(x => { x.img += '?v=62'; }); });
+const [RAW, CAT] = await Promise.all([fetch('assets/sets/sets.json?v=64').then(r => r.json()), fetch('assets/catalog.json?v=2').then(r => r.json())]);
+RAW.forEach(s => { for (const k of ['world', 'worldSm', 'fig']) s[k] += '?v=64'; s.items.forEach(x => { x.img += '?v=62'; }); });
 /* running order of the hero: one scene per category. Data keeps its build order; ix() maps it. */
 const ORDER = [2, 0, 1, 3, 4, 5, 6, 7], SETS = ORDER.map(k => RAW[k]), ix = k => ORDER.indexOf(k);
 const N = SETS.length;

@@ -137,10 +137,10 @@
    1024
   ],
   "box": {
-   "x": 0.3743489583333333,
-   "y": 0.0556640625,
-   "w": 0.23111979166666666,
-   "h": 0.91796875
+   "x": 0.3907877604166667,
+   "y": 0.178310546875,
+   "w": 0.20107421874999998,
+   "h": 0.7986328125
   },
   "world": "assets/sets/02-world.jpg",
   "worldSm": "assets/sets/02-world-sm.jpg",
@@ -167,25 +167,25 @@
   ],
   "spots": [
    {
-    "x": 0.47748561507936504,
-    "y": 0.4011375708215298,
+    "x": 0.481,
+    "y": 0.479,
     "t": "Reflektör bant",
     "d": "Sarı kenarlı gümüş bant göğüs, kol ve paçada."
    },
    {
-    "x": 0.5360887896825397,
-    "y": 0.6208259560906515,
+    "x": 0.532,
+    "y": 0.67,
     "t": "FR rozetleri",
     "d": "Isı, alev ve ark koruma sınıfları cebin üstünde."
    },
    {
-    "x": 0.40986656746031747,
-    "y": 0.29129337818696877,
+    "x": 0.422,
+    "y": 0.383,
     "t": "Ark sınıfı eldiven uyumu",
     "d": "Kol ağzı eldivenin üstüne kapanacak şekilde kesildi."
    }
   ],
-  "headX": 0.4866
+  "headX": 0.4884
  },
  {
   "name": "Arazi ve Outdoor",
@@ -403,10 +403,10 @@
    1024
   ],
   "box": {
-   "x": 0.376953125,
-   "y": 0.0185546875,
-   "w": 0.23763020833333334,
-   "h": 0.9384765625
+   "x": 0.39527994791666665,
+   "y": 0.166162109375,
+   "w": 0.20198567708333334,
+   "h": 0.797705078125
   },
   "world": "assets/sets/05-world.jpg",
   "worldSm": "assets/sets/05-world-sm.jpg",
@@ -433,31 +433,31 @@
   ],
   "spots": [
    {
-    "x": 0.620587551032661,
-    "y": 0.47166565306886227,
+    "x": 0.602,
+    "y": 0.551,
     "t": "Barista önlük",
     "d": "Kalın dokuma, beyaz biyeli, uzun servise dayanıklı."
    },
    {
-    "x": 0.5955155049231509,
-    "y": 0.3017928985778443,
+    "x": 0.581,
+    "y": 0.407,
     "t": "Boyun askısı",
     "d": "Ayarlanabilir; omza yük bindirmez."
    },
    {
-    "x": 0.6757460524735832,
-    "y": 0.38173301833832335,
+    "x": 0.649,
+    "y": 0.475,
     "t": "Beyaz gömlek",
     "d": "Kolları kıvrılır; sık yıkamaya dayanıklı poplin."
    },
    {
-    "x": 0.5554002311479347,
-    "y": 0.8014186470808383,
+    "x": 0.547,
+    "y": 0.832,
     "t": "Siyah pantolon",
     "d": "Düz kesim; servis boyunca rahat hareket."
    }
   ],
-  "headX": 0.5305
+  "headX": 0.5258
  },
  {
   "name": "Özel Güvenlik",
