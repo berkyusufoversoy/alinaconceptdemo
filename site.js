@@ -54,8 +54,7 @@ function header() {
   <button class="nl burger" id="burger" aria-expanded="false" aria-controls="drawer" aria-label="${ui('menu')}"><svg class="ico"><use href="#i-menu"/></svg></button>
   <a class="logo" href="index.html" aria-label="Alina"><img src="assets/brand/alina-logo-red.png" alt="alina" width="978" height="403"></a>
   <nav class="nav-l" aria-label="${lang === 'en' ? 'Main menu' : 'Ana menü'}">
-    <div class="menu"><a class="nl" id="prodBtn" href="urunler.html" aria-haspopup="true"${page === 'prod' ? ' aria-current="page"' : ''}>${ui('prod')} <svg class="ico"><use href="#i-down"/></svg></a>
-      <div class="mega" id="mega"><a href="urunler.html"><small>—</small>${ui('allProd')}</a>${CATS.map((c, k) => `<a href="${catHref(c)}"><small>${pad(k + 1)}</small>${cn(c)}</a>`).join('')}</div></div>
+    <div class="menu"><a class="nl" id="prodBtn" href="urunler.html"${page === 'prod' ? ' aria-current="page"' : ''}>${ui('prod')}</a></div>
     ${NAV().map(([h, l, k]) => `<a class="nl" href="${h}"${page === k ? ' aria-current="page"' : ''}>${l}</a>`).join('')}
   </nav>
   <div class="nav-r">
@@ -92,7 +91,7 @@ export function chrome(which, rerender) {
   document.documentElement.lang = lang;
   $('#siteHead').innerHTML = ICONS + header();
   $('#siteFoot').innerHTML = footer();
-  const pb = $('#prodBtn'), mega = $('#mega'), sb = $('#searchBtn'), nf = $('#navFind');
+  const sb = $('#searchBtn'), nf = $('#navFind');
   const bg = $('#burger'), dr = $('#drawer');
   bg.onclick = e => { e.stopPropagation(); const o = dr.hidden; dr.hidden = !o; bg.setAttribute('aria-expanded', o); document.body.classList.toggle('drawer-open', o); };
   if (!bound) { bound = true;

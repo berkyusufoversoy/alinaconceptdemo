@@ -1,5 +1,5 @@
 /* İletişim: how to reach Alina (from alina.com.tr and the catalogue's back page), a map of the factory and a message form (concept: nothing is sent). */
-import { $, $$, chrome, watch, lang } from './site.js?v=3';
+import { $, $$, chrome, watch, lang } from './site.js?v=4';
 
 const FAB = 'Başak Mah. Konya-Ereğli Cad. Zensan Sanayi Sitesi F Blok 46FB-F3 ve 46FC-F4 Karatay / KONYA';
 const SHOP = 'Modesa San. Sitesi, Fevzi Çakmak Mh. 10721. Sk. No:24 Karatay / KONYA';

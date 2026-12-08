@@ -1,5 +1,5 @@
 /* Kurumsal: about us and corporate, in one page. The story is paraphrased from a 10LAR Dergisi interview published by Konya Yenigün. */
-import { $, $$, chrome, watch, lang } from './site.js?v=3';
+import { $, $$, chrome, watch, lang } from './site.js?v=4';
 
 const SRC = 'https://www.konyayenigun.com/hedefi-ulusal-marka-olmak';
 const T = {

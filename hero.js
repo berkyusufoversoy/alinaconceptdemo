@@ -9,8 +9,8 @@ const DUR = reduce ? 1 : 1000;
 document.documentElement.classList.add('js');
 import { mountSearch } from './search.js?v=1';
 
-const [RAW, CAT] = await Promise.all([fetch('assets/sets/sets.json?v=62').then(r => r.json()), fetch('assets/catalog.json?v=2').then(r => r.json())]);
-RAW.forEach(s => { for (const k of ['world', 'worldSm', 'fig']) s[k] += '?v=61'; s.items.forEach(x => { x.img += '?v=61'; }); });
+const [RAW, CAT] = await Promise.all([fetch('assets/sets/sets.json?v=63').then(r => r.json()), fetch('assets/catalog.json?v=2').then(r => r.json())]);
+RAW.forEach(s => { for (const k of ['world', 'worldSm', 'fig']) s[k] += '?v=63'; s.items.forEach(x => { x.img += '?v=62'; }); });
 /* running order of the hero: one scene per category. Data keeps its build order; ix() maps it. */
 const ORDER = [2, 0, 1, 3, 4, 5, 6, 7], SETS = ORDER.map(k => RAW[k]), ix = k => ORDER.indexOf(k);
 const N = SETS.length;
@@ -218,11 +218,16 @@ document.addEventListener('visibilitychange', restartTimer);
 
 /* ---------- chrome: the category list, the call to action ---------- */
 const rail = $('#rail');
-const catName = i => lang === 'en' ? HCATS[i].en : HCATS[i].tr;
+/* each scene is named after the e-catalogue series its outfit comes from (build order), with that series' first and last page */
+const SER = [['Alaska Hi-Vis Serisi', 'Alaska Hi-Vis Series', 10, 51], ['Maxima FR Serisi', 'Maxima FR Series', 52, 67], ['Softshell & Fleece Outdoor Serisi', 'Softshell & Fleece Outdoor Series', 68, 91],
+  ['Plus Serisi', 'Plus Series', 171, 179], ['Mutfak & Restoran Serisi', 'Kitchen & Restaurant Series', 136, 159], ['Özel Güvenlik Serisi', 'Security Series', 160, 170],
+  ['Teknik İş Serisi', 'Technical Work Series', 106, 119], ['T-Shirt & Sweatshirt Serisi', 'T-Shirt & Sweatshirt Series', 120, 135]];
+const HSER = ORDER.map(k => SER[k]);
+const catName = i => lang === 'en' ? HSER[i][1] : HSER[i][0];
 function syncChrome() {
   $$('#rail button').forEach(b => { const on = +b.dataset.i === active; b.toggleAttribute('aria-current', on); if (on) b.setAttribute('aria-current', 'true'); });
-  const a = $('#heroCta'); a.href = catHref(HCATS[active]);
-  a.querySelector('span').textContent = t('catCta')(catName(active), HCATS[active].n);
+  const a = $('#heroCta'), [, , p0, p1] = HSER[active]; a.href = `assets/ekatalog/alina-e-katalog.pdf#page=${p0}`;
+  a.querySelector('span').textContent = t('catCta')(catName(active), p0, p1);
 }
 const goCat = () => { location.href = catHref(HCATS[active]); };
 rail.addEventListener('click', e => { const b = e.target.closest('button'); if (b) go(+b.dataset.i); });
@@ -255,14 +260,13 @@ function addToBag(n) { bag += n; localStorage.setItem('alinaBag', bag); const c 
 /* ================= rest of the homepage ================= */
 const li = lang => lang === 'en' ? 1 : 0;
 const pn = p => lang === 'en' ? p.en : p.name;
-Object.assign(T.tr, { catCta: (n, k) => `${n}: ${k} ürün`, heroPh: 'Ürün kodu ya da ismi girerek arama yapabilirsiniz', heroGo: 'Ara', nSets: 'Ürünler', nUretim: 'Üretim Gücümüz', since: '2006’dan beri · 21. yıl', kick21: '21. yıl', nKatalog: 'E-katalog', nIletisim: 'İletişim', nSeason: 'Mevsim setleri', allProd: 'Tüm ürünler',
+Object.assign(T.tr, { catCta: (n, a, b) => `${n} · katalog s. ${a}–${b}`, heroPh: 'Ürün kodu ya da ismi girerek arama yapabilirsiniz', heroGo: 'Ara', nSets: 'Ürünler', nUretim: 'Üretim Gücümüz', since: '2006’dan beri · 21. yıl', kick21: '21. yıl', nKatalog: 'E-katalog', nIletisim: 'İletişim', nSeason: 'Mevsim setleri', allProd: 'Tüm ürünler',
   sub: 'Her işin kendi sahası var. Sahaya göre giyinin.', fCatsH: 'Kategoriler', fMoreH: 'Diğer kategoriler', fAbout: 'Hakkımızda', fFab: 'Fabrika', fQuote: 'Teklif alın', fDealer: 'Bayilik ve ihracat' });
-Object.assign(T.en, { catCta: (n, k) => `${n}: ${k} products`, heroPh: 'Search by product code or name', heroGo: 'Search', nSets: 'Products', nUretim: 'Production', since: 'Since 2006 · our 21st year', kick21: '21st year', nKatalog: 'E-catalogue', nIletisim: 'Contact', nSeason: 'Seasonal sets', allProd: 'All products',
+Object.assign(T.en, { catCta: (n, a, b) => `${n} · catalogue p. ${a}–${b}`, heroPh: 'Search by product code or name', heroGo: 'Search', nSets: 'Products', nUretim: 'Production', since: 'Since 2006 · our 21st year', kick21: '21st year', nKatalog: 'E-catalogue', nIletisim: 'Contact', nSeason: 'Seasonal sets', allProd: 'All products',
   sub: 'Every job has its own ground. Dress for yours.', fCatsH: 'Categories', fMoreH: 'More categories', fAbout: 'About us', fFab: 'Factory', fQuote: 'Request a quote', fDealer: 'Distribution and export' });
 function renderAll() {
   const L = li(lang), cn = c => lang === 'en' ? c.en : c.tr;
   rail.innerHTML = SETS.map((_, i) => `<li><button data-i="${i}"><small>${pad(i + 1)}</small>${catName(i)}</button></li>`).join('');
-  $('#mega').innerHTML = `<a href="urunler.html"><small>—</small>${t('allProd')}</a>` + CAT.cats.map((c, k) => `<a href="${catHref(c)}"><small>${pad(k + 1)}</small>${cn(c)}</a>`).join('');
   SC.forEach((c, i) => { c.el.setAttribute('aria-label', catName(i)); c.person.alt = LS(i).alt; });
   $('#fSets').innerHTML = CAT.cats.slice(0, 7).map(c => `<li><a href="${catHref(c)}">${cn(c)}</a></li>`).join('');
   $('#fCats').innerHTML = CAT.cats.slice(7).map(c => `<li><a href="${catHref(c)}">${cn(c)}</a></li>`).join('');
@@ -573,7 +577,7 @@ sizeNet();
 if (reduce) netEl.classList.add('static');
 
 /* ---------- menus, search, language ---------- */
-const prodBtn = $('#prodBtn'), mega = $('#mega'), sb = $('#searchbar'), sBtn = $('#searchBtn');
+const sb = $('#searchbar'), sBtn = $('#searchBtn');
 function closeMenus() { sb.hidden = true; $('#drawer').hidden = true; $('#burger').setAttribute('aria-expanded', 'false'); document.body.classList.remove('drawer-open'); }
 const drawer = $('#drawer'), burger = $('#burger');
 burger.onclick = e => { e.stopPropagation(); const o = drawer.hidden; drawer.hidden = !o; burger.setAttribute('aria-expanded', o); document.body.classList.toggle('drawer-open', o); };

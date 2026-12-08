@@ -1,6 +1,6 @@
 /* Allime: Alina's everyday clothing brand, sold straight to the wearer. A small online store: the real Allime pieces from alina.com.tr,
    colours of one model listed side by side, a quick view with gallery, colour, size and quantity. */
-import { $, $$, chrome, watch, lang, tl, addToBag, swatch } from './site.js?v=3';
+import { $, $$, chrome, watch, lang, tl, addToBag, swatch } from './site.js?v=4';
 
 const DESC = {
   lina: ['Çift taraflı yelek: iki renk, tek parça. Dış kumaş %100 polyester, iç kumaş %100 polyester.', 'Reversible vest: two colours in one piece. Outer fabric 100% polyester, inner fabric 100% polyester.'],

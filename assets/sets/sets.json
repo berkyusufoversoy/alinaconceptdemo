@@ -495,10 +495,10 @@
    1024
   ],
   "box": {
-   "x": 0.4036458333333333,
-   "y": 0.03125,
-   "w": 0.19596354166666666,
-   "h": 0.9287109375
+   "x": 0.41679687499999996,
+   "y": 0.1665234375,
+   "w": 0.16852864583333332,
+   "h": 0.79869140625
   },
   "world": "assets/sets/06-world.jpg",
   "worldSm": "assets/sets/06-world-sm.jpg",
@@ -520,37 +520,37 @@
   "spots": [
    {
     "x": 0.5,
-    "y": 0.17,
+    "y": 0.286,
     "t": "Dik yaka",
     "d": "Rüzgârda boynu kapatır, telsiz kablosunu tutar."
    },
    {
-    "x": 0.553,
-    "y": 0.7,
+    "x": 0.545,
+    "y": 0.742,
     "t": "Kargo cep",
     "d": "Fener ve not defteri için kapaklı."
    }
   ],
-  "headX": 0.4762
+  "headX": 0.4792
  },
  {
   "name": "Liman ve Lojistik",
   "env": "Konteyner limanı · Gün batımı",
   "line": "Vinçlerin gölgesinde, herkesin görebileceği yerde.",
-  "alt": "Gün batımında konteyner limanında, turuncu-lacivert yüksek görünürlüklü mühendis yeleği ve gri iş pantolonuyla yürüyen mühendis",
+  "alt": "Gün batımında konteyner limanında, turuncu-lacivert yüksek görünürlüklü mühendis yeleği ve lacivert iş pantolonuyla yürüyen mühendis",
   "en": {
    "name": "Port & Logistics",
    "env": "Container port · Golden hour",
    "line": "In the shadow of the cranes, where everyone can see you.",
-   "alt": "Engineer walking along a container port at golden hour in an orange and navy hi-vis engineer vest and grey work trousers",
+   "alt": "Engineer walking along a container port at golden hour in an orange and navy hi-vis engineer vest and navy work trousers",
    "items": [
     {
      "name": "Alaska Hi-Vis Engineer Vest Orange - Navy",
      "spec": "EN ISO 20471 · ID pocket"
     },
     {
-     "name": "Master Trousers",
-     "spec": "Knee panels · cargo pockets"
+     "name": "Oscarthin Trousers Navy",
+     "spec": "Reflective tape"
     }
    ],
    "spots": [
@@ -559,8 +559,8 @@
      "d": "Clear card window and pen pockets on the chest."
     },
     {
-     "t": "Knee panels",
-     "d": "Reinforced where you kneel on the quay."
+     "t": "Reflective band",
+     "d": "Reflective band on each leg keeps you visible on the quay on night shifts."
     }
    ]
   },
@@ -569,10 +569,10 @@
    1024
   ],
   "box": {
-   "x": 0.357421875,
-   "y": 0.0078125,
-   "w": 0.2727864583333333,
-   "h": 0.9794921875
+   "x": 0.3828125,
+   "y": 0.1865234375,
+   "w": 0.22395833333333334,
+   "h": 0.802734375
   },
   "world": "assets/sets/07-world.jpg",
   "worldSm": "assets/sets/07-world-sm.jpg",
@@ -585,27 +585,27 @@
     "img": "assets/sets/items/07-0.jpg"
    },
    {
-    "name": "Master Pantolon",
-    "price": 2600,
-    "spec": "Diz paneli · kargo cepler",
+    "name": "Oscarthin Pantolon Lacivert",
+    "price": 650,
+    "spec": "Reflektör bantlı",
     "img": "assets/sets/items/07-1.jpg"
    }
   ],
   "spots": [
    {
-    "x": 0.535,
-    "y": 0.33,
+    "x": 0.529,
+    "y": 0.45,
     "t": "Kart cebi",
     "d": "Göğüste şeffaf kart cebi ve kalem cepleri."
    },
    {
-    "x": 0.487,
-    "y": 0.69,
-    "t": "Diz paneli",
-    "d": "Rıhtımda diz çöktüğünüz yerde takviyeli."
+    "x": 0.482,
+    "y": 0.796,
+    "t": "Reflektör bant",
+    "d": "Paçada yansıtıcı bant: rıhtımda, gece vardiyasında görünür kalırsınız."
    }
   ],
-  "headX": 0.5038
+  "headX": 0.503
  },
  {
   "name": "Yaz Sahası",
@@ -647,10 +647,10 @@
    1024
   ],
   "box": {
-   "x": 0.3815104166666667,
-   "y": 0.017578125,
-   "w": 0.220703125,
-   "h": 0.96875
+   "x": 0.4012890625,
+   "y": 0.18451171875,
+   "w": 0.18318359374999998,
+   "h": 0.8040625
   },
   "world": "assets/sets/08-world.jpg",
   "worldSm": "assets/sets/08-world-sm.jpg",
@@ -677,18 +677,18 @@
   ],
   "spots": [
    {
-    "x": 0.507,
-    "y": 0.4,
+    "x": 0.505,
+    "y": 0.502,
     "t": "Reflektör bant",
     "d": "Gövdede iki sıra yansıtıcı bant."
    },
    {
-    "x": 0.531,
-    "y": 0.73,
+    "x": 0.525,
+    "y": 0.776,
     "t": "Diz paneli",
     "d": "Lacivert diz paneli, paçada yansıtıcı bant."
    }
   ],
-  "headX": 0.5488
+  "headX": 0.5401
  }
 ]

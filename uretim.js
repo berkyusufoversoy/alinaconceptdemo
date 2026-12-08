@@ -1,5 +1,5 @@
 /* Üretim Gücümüz: who we are (rewritten from the alina.com.tr about page), then the production line, station by station. */
-import { $, $$, chrome, watch, lang } from './site.js?v=3';
+import { $, $$, chrome, watch, lang } from './site.js?v=4';
 
 const ST = [
   { id: 'tasarim', img: ['fab/kit.jpg'],
