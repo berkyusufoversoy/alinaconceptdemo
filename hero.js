@@ -1,7 +1,6 @@
 /* Alina — "İşinin arkasında".
-   Each category is one sealed layer: its world, the ALINA wordmark, and its person (cut from that same photo, so the
-   wordmark passes behind them). The layers roll every three seconds with a directional wipe; a search bar sits in the
-   middle; a tap on the scene opens that category's products. */
+   Every category has a responsive photograph with ALİNA built into the artwork.
+   The slides rotate with a directional wipe. A tap opens the category's products. */
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const pad = n => String(n).padStart(2, '0');
@@ -18,7 +17,7 @@ const HCATS = ORDER.map(k => CAT.cats.find(c => c.scene === k)); // the category
 const PRODUCTS = CAT.products, byCode = Object.fromEntries(PRODUCTS.map(p => [p.code, p]));
 const prodHref = p => `urun.html?kod=${encodeURIComponent(p.code)}`, catHref = c => `urunler.html?kat=${c.slug}`;
 let active = 0, open = false, busy = false, queued = null, lang = localStorage.getItem('alinaLang') || 'tr', heroInView = true;
-const cam = $('#cam'), scenesEl = $('#scenes'), heroEl = $('#hero');
+const scenesEl = $('#scenes'), heroEl = $('#hero');
 
 /* ---------- language ---------- */
 const T = {
@@ -87,54 +86,32 @@ const LS = i => {
   const s = SETS[i]; if (lang !== 'en' || !s.en) return s;
   return { ...s, ...s.en, items: s.items.map((x, k) => ({ ...x, ...s.en.items[k] })), spots: s.spots.map((p, k) => ({ ...p, ...s.en.spots[k] })) };
 };
-/* ---------- sealed scene layers ---------- */
-const SC = SETS.map((s, i) => {
+/* ---------- responsive hero artwork ---------- */
+const SC = SETS.map((_, i) => {
   const el = document.createElement('div'); el.className = 'scene'; el.dataset.i = i;
   el.setAttribute('role', 'group'); el.setAttribute('aria-roledescription', 'slide');
-  el.innerHTML = `<div class="s-bg"><img class="world" alt="" decoding="async"><div class="s-shade"></div></div>
-    <div class="wordmark" aria-hidden="true"><span>A</span><span>L</span><span>İ</span><span>N</span><span>A</span></div>
-    <div class="s-fg"><img class="person" alt="" decoding="async"></div>`;
+  el.innerHTML = `<div class="s-bg">
+    <picture class="hero-art">
+      <source media="(max-aspect-ratio: 6/5)" type="image/jpeg">
+      <img class="hero-image" alt="" decoding="async">
+    </picture>
+    <div class="s-shade"></div>
+  </div>`;
   scenesEl.append(el);
-  const c = { el, bg: el.querySelector('.s-bg'), fg: el.querySelector('.s-fg'), world: el.querySelector('.world'), person: el.querySelector('.person'),
-    loaded: false };
-  return c;
+  return { el, bg: el.querySelector('.s-bg'), portrait: el.querySelector('source'), image: el.querySelector('img') };
 });
-function load(i) { // small world first, sharp one swaps in; only for the sets the visitor can reach next
-  const s = SETS[i], c = SC[i]; if (c.loaded) return; c.loaded = true;
-  c.world.src = s.worldSm; c.person.src = s.fig;
-  const full = new Image(); full.onload = () => { c.world.src = s.world; }; full.src = s.world;
+function load(i, priority = 'auto') {
+  const c = SC[i]; if (c.image.hasAttribute('src')) return;
+  const name = `assets/hero/${pad(ORDER[i] + 1)}`;
+  c.image.fetchPriority = priority;
+  c.portrait.srcset = `${name}-portrait.jpg`;
+  c.image.src = `${name}-wide.jpg`;
 }
-const mobile = () => innerWidth < 900;
-/* the gap between L and İ in the wordmark, in hero coordinates: every person's head sits there */
-function gapX() {
-  const sp = SC[0]?.el.querySelectorAll('.wordmark span'); if (!sp || sp.length < 3) return null;
-  const h = heroEl.getBoundingClientRect(), l = sp[1].getBoundingClientRect(), i = sp[2].getBoundingClientRect();
-  return l.width ? (l.right + i.left) / 2 - h.left : null;
-}
-function geom(s) {
-  const W = heroEl.clientWidth, H = heroEl.clientHeight, [iw, ih] = s.size;
-  const target = gapX() ?? (mobile() ? W * .5 : W * .56), hx = s.headX ?? (s.box.x + s.box.w / 2);
-  /* cover the frame, then zoom in just enough (at most 35%) that the head can reach the L–İ gap without exposing an edge */
-  const k0 = Math.max(W / iw, H / ih), k = Math.min(k0 * 1.35, Math.max(k0, (W - target) / (iw * (1 - hx)), target / (hx * iw)));
-  const dw = iw * k, dh = ih * k, pcx = hx * dw;
-  /* centred vertically, unless that would crop the head: on wide, short screens the image drops so the head clears the nav */
-  const head = 92 - s.box.y * dh, top = Math.min(0, Math.max(H - dh, (H - dh) / 2, head));
-  const left = Math.min(0, Math.max(W - dw, target - pcx));
-  return { dw, dh, left, top, person: { x: left + s.box.x * dw, y: top + s.box.y * dh, w: s.box.w * dw, h: s.box.h * dh } };
-}
-function place(i) {
-  const g = geom(SETS[i]), c = SC[i];
-  Object.assign(c.world.style, { width: g.dw + 'px', height: g.dh + 'px', transform: `translate(${g.left}px,${g.top}px)` });
-  Object.assign(c.person.style, { width: g.person.w + 'px', height: g.person.h + 'px', transform: `translate(${g.person.x}px,${g.person.y}px)` });
-}
-function layout() { SC.forEach((_, i) => place(i)); cam.style.transform = ''; }
 function showOnly(i) { SC.forEach((c, k) => { c.el.classList.toggle('on', k === i); c.el.style.zIndex = k === i ? 2 : 0; c.el.setAttribute('aria-hidden', k !== i); }); }
 
 /* ---------- the transition: five shutters ----------
-   The frame splits into five columns, one under each letter of ALINA. They open one after another from the side
-   the next set arrives from, each with a hairline of light on its leading edge, while the new world settles out of a
-   slight push-in and the old one sinks into the dark. The wordmark is identical in every world and never moves:
-   only the place and the person around it change. */
+   The shutters reveal the whole photograph, including its wordmark.
+   The incoming slide settles out of a slight push-in while the outgoing slide darkens. */
 const COLS = 5, SDUR = .58, STAG = (1 - SDUR) / (COLS - 1);
 const eIO = t => t < .5 ? 8 * t ** 4 : 1 - (-2 * t + 2) ** 4 / 2;
 const eOut = t => 1 - (1 - t) ** 3;
@@ -152,11 +129,11 @@ function render(inc, out, dir, p) {
   }
   inc.el.style.clipPath = 'polygon(' + rects.map(([a, b]) => `${a}px 100%,${a}px 0,${b}px 0,${b}px 100%`).join(',') + ')';
   const ei = eOut(p), eo = eIO(p);
-  inc.bg.style.transform = inc.fg.style.transform = `scale(${1.09 - .09 * ei})`;
-  out.bg.style.transform = out.fg.style.transform = `scale(${1 + .05 * eo})`;
-  out.bg.style.filter = out.fg.style.filter = `brightness(${1 - .62 * eo})`;
+  inc.bg.style.transform = `scale(${1.09 - .09 * ei})`;
+  out.bg.style.transform = `scale(${1 + .05 * eo})`;
+  out.bg.style.filter = `brightness(${1 - .62 * eo})`;
 }
-function clearT(...cs) { cs.forEach(c => { c.el.style.clipPath = ''; [c.bg, c.fg].forEach(x => { x.style.transform = ''; x.style.filter = ''; }); }); seamEls.forEach(s => { s.style.opacity = 0; }); }
+function clearT(...cs) { cs.forEach(c => { c.el.style.clipPath = ''; c.bg.style.transform = ''; c.bg.style.filter = ''; }); seamEls.forEach(s => { s.style.opacity = 0; }); }
 function tween(fn, a, b, ms) {
   return new Promise(res => {
     if (ms <= 1 || document.hidden) { fn(b); return res(); }
@@ -248,9 +225,6 @@ addEventListener('keydown', e => {
   if (e.key === 'ArrowLeft') { e.preventDefault(); go(active - 1, -1); }
   if ((e.key === 'Enter' || e.key === ' ') && document.activeElement === scenesEl) { e.preventDefault(); goCat(); }
 });
-addEventListener('resize', () => layout());
-document.fonts?.ready.then(() => layout()); // the L–İ gap is measured from the wordmark, so wait for its font
-document.fonts?.ready.then(() => layout());
 
 /* ---------- bag: one count across every page ---------- */
 let bag = +localStorage.getItem('alinaBag') || 0;
@@ -267,7 +241,7 @@ Object.assign(T.en, { catCta: (n, a, b) => `${n} · catalogue p. ${a}–${b}`, h
 function renderAll() {
   const L = li(lang), cn = c => lang === 'en' ? c.en : c.tr;
   rail.innerHTML = SETS.map((_, i) => `<li><button data-i="${i}"><small>${pad(i + 1)}</small>${catName(i)}</button></li>`).join('');
-  SC.forEach((c, i) => { c.el.setAttribute('aria-label', catName(i)); c.person.alt = LS(i).alt; });
+  SC.forEach((c, i) => { c.el.setAttribute('aria-label', catName(i)); c.image.alt = LS(i).alt; });
   $('#fSets').innerHTML = CAT.cats.slice(0, 7).map(c => `<li><a href="${catHref(c)}">${cn(c)}</a></li>`).join('');
   $('#fCats').innerHTML = CAT.cats.slice(7).map(c => `<li><a href="${catHref(c)}">${cn(c)}</a></li>`).join('');
   $$('[data-i18n]').forEach(el => { const v = t(el.dataset.i18n); if (typeof v === 'string') el.innerHTML = v; });
@@ -591,7 +565,7 @@ $('#fSets').addEventListener('click', () => {});
 function setLang(l) {
   lang = l; document.documentElement.lang = l; localStorage.setItem('alinaLang', l);
   $$('.lang button').forEach(x => x.setAttribute('aria-pressed', x.dataset.l === l));
-  renderAll(); searches.forEach(s => s.redraw()); requestAnimationFrame(layout);
+  renderAll(); searches.forEach(s => s.redraw());
 }
 $$('.lang button').forEach(b => b.onclick = () => setLang(b.dataset.l));
 
@@ -602,9 +576,9 @@ active = q.has('set') ? +q.get('set') : 0;
 if (q.has('en') || q.get('lang') === 'en' || location.hash === '#en') lang = 'en';
 document.documentElement.lang = lang; $$('.lang button').forEach(x => x.setAttribute('aria-pressed', x.dataset.l === lang));
 if (bag) { $('#count').textContent = bag; $('#count').classList.add('on'); }
-load(active); load((active + 1) % N); load((active - 1 + N) % N);
-showOnly(active); renderAll(); layout(); restartTimer();
-setTimeout(() => SETS.forEach((_, i) => load(i)), 1500); // the rest load quietly once the first view is up
+load(active, 'high'); load((active + 1) % N); load((active - 1 + N) % N);
+showOnly(active); renderAll(); restartTimer();
+setTimeout(() => SETS.forEach((_, i) => load(i, 'low')), 1500); // the rest load quietly once the first view is up
 if (q.has('tr')) { stopTimer(); autoOn = false; const n = (active + 1) % N; load(n); setTimeout(() => { SC[n].el.classList.add('on'); SC[n].el.style.zIndex = 3; render(SC[n], SC[active], 1, +q.get('tr')); }, 1500); } // debug: freeze a transition frame
 if (q.has('y')) { autoOn = false; stopTimer(); setTimeout(() => { scrollTo({ top: +q.get('y'), behavior: 'instant' }); }, 1200); }
 if (q.has('sec')) { autoOn = false; stopTimer(); setTimeout(() => { const [id, f] = q.get('sec').split('.'); const el = document.getElementById(id); scrollTo({ top: el.offsetTop + (+('0.' + (f || 0))) * Math.max(0, el.offsetHeight - innerHeight), behavior: 'instant' }); }, 1200); }
