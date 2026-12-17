@@ -1,0 +1,78 @@
+/* ===================== round fourteen: four seasons, from the catalogue's own campaign photography ===================== */
+.mev{background:#0b0c0f;color:#fff;padding:clamp(72px,10vh,128px) 0 clamp(64px,9vh,112px)}
+.mv-in{max-width:1520px;margin:0 auto;padding:0 max(3vw,20px)}
+.mv-head{display:flex;justify-content:space-between;align-items:end;gap:32px;margin-bottom:clamp(22px,3.2vh,40px)}
+.mv-head h2{margin:0;font:900 clamp(40px,5vw,84px)/.94 var(--f);font-stretch:120%;letter-spacing:-.035em}
+
+/* season tabs */
+.mv-tabs{display:flex;gap:4px;padding:5px;border-radius:999px;background:rgba(255,255,255,.07);flex:none}
+.mv-tabs button{position:relative;display:grid;justify-items:start;gap:3px;padding:10px 20px;border:0;border-radius:999px;background:none;color:rgba(255,255,255,.7);cursor:pointer;text-align:left;font:inherit;
+  transition:background-color .25s var(--ease-out),color .25s var(--ease-out)}
+.mv-tabs b{font:800 15px/1 var(--f);font-stretch:112%;text-transform:uppercase;letter-spacing:.01em}
+.mv-tabs small{font:600 10.5px/1 var(--mono);letter-spacing:.04em;opacity:.72;white-space:nowrap}
+.mv-tabs i{position:absolute;top:-7px;right:8px;font:700 9.5px/1 var(--mono);font-style:normal;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap;background:var(--vis);color:var(--ink);padding:3px 6px;border-radius:999px}
+.mv-tabs [aria-selected=true]{background:#fff;color:var(--ink)}
+.mv-tabs button:focus-visible{outline:2px solid var(--vis);outline-offset:2px}
+@media (hover:hover) and (pointer:fine){.mv-tabs [aria-selected=false]:hover{color:#fff;background:rgba(255,255,255,.09)}}
+
+/* stage: one lead photograph, up to two beside it */
+.mv-panel:focus-visible{outline:2px solid var(--vis);outline-offset:6px;border-radius:16px}
+.mv-stage{position:relative;display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);grid-template-rows:minmax(0,1fr);gap:12px;height:clamp(520px,76vh,840px)}
+.mv-panel[data-n="1"] .mv-stage{grid-template-columns:minmax(0,1fr)}
+.mv-plate{margin:0;position:relative;overflow:hidden;border-radius:14px;background:#15171c}
+.mv-plate img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.mv-plate.lead{grid-column:1;grid-row:1}
+.mv-plate.lead::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(8,9,12,0) 42%,rgba(8,9,12,.2) 60%,rgba(8,9,12,.82) 100%)}
+.mv-side{grid-column:2;grid-row:1;display:grid;grid-auto-rows:minmax(0,1fr);gap:12px;min-height:0}
+.mv-copy{grid-column:1;grid-row:1;align-self:end;z-index:1;container-type:inline-size;display:grid;gap:10px;padding:0 clamp(20px,2.4vw,36px) clamp(22px,3vh,34px);pointer-events:none}
+.mv-word{font:900 min(196px,calc(100cqi / (var(--len,4) * 1)))/.78 var(--f);font-stretch:125%;letter-spacing:-.055em;text-transform:uppercase;margin-left:-.04em;text-shadow:0 4px 40px rgba(0,0,0,.25)}
+.mv-copy h3{margin:6px 0 0;font:800 clamp(18px,1.5vw,22px)/1.15 var(--f);font-stretch:110%}
+.mv-copy p{margin:0;max-width:46ch;color:rgba(255,255,255,.84);font-size:15.5px;line-height:1.5}
+
+/* the looks: catalogue cut-outs on paper, crop shots sit on the tile's bottom edge */
+.mv-looks{list-style:none;margin:12px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.mv-look a{display:grid;text-decoration:none;color:var(--ink);border-radius:14px;overflow:hidden;background:#fff;isolation:isolate}
+.mv-fig{position:relative;display:block;height:clamp(300px,40vh,440px);overflow:hidden;background:radial-gradient(120% 90% at 50% 100%,#f7f7f4 0%,#e9e9e5 62%,#dfdfda 100%)}
+.mv-fig img{position:absolute;left:50%;bottom:5%;height:88%;width:auto;max-width:none;transform:translateX(-50%);transform-origin:50% 100%;transition:transform .6s var(--ease-out)}
+.mv-look:not(.crop) .mv-fig::after{content:"";position:absolute;left:22%;right:22%;bottom:4%;height:18px;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.18),rgba(0,0,0,0));z-index:-1}
+.mv-look:not(.crop) .mv-fig{z-index:0}
+.mv-look.crop .mv-fig img{bottom:0;height:96%}
+.mv-cap{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:14px;row-gap:3px;padding:14px 18px 15px}
+.mv-cap b{font-size:15px;line-height:1.2;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mv-cap small{grid-row:2;font:600 11px var(--mono);letter-spacing:.04em;color:#5b5f66}
+.mv-cap .ico{grid-row:1/3;grid-column:2;width:18px;height:18px;transition:transform .35s var(--ease-out)}
+@media (hover:hover) and (pointer:fine){
+  .mv-look a:hover .mv-fig img{transform:translateX(-50%) scale(1.035)}
+  .mv-look a:hover .mv-cap .ico{transform:translate(2px,-2px)}
+}
+.mv-look a:focus-visible{outline:2px solid var(--vis);outline-offset:3px}
+
+/* entrance: when the section first comes into view, and on every season change */
+.mev.pre .mv-plate img,.mev.pre .mv-copy,.mev.pre .mv-look{opacity:0}
+.mv-panel.in .mv-plate img{animation:mvIn 1.1s var(--ease-out) both}
+.mv-panel.in .mv-side .mv-plate:nth-child(1) img{animation-delay:.08s}
+.mv-panel.in .mv-side .mv-plate:nth-child(2) img{animation-delay:.16s}
+.mv-panel.in .mv-copy{animation:mvUp .75s .14s var(--ease-out) both}
+.mv-panel.in .mv-look{animation:mvUp .65s calc(.22s + var(--j) * .07s) var(--ease-out) both}
+@keyframes mvIn{from{opacity:0;transform:scale(1.06)}}
+@keyframes mvUp{from{opacity:0;transform:translateY(18px)}}
+@media (prefers-reduced-motion:reduce){.mv-panel.in .mv-plate img,.mv-panel.in .mv-copy,.mv-panel.in .mv-look{animation:none}}
+
+@media (max-width:1100px){
+  .mv-head{flex-direction:column;align-items:flex-start;gap:20px}
+}
+@media (max-width:860px){
+  .mv-tabs{align-self:stretch;display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+  .mv-tabs{gap:2px}
+  .mv-tabs button{justify-items:center;padding:11px 2px;text-align:center;min-width:0}
+  .mv-tabs i{right:50%;transform:translateX(50%)}
+  .mv-stage{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto;height:auto}
+  .mv-plate.lead{aspect-ratio:4/5}
+  .mv-side{grid-column:1;grid-row:2;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);grid-auto-rows:auto}
+  .mv-side .mv-plate{aspect-ratio:4/3}
+  .mv-copy p{font-size:14.5px}
+  .mv-looks{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(220px,64%);overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin-right:calc(-1 * max(3vw,20px));padding-right:max(3vw,20px)}
+  .mv-look{scroll-snap-align:start}
+  .mv-fig{height:330px}
+}
+@media (max-width:480px){ .mv-tabs small{display:none} .mv-tabs b{font-size:11.5px;font-stretch:100%;letter-spacing:0} }

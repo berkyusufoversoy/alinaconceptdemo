@@ -23,6 +23,7 @@
 <link rel="stylesheet" href="r11.css?v=6">
 <link rel="stylesheet" href="r12.css?v=2">
 <link rel="stylesheet" href="r13.css?v=3">
+<link rel="stylesheet" href="r14.css?v=5">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -98,16 +99,14 @@
   </div>
 </section>
 
-<!-- ============ seasonal sets: scroll slides four cards; behind them, the active card's place with nobody in it ============ -->
-<section class="season" id="setler" aria-labelledby="ssH">
-  <div class="ss-pin">
-    <div class="ss-bg" id="ssBg" aria-hidden="true"></div>
-    <header class="ss-head wrap">
-      <h2 id="ssH" data-i18n="ssH">Her mevsime<br>bir set.</h2>
-      <p data-i18n="ssP">Yağmurlu gecede yolda, ayazda şantiyede, yaz sıcağında sahada, servis saatinde mutfakta.</p>
+<!-- ============ four seasons: catalogue campaign photography, opened on the season we are in ============ -->
+<section class="mev" id="setler" aria-labelledby="mvH">
+  <div class="mv-in">
+    <header class="mv-head">
+      <h2 id="mvH" data-i18n="mvH">Her mevsime<br>bir görünüm.</h2>
+      <div class="mv-tabs" id="mvTabs" role="tablist" aria-labelledby="mvH"></div>
     </header>
-    <ol class="ss-track" id="ssTrack"></ol>
-    <div class="ss-meta wrap" aria-hidden="true"><b id="ssNo">01 / 04</b><span id="ssName"></span></div>
+    <div id="mvPanels"></div>
   </div>
 </section>
 
@@ -174,6 +173,6 @@
   </div>
 </footer>
 
-<script src="hero.js?v=126" type="module"></script>
+<script src="hero.js?v=129" type="module"></script>
 </body>
 </html>

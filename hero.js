@@ -420,38 +420,68 @@ function layoutFin() {
 }
 new IntersectionObserver(es => { if (es[0].isIntersecting) { finMark.classList.add('in'); } }, { threshold: .25 }).observe(finMark);
 
-/* ---------- 6 · seasonal sets: four sites, four sets. Scroll slides the cards; behind them, the active card's place, empty ---------- */
-Object.assign(T.tr, { ssH: 'Her mevsime<br>bir set.', ssP: 'Yağmurlu gecede yolda, ayazda şantiyede, yaz sıcağında sahada, servis saatinde mutfakta. Her koşul için baştan sona düşünülmüş dört set.', ssAll: 'Setin tamamı', ssN: n => `${n} parça` });
-Object.assign(T.en, { ssH: 'A set for<br>every season.', ssP: 'On the road on a rainy night, on site in the frost, outdoors in the summer heat, in the kitchen at service. Four sets, each thought through from head to toe.', ssAll: 'The whole set', ssN: n => `${n} pieces` });
-const SEAS = CAT.seasons.map(s => ({ ...s, i: ix(s.scene) }));
-const ssEl = $('#setler'), ssTrack = $('#ssTrack'), ssBg = $('#ssBg');
-ssBg.innerHTML = SEAS.map((s, k) => `<img src="assets/sets/${s.plate}-plate.jpg?v=61" alt="" data-k="${k}"${k ? ' loading="lazy"' : ''} class="${k ? '' : 'on'}">`).join('');
+/* ---------- 6 · four seasons: the catalogue's own campaign photography, regraded per season; opens on the season we are in ---------- */
+Object.assign(T.tr, { mvH: 'Her mevsime<br>bir görünüm.', mvNow: 'Şu an', mvCat: p => `Katalog s. ${p}`, mvLook: 'Görünümler', mvTabs: 'Mevsimler' });
+Object.assign(T.en, { mvH: 'A look for<br>every season.', mvNow: 'Now', mvCat: p => `Catalogue p. ${p}`, mvLook: 'The looks', mvTabs: 'Seasons' });
+const MV_V = 2, CAT_PDF = 'assets/ekatalog/alina-e-katalog.pdf';
+/* plates: [file, object-position]; looks: [figure id, product code or null, catalogue page, waist/knee crop?, tr name, en name] */
+const MEV = [
+  { key: 'ilkbahar', months: [2, 3, 4],
+    tr: ['İlkbahar', 'Mart – Mayıs', 'Yağmur, rüzgâr, değişken hava.', 'Yağmurluklar, hafif montlar ve denim: sabah yağmur, öğlen güneş olan günler için.'],
+    en: ['Spring', 'March – May', 'Rain, wind, weather that changes its mind.', 'Raincoats, light jackets and denim for days that start wet and end in sunshine.'],
+    plates: [['ilk-rain', '32% 50%'], ['ilk-denim', '50% 40%']],
+    looks: [['020-100', 'SW4124', 20, 0], ['032-205', 'SW16102', 32, 0], ['034-223', null, 34, 0, 'Alaska Yağmurluk', 'Alaska Raincoat']] },
+  { key: 'yaz', months: [5, 6, 7],
+    tr: ['Yaz', 'Haziran – Ağustos', 'Güneş, sıcak, uzun gün.', 'Hi-vis tişörtler, ince pantolonlar ve önlükler; ateşin yanında çalışanlara Maxima FR.'],
+    en: ['Summer', 'June – August', 'Sun, heat, long days.', 'Hi-vis tees, light trousers and aprons; Maxima FR for those who work next to the flame.'],
+    plates: [['yaz-sun', '35% 50%'], ['yaz-heat', '30% 40%']],
+    looks: [['117-843', null, 117, 0, 'Teknik İş serisi', 'Technical Workwear'], ['154-1137', null, 154, 0, 'Boydan Önlük', 'Bib Overall'], ['065-425', null, 65, 1, 'Maxima FR Polo Yaka Sweatshirt', 'Maxima FR Polo Sweatshirt']] },
+  { key: 'sonbahar', months: [8, 9, 10],
+    tr: ['Sonbahar', 'Eylül – Kasım', 'Serin sabah, ıslak zemin.', 'Sweatshirt, kapüşonlu ve kapitoneli denim: mevsim dönerken katman katman.'],
+    en: ['Autumn', 'September – November', 'Cool mornings, wet ground.', 'Sweatshirts, hoodies and padded denim: layers for the turn of the season.'],
+    plates: [['son-trio', '50% 30%'], ['son-denim', '68% 40%']],
+    looks: [['131-933', null, 131, 1, 'Elegans Kapüşonlu Sweatshirt', 'Elegance Hoodie'], ['096-675', null, 96, 1, 'Ranger Kapitoneli Kot Mont', 'Ranger Padded Denim Coat'], ['148-1087', 'SW2116', 148, 1]] },
+  { key: 'kis', months: [11, 0, 1],
+    tr: ['Kış', 'Aralık – Şubat', 'Ayaz, kar, erken inen akşam.', 'Kapitoneli montlar, softshell katmanlar ve kışlık parkalar: soğuk ne kadar sert olursa olsun.'],
+    en: ['Winter', 'December – February', 'Frost, snow, early nightfall.', 'Padded jackets, softshell layers and winter parkas, however hard the cold bites.'],
+    plates: [['kis-peak', '26% 45%'], ['kis-trio', '50% 40%'], ['kis-padded', '40% 35%']],
+    looks: [['061-394', 'SW42007', 60, 0], ['029-174', null, 29, 1, 'Alaska Hi-Vis 2’si 1 Arada Mont', 'Alaska Hi-Vis 2 in 1 Coat'], ['027-155', null, 27, 1, 'Alaska Hi-Vis 2’si 1 Arada Mont', 'Alaska Hi-Vis 2 in 1 Coat']] },
+];
+const mvNow = MEV.findIndex(s => s.months.includes(new Date().getMonth()));
+let mvOn = mvNow, mvSeen = false;
+const mvTabs = $('#mvTabs'), mvPanels = $('#mvPanels');
 function renderSeasons() {
-  ssTrack.innerHTML = SEAS.map((s, k) => { const S = SETS[s.i], b = S.box, [name, env, line] = s[lang];
-    const items = s.items.map(c => byCode[c]).filter(Boolean);
-    return `<li class="sscard${k ? '' : ' now'}" data-k="${k}"><div class="ss-img"><img src="${S.world}" alt="${LS(s.i).alt}" loading="lazy" style="object-position:${Math.round((b.x + b.w / 2) * 100)}% 30%"></div>
-      <div class="ss-top"><b>${pad(k + 1)}</b><span>${env}</span></div>
-      <div class="ss-bot"><h3>${name}</h3><p>${line}</p>
-        <ul class="ss-items">${items.map(p => `<li><a href="${prodHref(p)}"><img src="${p.images[0].img}" alt=""><span><b>${pn(p)}</b><small>${p.code}</small></span></a></li>`).join('')}</ul>
-        <a class="ss-go" href="urunler.html?set=${s.key}">${t('ssAll')} · ${t('ssN')(items.length)} <svg class="ico"><use href="#i-ne"/></svg></a></div></li>`; }).join('');
-  sizeSeasons();
+  mvTabs.setAttribute('aria-label', t('mvTabs'));
+  mvTabs.innerHTML = MEV.map((s, k) => `<button role="tab" id="mvt-${s.key}" aria-controls="mvp-${s.key}" aria-selected="${k === mvOn}" tabindex="${k === mvOn ? 0 : -1}" data-k="${k}">
+    <b>${s[lang][0]}</b><small>${s[lang][1]}</small>${k === mvNow ? `<i>${t('mvNow')}</i>` : ''}</button>`).join('');
+  mvPanels.innerHTML = MEV.map((s, k) => { const [name, , head, line] = s[lang];
+    const plates = s.plates.map(([f, pos], j) => `<figure class="mv-plate${j ? '' : ' lead'}"><img src="assets/mevsim/${f}.webp?v=${MV_V}" alt="" loading="lazy" decoding="async" style="object-position:${pos}"></figure>`);
+    const looks = s.looks.map(([fig, code, page, crop, ntr, nen], j) => { const p = code && byCode[code];
+      const nm = p ? pn(p) : (lang === 'en' ? nen : ntr), href = p ? prodHref(p) : `${CAT_PDF}#page=${page}`;
+      return `<li class="mv-look${crop ? ' crop' : ''}" style="--j:${j}"><a href="${href}"${p ? '' : ' target="_blank" rel="noopener"'}>
+        <span class="mv-fig"><img src="assets/ekatalog/fig/p${fig}.webp?v=1" alt="${nm}" loading="lazy" decoding="async"></span>
+        <span class="mv-cap"><b>${nm}</b><small>${p ? p.code : t('mvCat')(page)}</small><svg class="ico"><use href="#i-ne"/></svg></span></a></li>`; }).join('');
+    return `<div class="mv-panel${k === mvOn && mvSeen ? ' in' : ''}" role="tabpanel" id="mvp-${s.key}" aria-labelledby="mvt-${s.key}" tabindex="0"${k === mvOn ? '' : ' hidden'} data-n="${s.plates.length}">
+      <div class="mv-stage">${plates[0]}
+        <div class="mv-copy"><span class="mv-word" aria-hidden="true" style="--len:${Math.max(4, name.length)}">${name}</span><h3>${head}</h3><p>${line}</p></div>
+        ${plates.length > 1 ? `<div class="mv-side">${plates.slice(1).join('')}</div>` : ''}</div>
+      <ol class="mv-looks" aria-label="${t('mvLook')}">${looks}</ol></div>`; }).join('');
 }
-let ssShift = 0, ssNow = 0, ssStops = [];
-function sizeSeasons() {
-  if (reduce) { ssEl.classList.add('static'); return; }
-  ssShift = Math.max(0, ssTrack.scrollWidth - innerWidth);
-  const cards = [...ssTrack.children], pad0 = cards[0] ? cards[0].offsetLeft : 0;
-  // each card's resting offset: centred in the frame, never past either end of the track
-  ssStops = cards.map(c => Math.min(ssShift, Math.max(0, c.offsetLeft + c.offsetWidth / 2 - innerWidth / 2)));
-  if (ssStops.length) ssStops[0] = 0, ssStops[ssStops.length - 1] = ssShift;
-  ssEl.style.height = (innerHeight + Math.max(ssShift, innerHeight * .9 * (cards.length - 1))) + 'px';
+function mvShow(k, focus) {
+  if (k === mvOn) return; mvOn = k;
+  [...mvTabs.children].forEach((b, j) => { b.setAttribute('aria-selected', j === k); b.tabIndex = j === k ? 0 : -1; });
+  [...mvPanels.children].forEach((p, j) => { p.hidden = j !== k; p.classList.remove('in'); });
+  const p = mvPanels.children[k]; void p.offsetWidth; p.classList.add('in');
+  if (focus) mvTabs.children[k].focus();
 }
-function ssActive(k) {
-  if (k === ssNow) return; ssNow = k;
-  ssTrack.querySelectorAll('.sscard').forEach((c, j) => c.classList.toggle('now', j === k));
-  ssBg.querySelectorAll('img').forEach((im, j) => im.classList.toggle('on', j === k));
-  $('#ssNo').textContent = `${pad(k + 1)} / ${pad(SEAS.length)}`; $('#ssName').textContent = SEAS[k][lang][0];
-}
+if (!reduce) $('#setler').classList.add('pre');
+new IntersectionObserver((es, io) => { if (es[0].isIntersecting) { mvSeen = true; mvPanels.children[mvOn]?.classList.add('in'); $('#setler').classList.remove('pre'); io.disconnect(); } }, { threshold: .18 }).observe($('#setler'));
+mvTabs.addEventListener('click', e => { const b = e.target.closest('[role=tab]'); if (b) mvShow(+b.dataset.k); });
+mvTabs.addEventListener('keydown', e => {
+  const d = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key], n = MEV.length;
+  if (d) { e.preventDefault(); mvShow((mvOn + d + n) % n, true); }
+  else if (e.key === 'Home' || e.key === 'End') { e.preventDefault(); mvShow(e.key === 'Home' ? 0 : n - 1, true); }
+});
 
 /* ---------- 7 · the flagship pieces: sixteen, four by four; jackets above, trousers below ---------- */
 function renderColors() {
@@ -531,21 +561,10 @@ function frame() {
     const p = reduce ? 1 : clamp01(-nr.top / Math.max(1, nr.height - H));
     if (Math.abs(p - netP) > .0005) { netP = p; drawNet(p); }
   }
-  if (reduce) return;
-  const r = ssEl.getBoundingClientRect();
-  if (r.bottom > 0 && r.top < H) {
-    const p = clamp01(-r.top / Math.max(1, r.height - H));
-    const n = SEAS.length - 1, f = p * n, k = Math.min(n - 1, Math.floor(f)), t = f - k;
-    const e = (x => x * x * (3 - 2 * x))(clamp01((t - .18) / .64)); // hold, glide, hold
-    const x = ssStops.length > 1 ? ssStops[k] + (ssStops[k + 1] - ssStops[k]) * e : p * ssShift;
-    ssTrack.style.transform = `translate3d(${-x}px,0,0)`;
-    ssActive(Math.min(n, Math.round(f)));
-    ssBg.style.setProperty('--px', (p * 100).toFixed(2) + '%');
-  }
 }
 const kick = () => { if (!tick) tick = requestAnimationFrame(frame); };
 addEventListener('scroll', kick, { passive: true });
-addEventListener('resize', () => { sizeSeasons(); sizeNet(); layoutFin(); kick(); });
+addEventListener('resize', () => { sizeNet(); layoutFin(); kick(); });
 document.fonts?.ready.then(() => { layoutFin(); netP = -1; kick(); });
 sizeNet();
 if (reduce) netEl.classList.add('static');
